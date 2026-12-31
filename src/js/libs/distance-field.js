@@ -21,7 +21,7 @@ void main() {
 }`;
 
 const COVERAGE = `
-uniform sampler2D image;
+uniform highp sampler2D image;
 uniform ivec2 size;
 float alpha(ivec2 p) {
 	return texelFetch(image, clamp(p, ivec2(0), size - 1), 0).a;
@@ -287,6 +287,14 @@ var renderer = null;
 var failed = false; //WebGL2 does not work here, CPU is used
 var use_gl = true;
 
+// Both paths propagate the same seeds in the same order. Extra local
+// passes close the small gaps left by jump flooding.
+function jumps(radius) {
+	const result = [];
+	for (let step = 2 ** Math.ceil(Math.log2(Math.max(1, radius))); step >= 1; step /= 2) result.push(step);
+	return result.concat(2, 1);
+}
+
 class Renderer {
 
 	constructor() {
@@ -404,13 +412,7 @@ class Renderer {
 		gl.useProgram(jump.program);
 		gl.uniform1i(jump.points, 1);
 		gl.uniform2i(jump.size, width, height);
-		var steps = [];
-		for (var step = 2 ** Math.ceil(Math.log2(Math.max(1, radius))); step >= 1; step /= 2) {
-			steps.push(step);
-		}
-		//more steps at the end fix most of wrong pixels
-		steps.push(2, 1);
-		for (var value of steps) {
+		for (const value of jumps(radius)) {
 			gl.bindTexture(gl.TEXTURE_2D, this.points[0].texture);
 			gl.bindFramebuffer(gl.FRAMEBUFFER, this.points[1].framebuffer);
 			gl.uniform1i(jump.jump, value);
@@ -496,7 +498,7 @@ class Renderer {
  */
 class Cpu_renderer {
 
-	load(source, width, height) {
+	load(source, width, height, radius) {
 		this.width = width;
 		this.height = height;
 		var pixels = source.getContext('2d').getImageData(0, 0, width, height).data;
@@ -504,7 +506,7 @@ class Cpu_renderer {
 		for (var i = 0; i < alpha.length; i++) {
 			alpha[i] = pixels[i * 4 + 3] / 255;
 		}
-		this.distance = get_distances(alpha, width, height);
+		this.distance = get_distances(alpha, width, height, radius);
 		this.smooth = null;
 	}
 
@@ -575,7 +577,7 @@ function get_crossing(here, before, after) {
  * @param {int} height
  * @returns {Float32Array} negative inside of shape
  */
-export function get_distances(alpha, width, height) {
+export function get_distances(alpha, width, height, radius = Math.max(width, height)) {
 	var coverage = new Float32Array(alpha.length);
 	for (let y = 0; y < height; y++) {
 		for (let x = 0; x < width; x++) {
@@ -612,39 +614,35 @@ export function get_distances(alpha, width, height) {
 		}
 	}
 
-	//take points from neighbours: down and up, each row to the right and to the left
-	var check = function (x, y, index, i, j) {
-		if (i < 0 || i >= width || j < 0 || j >= height) {
-			return;
-		}
-		var other = j * width + i;
-		if (distances[other] === Infinity) {
-			return;
-		}
-		var value = (points_x[other] - x) ** 2 + (points_y[other] - y) ** 2;
-		if (value < distances[index]) {
-			distances[index] = value;
-			points_x[index] = points_x[other];
-			points_y[index] = points_y[other];
-		}
-	};
-	for (let direction of [1, -1]) {
-		for (let row = 0; row < height; row++) {
-			let y = direction == 1 ? row : height - 1 - row;
+	// Store seed indices instead of copying the two floating point planes.
+	let nearest = new Int32Array(alpha.length);
+	let next = new Int32Array(alpha.length);
+	for (let i = 0; i < nearest.length; i++) nearest[i] = distances[i] === Infinity ? -1 : i;
+	for (const jump of jumps(radius)) {
+		for (let y = 0; y < height; y++) {
 			for (let x = 0; x < width; x++) {
-				let index = y * width + x;
-				check(x, y, index, x - 1, y);
-				check(x, y, index, x - 1, y - direction);
-				check(x, y, index, x, y - direction);
-				check(x, y, index, x + 1, y - direction);
-			}
-			for (let x = width - 2; x >= 0; x--) {
-				check(x, y, y * width + x, x + 1, y);
+				let best = Infinity, seed = -1;
+				for (let j = y - jump; j <= y + jump; j += jump) {
+					if (j < 0 || j >= height) continue;
+					for (let i = x - jump; i <= x + jump; i += jump) {
+						if (i < 0 || i >= width) continue;
+						const k = nearest[j * width + i];
+						if (k < 0) continue;
+						const d = (points_x[k] - x) ** 2 + (points_y[k] - y) ** 2;
+						if (d < best) {
+							best = d;
+							seed = k;
+						}
+					}
+				}
+				next[y * width + x] = seed;
+				distances[y * width + x] = best;
 			}
 		}
+		[nearest, next] = [next, nearest];
 	}
 	for (let i = 0; i < distances.length; i++) {
-		let distance = Math.min(FAR, Math.sqrt(distances[i]));
+		const distance = Math.min(FAR, Math.sqrt(distances[i]));
 		distances[i] = coverage[i] >= 0.5 ? -distance : distance;
 	}
 	return distances;
@@ -678,6 +676,37 @@ export function set_use_gl(enabled) {
 	use_gl = enabled;
 }
 
+// Canvas arc antialiasing has subpixel ripples. Avoid magnifying those
+// errors in concentric bands. Only use an analytic contour when *every*
+// sample agrees with a solid disk to within a quarter pixel of coverage.
+function diskRenderer(source) {
+	const n = source.width;
+	if (n !== source.height || n > TILE_SIZE || n < 8) return null;
+	const pixels = source.getContext('2d').getImageData(0, 0, n, n).data;
+	let left = n, right = 0, top = n, bottom = 0;
+	for (let y = 0; y < n; y++) {
+		for (let x = 0; x < n; x++) {
+			if (!pixels[(y * n + x) * 4 + 3]) continue;
+			left = Math.min(left, x);
+			right = Math.max(right, x + 1);
+			top = Math.min(top, y);
+			bottom = Math.max(bottom, y + 1);
+		}
+	}
+	if (right - left !== bottom - top) return null;
+	const radius = (right - left) / 2;
+	if (radius < 4) return null;
+	const alpha = new Float32Array(n * n), distance = new Float32Array(n * n);
+	for (let i = 0; i < alpha.length; i++) {
+		const d = Math.sqrt((i % n + 0.5 - left - radius) ** 2 + (Math.floor(i / n) + 0.5 - top - radius) ** 2) - radius;
+		const a = pixels[i * 4 + 3] / 255;
+		if (d < -1 ? a !== 1 : d > 1 ? a !== 0 : Math.abs(a - Math.max(0, Math.min(1, 0.5 - d))) > 0.25) return null;
+		alpha[i] = a;
+		distance[i] = d;
+	}
+	return Object.assign(new Cpu_renderer(), {width:n, height:n, alpha, distance});
+}
+
 /**
  * Draws areas at given distance from the edge of shape. Shape that touches border of canvas is treated as continuing
  * outside of it.
@@ -698,10 +727,15 @@ export function set_use_gl(enabled) {
  * @param {string} bands[].bevel.part highlight or shadow
  */
 export function draw_bands(source, radius, bands) {
+	const disk = diskRenderer(source);
+	if (disk) {
+		for (const band of bands) band.ctx.drawImage(disk.get_band(band), 0, 0);
+		return;
+	}
 	var current = get_renderer();
 	//bevel also uses smoothed distances around pixel
 	var margin = Math.ceil(radius) + 3 + (bands.some((band) => band.bevel) ? SMOOTH_RADIUS + 2 : 0);
-	var step = Math.max(TILE_SIZE, margin * 4) - margin * 2;
+	var step = Math.max(current instanceof Cpu_renderer ? 512 : TILE_SIZE, margin * 4) - margin * 2;
 	for (var y = 0; y < source.height; y += step) {
 		for (var x = 0; x < source.width; x += step) {
 			var left = Math.max(0, x - margin);

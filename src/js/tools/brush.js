@@ -408,8 +408,13 @@ class Brush_class extends Base_brush_class {
 
 	draw_dabs(ctx, dabs, layer) {
 		var alpha = ctx.globalAlpha;
+		// Diffuse the 8-bit rounding error across dabs to preserve accumulated flow.
+		let residual = 0;
 		for (var dab of dabs) {
-			ctx.globalAlpha = alpha * this.get_dab_alpha(layer, dab);
+			const coverage = alpha * this.get_dab_alpha(layer, dab) * 255 + residual;
+			const level = Math.min(255, Math.max(0, Math.round(coverage)));
+			residual = coverage - level;
+			ctx.globalAlpha = level / 255;
 			draw_dab(ctx, dab, layer.params.hardness / 100, layer.color);
 		}
 		ctx.globalAlpha = alpha;
