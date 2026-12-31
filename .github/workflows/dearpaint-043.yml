@@ -1,0 +1,24 @@
+name: Publish qualified DearPaint 0.4.3
+on:
+  push:
+    branches: [Drawing-Expansion]
+    paths: [.github/workflows/dearpaint-043.yml]
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.repository == 'thanks-cohn/dearpaint-chrome-submission' && github.event.before == 'b278fb9bb44fc8bfe5e1aa18e87c9274d1502ede'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b278fb9bb44fc8bfe5e1aa18e87c9274d1502ede
+          persist-credentials: false
+      - name: Publish verified files from the qualified commit
+        working-directory: submission/0.4.3
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          sha256sum --check DearPaint-0.4.3-Chrome-Store.zip.sha256
+          gh release create v0.4.3 --target b278fb9bb44fc8bfe5e1aa18e87c9274d1502ede --title "DearPaint 0.4.3" --notes-file QUALIFICATION.md *.zip *.sha256 QUALIFICATION.md STORE.md REVIEWER.md screenshots/*.png
