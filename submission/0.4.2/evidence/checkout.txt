@@ -1,0 +1,7 @@
+Signed enrollment, USD 2.99, test redirect, restart, resume and unpaid cancellation passed
+Payment won cancellation race
+Invalid and unknown codes, second profile, retained preview, explicit Apply and Undo passed
+Slot denial passed
+Offline grace, expiry, renewal and revocation passed
+Purchase while previewing, repeated refresh, explicit Apply and Undo passed
+enroll quote buy resume cancel quote buy cancel claim enroll claim claim enroll claim claim claim claim claim enroll quote buy claim

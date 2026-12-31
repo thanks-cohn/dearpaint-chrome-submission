@@ -1,0 +1,11 @@
+drawing-project [ 'none', 0, 0 ]
+screen manual quick save and reload, print canvas equality and cleanup passed
+screen cancel, quota denial and damaged Quick Load preserved work
+screen 21 shape menu activations passed
+floppy manual quick save and reload, print canvas equality and cleanup passed
+floppy cancel, quota denial and damaged Quick Load preserved work
+floppy 21 shape menu activations passed
+Gradient project picker passed
+Invalid grade, gradient and pencil projects rejected
+Legacy 4.7.1 migration and repeat project pixels passed
+drawing-project passed

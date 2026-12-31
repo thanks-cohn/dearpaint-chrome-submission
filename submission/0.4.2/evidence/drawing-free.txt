@@ -1,0 +1,10 @@
+drawing-free [ 'none', 0, 0 ]
+screen path, fill, undo/redo, project, handles and selection passed
+screen brush loop fill and undo passed
+screen pencil loop fill and undo passed
+screen soft loop fill and undo passed
+floppy path, fill, undo/redo, project, handles and selection passed
+floppy brush loop fill and undo passed
+floppy pencil loop fill and undo passed
+floppy soft loop fill and undo passed
+drawing-free passed
