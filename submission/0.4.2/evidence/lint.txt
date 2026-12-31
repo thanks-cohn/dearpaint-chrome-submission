@@ -1,0 +1,4 @@
+
+> miniPaint@5.0.1 lint
+> eslint .
+

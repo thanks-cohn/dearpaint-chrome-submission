@@ -1,0 +1,9 @@
+{
+  lost: true,
+  contexts: 2,
+  ring: [ [ 255, 0, 255, 0 ], [ 255, 0, 255, 0 ], [ 255, 0, 255, 0 ] ],
+  ellipse: [ 255, 0 ],
+  elapsed: 10209,
+  holes: 0,
+  rgbaBytesPerCanvas: 35389440
+}
