@@ -1,0 +1,3 @@
+First logo and skin [ 'DearPaint', 'floppy' ]
+First logo and skin [ 'DearPaint', 'screen' ]
+Installed skin switch, canvas equality, preference and Escape passed

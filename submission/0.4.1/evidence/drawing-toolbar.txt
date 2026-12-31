@@ -1,0 +1,20 @@
+drawing-toolbar [ 'none', 0, 0 ]
+screen brush b visible, shortcut and pointer passed
+screen pencil Shift+b visible, shortcut and pointer passed
+screen line Shift+l visible, shortcut and pointer passed
+screen bezier_curve p visible, shortcut and pointer passed
+screen erase e visible, shortcut and pointer passed
+screen fill Shift+g visible, shortcut and pointer passed
+screen pick_color i visible, shortcut and pointer passed
+screen shape u visible, shortcut and pointer passed
+screen distinct widths, undo/redo, project download, reopen and PNG passed
+floppy brush b visible, shortcut and pointer passed
+floppy pencil Shift+b visible, shortcut and pointer passed
+floppy line Shift+l visible, shortcut and pointer passed
+floppy bezier_curve p visible, shortcut and pointer passed
+floppy erase e visible, shortcut and pointer passed
+floppy fill Shift+g visible, shortcut and pointer passed
+floppy pick_color i visible, shortcut and pointer passed
+floppy shape u visible, shortcut and pointer passed
+floppy distinct widths, undo/redo, project download, reopen and PNG passed
+drawing-toolbar passed

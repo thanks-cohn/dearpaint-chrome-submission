@@ -1,0 +1,2 @@
+drawing-store [ 'none', 0, 0 ]
+drawing-store passed

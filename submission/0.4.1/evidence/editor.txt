@@ -1,0 +1,34 @@
+1920 1080 0.8 { width: 2400, height: 1350, obscured: [], overflow: false }
+1280 720 1 { width: 1280, height: 720, obscured: [], overflow: false }
+1024 768 1.25 { width: 819, height: 614, obscured: [], overflow: false }
+800 600 1.5 { width: 533, height: 400, obscured: [], overflow: false }
+Image resize and rotation handles passed
+Text selection and handles passed
+Font, color, direct switch, stacking, undo/redo and four turns passed
+Draw, crop and history passed
+PNG {
+  size: [ 440, 280 ],
+  yellow: 754,
+  transparent: 28290,
+  white: 32,
+  teal: 89120,
+  dirty: true
+}
+JPG {
+  size: [ 440, 280 ],
+  yellow: 543,
+  transparent: 0,
+  white: 27052,
+  teal: 87712,
+  dirty: true
+}
+WEBP {
+  size: [ 440, 280 ],
+  yellow: 560,
+  transparent: 28290,
+  white: 0,
+  teal: 88518,
+  dirty: true
+}
+Project download, cancel, independent tab and reopen passed
+Offline MV3  import, pointer move, undo, text and PNG passed

@@ -1,0 +1,4 @@
+drawing-cloud [ 'none', 0, 0 ]
+screen cloud, locked outline, clipped shade, selected eye, revised handle and roundtrip passed
+floppy cloud, locked outline, clipped shade, selected eye, revised handle and roundtrip passed
+drawing-cloud passed

@@ -1,0 +1,8 @@
+drawing-looks [ 'none', 0, 0 ]
+screen White vinyl Free PASS
+screen Neon type Free PASS
+screen Warm film Free PASS
+floppy White vinyl Free PASS
+floppy Neon type Free PASS
+floppy Warm film Free PASS
+drawing-looks passed

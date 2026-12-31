@@ -1,0 +1,22 @@
+drawing-boundaries [ 'none', 0, 0 ]
+screen auto locked ink, boundaries and undo passed
+screen reference locked ink, boundaries and undo passed
+screen split locked ink, boundaries and undo passed
+screen gap locked ink, boundaries and undo passed
+screen closed locked ink, boundaries and undo passed
+screen selection locked ink, boundaries and undo passed
+screen rotated locked ink, boundaries and undo passed
+screen locked locked ink, boundaries and undo passed
+screen hidden locked ink, boundaries and undo passed
+screen brush symmetry passed
+floppy auto locked ink, boundaries and undo passed
+floppy reference locked ink, boundaries and undo passed
+floppy split locked ink, boundaries and undo passed
+floppy gap locked ink, boundaries and undo passed
+floppy closed locked ink, boundaries and undo passed
+floppy selection locked ink, boundaries and undo passed
+floppy rotated locked ink, boundaries and undo passed
+floppy locked locked ink, boundaries and undo passed
+floppy hidden locked ink, boundaries and undo passed
+floppy brush symmetry passed
+drawing-boundaries passed
