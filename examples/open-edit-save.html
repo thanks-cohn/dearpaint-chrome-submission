@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<title>miniPaint - open, edit and save image</title>
+	<style>
+		body { margin: 0; font: 14px sans-serif; }
+		iframe { display: block; width: 100%; height: 70vh; border: 0; }
+		.page { padding: 10px; }
+		.page img { max-height: 100px; border: 1px solid #ccc; cursor: pointer; }
+	</style>
+</head>
+<body>
+
+<!-- miniPaint must be on the same domain as this page, and opened from web server (not file://) -->
+<iframe id="editor" src="../" allow="camera; clipboard-read; clipboard-write"></iframe>
+
+<div class="page">
+	<p>
+		Click on image to edit it, then press Ctrl+S in editor (or File &gt; Save): edited image comes back to this page.
+	</p>
+	<p>
+		<img id="image" alt="Image to edit" src="../images/logo.avif" />
+	</p>
+	<p>
+		<button type="button" id="save">Save image</button>
+		<button type="button" id="export_jpg">Get as JPG</button>
+		<button type="button" id="save_layers">Remember layers</button>
+		<button type="button" id="open_layers" disabled>Open remembered layers</button>
+	</p>
+	<p id="status"></p>
+</div>
+
+<script>
+var image = document.getElementById('image');
+var saved_layers = null;
+var editor = null;
+
+function show_status(text) {
+	document.getElementById('status').textContent = text;
+}
+
+function on_click(id, callback) {
+	document.getElementById(id).addEventListener('click', function () {
+		callback().catch(function (error) {
+			console.error(error);
+			show_status(error.message);
+		});
+	});
+}
+
+//"load" of this page waits for iframe. If you create iframe later, use its own "load" event.
+window.addEventListener('load', function () {
+	editor = document.getElementById('editor').contentWindow.miniPaint;
+
+	//user saved image in editor. If this function fails, user sees error and document stays unsaved.
+	editor.on_save = async function (file) {
+		/*
+		//send to your server
+		var data = new FormData();
+		data.append('image', file.blob, file.name);
+		var response = await fetch('/upload', { method: 'POST', body: data });
+		if (!response.ok) {
+			throw new Error('Upload failed: ' + response.status);
+		}
+		*/
+		var old_url = image.src;
+		image.src = URL.createObjectURL(file.blob);
+		if (old_url.startsWith('blob:')) {
+			URL.revokeObjectURL(old_url);
+		}
+		show_status('Saved ' + file.name + ', ' + file.blob.size + ' bytes');
+	};
+
+	//replaces document. Also can be: address, File or Blob (image, JSON, PSD), canvas.
+	on_click('image', async function () {
+		await editor.open(image, { name: 'logo.avif' });
+		//Ctrl+S goes to editor, not to this page
+		document.getElementById('editor').contentWindow.focus();
+		show_status('Opened');
+	});
+
+	//same as File > Save in editor
+	on_click('save', async function () {
+		await editor.save();
+	});
+
+	//types: PNG, JPG, WEBP, AVIF, TIFF, JSON, PSD
+	on_click('export_jpg', async function () {
+		var blob = await editor.export({ type: 'JPG', quality: 85 });
+		show_status(blob.type + ', ' + blob.size + ' bytes');
+	});
+
+	//JSON keeps all layers, so user can continue editing later
+	on_click('save_layers', async function () {
+		saved_layers = await editor.export({ type: 'JSON' });
+		document.getElementById('open_layers').disabled = false;
+		show_status('Layers: ' + saved_layers.size + ' bytes');
+	});
+	on_click('open_layers', async function () {
+		await editor.open(saved_layers, { name: 'logo.avif' });
+		show_status('Opened with layers');
+	});
+});
+</script>
+</body>
+</html>
