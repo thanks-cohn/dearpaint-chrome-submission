@@ -1,0 +1,3 @@
+drawing-gallery [ 'none', 0, 0 ]
+Native formats { BMP: 'unsupported', AVIF: 'unsupported' }
+drawing-gallery passed
