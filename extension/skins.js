@@ -49,7 +49,7 @@ mascot.setAttribute('aria-hidden', 'true');
 mascot.hidden = true;
 document.body.append(mascot);
 let generation = 0;
-const inventory = fetch('mascots/manifest.json').then(response => response.json()).catch(() => []);
+const inventory = fetch('mascots/mascot-catalog.json').then(response => response.json()).catch(() => []);
 function positionMascot() {
 	const tools = document.querySelector('#tools_container');
 	const bounds = tools.getBoundingClientRect();

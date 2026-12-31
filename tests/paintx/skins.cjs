@@ -58,7 +58,7 @@ const evidence=process.argv[3];
 		}));
 		const before=await snapshot();
 		const names=await page.evaluate(async()=>{
-			const files=await (await fetch('mascots/manifest.json')).json();
+			const files=await (await fetch('mascots/mascot-catalog.json')).json();
 			for(const name of files){
 				const img=new Image();
 				img.src='mascots/'+name;

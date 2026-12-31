@@ -31,6 +31,13 @@ with ZipFile(temporary, "w") as output:
 
 with ZipFile(temporary) as archive:
     assert archive.testzip() is None
+    manifests = [name for name in archive.namelist()
+                 if name.replace("\\", "/").split("/")[-1].casefold() == "manifest.json"]
+    if manifests != ["manifest.json"]:
+        raise ValueError(f"Expected only the root manifest.json, found {manifests}")
+    catalog = json.loads(archive.read("mascots/mascot-catalog.json"))
+    if not catalog or any(f"mascots/{name}" not in archive.namelist() for name in catalog):
+        raise ValueError("Missing mascot artwork")
     manifest = json.loads(archive.read("manifest.json"))
     assert manifest["manifest_version"] == 3
     assert manifest["version"] == ("0.3.0" if live else "0.2.0")

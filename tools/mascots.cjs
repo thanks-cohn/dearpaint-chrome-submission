@@ -23,5 +23,5 @@ module.exports = function packageMascots(out) {
 		fs.copyFileSync(file, path.join(target,name));
 		manifest.push(name);
 	}
-	fs.writeFileSync(path.join(target,'manifest.json'),JSON.stringify(manifest));
+	fs.writeFileSync(path.join(target,'mascot-catalog.json'),JSON.stringify(manifest));
 };
