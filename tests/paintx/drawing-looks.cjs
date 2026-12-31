@@ -41,9 +41,11 @@ module.exports=async ({p,tool,drag,click})=>{
 				await p.waitForFunction(()=>AppConfig.layer.type==='image' && !AppConfig.background_tasks);
 			}
 			const original=await output(), index=await history();
+			if (process.env.SHOTS) await p.screenshot({path:process.env.SHOTS+"/"+skin+"-"+goal.split(" ")[0]+"-before.png"});
 			await open();
 			await button(goal);
 			await button('Compare');
+
 			if (process.env.SHOTS) await p.screenshot({path:process.env.SHOTS+'/'+skin+'-'+goal.split(' ')[0]+'.png'});
 			assert.ok(await output()===original && await history()===index);
 			if (!paid) {
