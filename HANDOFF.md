@@ -1,0 +1,24 @@
+# Drawing-Expansion • immediate handoff
+
+**Hold submission.** Latest application source a474931622995af63867dea7924db0d309730a5a, based on 07153227a539fa5eba9f4926d026ebfefdf57b2a. Only src/js/tools/brush.js and src/js/libs/distance-field.js changed since that checkpoint. No test thresholds changed. Fractional dab coverage, CPU/GPU propagation order and solid disk contour precision fixed. All three previously failing web cases passed together. See docs/drawing/evidence/stabilization.txt. Current work is source only. **submission/0.4.0 is the earlier evaluation ZIP and lacks these fixes.** No new qualifying ZIP or checksum. Preserve it and original 0.3.0.
+
+## Unfinished work and missing evidence
+
+Read CODEX-REQUEST-DRAWING-EXPANSION.md in full, docs/drawing/AUDIT.md, REPORT.md, baseline.tsv, matrix.tsv and evidence. All their outstanding items remain open except the three targeted failures. Prior package passes apply only to 0715322. Treat each operation without explicit installed proof as unverified. The matrix is incomplete for candidates without IDs.
+
+- 839-test web run in progress at handoff. No final result. Inspect /tmp/fullsmoke on original machine or rerun below. Excluded web suites ai, media, psd, embed, sample and sprites need applicability review. Old selection browser skip needs review. Rerun lint, build, all applicable security and installed tests. Check CPU performance and memory on large tiles, WebGL loss and fallback, arc recognition on noncircular and transparent subjects, pressure and opacity continuity across preview, history, export and zoom.
+- No new checkout or restore qualification completed. Prior signed fixture seeded leases only. Still need isolated signed sandbox enrollment, $2.99 quote, buy, redirect, retry, cancellation/payment race, settlement, invalid code, restoration in a different profile, slot limits, revocation, expired and offline renewal, restart, duplicate callbacks and preservation of active project/preview after activation. Verify recovery emails only via authorized test infrastructure. Do not run real checkout or send live mail. Preserve existing trust and endpoints.
+- No automatic project backup found in inspection. Quick Save/Load alone is insufficient. Implement and verify offline autosave and recovery including quota, corrupt data, tab isolation, interruptions, unsaved warnings and retention/privacy. Verify old Free and paid projects after expiry, migrations and full-fidelity reopens. Recheck all tool gates, menu/shortcut collisions, error handling, project compatibility, permissions, CSP, dependency rights and notices.
+- Free coverage still partial for internal node deletion, snap/angle/dash/caps/joins, masks, halos over dark/light, selections and transforms, airbrush, tracing, pressure/stabilization, palettes, guides, all shapes, print, hardware stylus/touch and narrow screens. Recheck both skins, mascots, toolbar, clipboard and all supported formats after fixes.
+- Plus still partial for sheet layout and padding, panel entry points, multi-look storage, edge clipping, preview parity, real photo and multi-layer workflows, custom stacks, illustrator presets, device fallback and repeat use. Review remaining repair, warp, color, LUT, path, gradient, typography, brush, asset, workspace, productivity and animation/codec candidates against sections 3–5. Native BMP/AVIF unsupported in tested Chromium, PSD/AVIF worker excluded, GIF/TIFF unqualified. Document individual deferrals. Five-person study pending, zero participants. Existing study.mjs available.
+- Store text, final screenshots, reviewer instructions, disclosures, full final evidence and verdict outstanding. Rebuild twice independently, compare bytes and inventories, verify one root manifest, unchanged permissions, trust and mascot catalog, audit licenses, test extracted production profile offline and signed fixtures separately. Push new versioned artifact, SHA-256, evidence and Store materials. Verify via fresh GitHub clone and supply authenticated GitHub download URLs. No merge, deployment, submission or publishing. Work only on Drawing-Expansion.
+
+## Resume from repository root
+
+Node 24.22.3. Use npm ci and npx playwright install chromium. The copied web config uses the Playwright Chromium executable and blocks external DNS. Do not run two web servers using the same build directory.
+
+    export EXE=$(node -p "require('playwright').chromium.executablePath()")
+    npx playwright test -c docs/drawing/stabilization.cjs --workers=3 brush.spec.js:385 style.spec.js:171 style.spec.js:215
+    npx playwright test -c docs/drawing/stabilization.cjs --workers=4 $(ls tests/smoke/*.spec.js | grep -Ev '/(ai|media|psd|embed|sample|sprites)\.spec')
+
+Follow docs/drawing/REPORT.md for separate build and sandbox commands. Do not distribute a fixture package.
