@@ -123,3 +123,5 @@ body.theme-dark[data-skin=floppy] {
 /* Keep tools reachable at high zoom without covering the canvas. */
 #tools_container { writing-mode: horizontal-tb; display:flex; flex-flow:column nowrap; overflow-y:auto; scrollbar-width:thin; }
 #tools_container > * { flex-shrink:0; }
+#curve-controls { white-space:normal; line-height:1.1; }
+.px-commands { max-height:90vh; overflow:auto; }

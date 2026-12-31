@@ -1,3 +1,4 @@
+import {curveControls} from './curve-controls.js';
 import app from './app.js';
 import config from './config.js';
 import menu from './config-menu.js';
@@ -98,7 +99,7 @@ export function setup_paintx() {
 	const import_image = button('Import', () => command('file/open.open_file'));
 	import_image.title = 'Import Image · PNG, JPEG, WebP';
 	import_image.setAttribute('aria-label', 'Import Image');
-	tools.prepend(import_image);
+	tools.prepend(import_image,curveControls(button));
 	const resize = button('Resize', () => command('image/resize.resize'));
 	resize.title = 'Resize Image';
 	tools.querySelector('#crop').after(resize);

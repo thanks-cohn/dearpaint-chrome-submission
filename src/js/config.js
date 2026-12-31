@@ -335,6 +335,10 @@ config.TOOLS = [
 	{
 		name: 'fill',
 		attributes: {
+			sample: {value: 'Auto', values: () => ['Auto', 'Active', 'Visible',
+				...config.layers.filter(layer => layer.type && layer.visible).map(layer => '#' + layer.id + ' ' + layer.name)]},
+			gap: {value: 0, min: 0, max: 3},
+			expand: {value: 0, min: 0, max: 3},
 			power: 5,
 			anti_aliasing: false,
 			contiguous: true,
@@ -497,6 +501,8 @@ config.TOOLS = [
 		name: 'bezier_curve',
 		visible: false,
 		attributes: {
+			cap: {value:'round', values:['round','butt','square']},
+			join: {value:'round', values:['round','miter','bevel']},
 			size: 4,
 			line_style: get_line_style(),
 		},

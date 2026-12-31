@@ -1,3 +1,4 @@
+import {bridgeGaps} from '../libs/ink-region.mjs';
 import app from './../app.js';
 import config from './../config.js';
 import Base_tools_class from './../core/base-tools.js';
@@ -61,14 +62,8 @@ class Fill_class extends Base_tools_class {
 		if (this.busy) {
 			return;
 		}
-		if (!app.Layers.has_pixels(layer) && layer.type !== null) {
-			alertify.error('This layer must contain an image. Please convert it to raster to apply this tool.');
-			return;
-		}
-		if (layer.is_vector == true && !app.Layers.is_mask_edit(layer)) {
-			alertify.error('Layer is vector, convert it to raster to apply this tool.');
-			return;
-		}
+		if (!app.Layers.is_layer_visible(layer)) return alertify.error('Show the target layer first.');
+		if (app.Layers.warn_if_locked(layer)) return;
 		if (config.ALPHA == 0) {
 			alertify.error('Color alpha value can not be zero.');
 			return;
@@ -76,75 +71,77 @@ class Fill_class extends Base_tools_class {
 
 		this.busy = true;
 		try {
-			if (layer.type !== null) {
-				await this.fill_layer(layer, point);
-			}
-			else {
-				await this.fill_empty();
-			}
+			await this.paint(layer, point);
+		}
+		catch (error) {
+			alertify.error('Unable to fill this area. Check the reference and available memory.');
 		}
 		finally {
 			this.busy = false;
 		}
 	}
 
-	/**
-	 * fills similar pixels of layer
-	 */
-	fill_layer(layer, point) {
-		var params = this.getParams();
-		var similar = this.Selection.get_similar_layer_pixels(layer, point, {
-			tolerance: params.power * 255 / 100, //% to 0-255
-			contiguous: params.contiguous,
-			anti_aliasing: params.anti_aliasing,
-		});
-		if (similar == null) {
-			return;
+	async paint(layer, point) {
+		const params = this.getParams();
+		const sample = params.sample.value || params.sample;
+		const raster = app.Layers.has_pixels(layer) && (!layer.is_vector || app.Layers.is_mask_edit(layer));
+		const active = sample === 'Active' || (sample === 'Auto' && raster);
+		const local = raster && active;
+		const width = local ? layer.width_original : config.WIDTH;
+		const height = local ? layer.height_original : config.HEIGHT;
+		if (width * height > 32000000) return alertify.error('Not enough room for a fill mask this large.');
+		const canvas = document.createElement('canvas');
+		canvas.width = width;
+		canvas.height = height;
+		const ctx = canvas.getContext('2d', {willReadFrequently:true});
+		const matrix = raster ? this.Selection.get_layer_matrix(layer).inverse() : null;
+		const seed = local ? matrix.transformPoint(new DOMPoint(point.x, point.y)) : point;
+		const x = Math.floor(seed.x), y = Math.floor(seed.y);
+		if (!(x >= 0 && y >= 0 && x < width && y < height)) return;
+		let reference = null;
+		if (sample.startsWith('#')) {
+			reference = config.layers.find(item => item.id === parseInt(sample.slice(1)));
+			if (!reference || !app.Layers.is_layer_visible(reference)) return alertify.error('Choose a visible reference layer.');
 		}
-		var shape = similar.shape;
-
-		//color in form of shape
-		var color = document.createElement('canvas');
-		color.width = shape.width;
-		color.height = shape.height;
-		var color_ctx = color.getContext('2d');
-		this.fill_with_color(color_ctx);
-		color_ctx.globalCompositeOperation = 'destination-in';
-		color_ctx.drawImage(Mask.to_canvas(shape), 0, 0);
-
-		similar.canvas.getContext('2d').drawImage(color, shape.x, shape.y);
-
-		return app.State.do_action(
-			new app.Actions.Bundle_action('fill_tool', 'Fill Tool', [
-				new app.Actions.Update_layer_image_action(similar.canvas, layer.id,
-					{ x: shape.x, y: shape.y, width: shape.width, height: shape.height })
-			])
-		);
-	}
-
-	/**
-	 * active layer is empty: creates new layer, only selected part of it (if pixels are selected)
-	 */
-	fill_empty() {
-		var canvas = document.createElement('canvas');
-		canvas.width = config.WIDTH;
-		canvas.height = config.HEIGHT;
-		this.fill_with_color(canvas.getContext('2d'));
-		app.Selection.clip_canvas(canvas);
-
-		return app.State.do_action(
-			new app.Actions.Bundle_action('fill_tool', 'Fill Tool', [
-				new app.Actions.Insert_layer_action({
-					type: 'image',
-					name: 'Fill',
-					data: canvas,
-					x: 0,
-					y: 0,
-					width: canvas.width,
-					height: canvas.height,
-				})
-			])
-		);
+		if (local) ctx.drawImage(app.Layers.get_pixel_source(layer), 0, 0);
+		else if (!active || layer.type) app.Layers.convert_layers_to_canvas(ctx, reference?.id ?? (active ? layer.id : null), false);
+		const pixels = ctx.getImageData(0, 0, width, height).data;
+		const index = 4 * (y * width + x);
+		const color = pixels.slice(index, index + 4);
+		if (!active && !pixels.some((value, i) => i % 4 === 3 && value)
+			&& (sample !== 'Auto' || config.layers.some(item => item.type))) {
+			return alertify.error('The reference is empty. Choose Active to fill a blank layer.');
+		}
+		const tolerance = params.power * 2.55;
+		if (params.gap && params.contiguous) bridgeGaps(pixels, width, height, color, tolerance, params.gap);
+		let shape = Mask.from_color(pixels, width, height, color, tolerance, params.contiguous ? {x,y} : null);
+		if (!shape) return;
+		if (params.expand) shape = Mask.expand(shape, Math.min(3, params.expand), width, height);
+		if (params.anti_aliasing) shape = Mask.soften(shape, width, height);
+		ctx.clearRect(0,0,width,height);
+		ctx.drawImage(Mask.to_canvas(shape), shape.x, shape.y);
+		ctx.globalCompositeOperation = 'source-in';
+		this.fill_with_color(ctx);
+		ctx.globalCompositeOperation = 'source-over';
+		let action;
+		if (raster) {
+			const output = document.createElement('canvas');
+			output.width = layer.width_original;
+			output.height = layer.height_original;
+			const dest = output.getContext('2d');
+			dest.drawImage(app.Layers.get_pixel_source(layer), 0, 0);
+			if (!local) dest.setTransform(matrix);
+			if (!color[3]) dest.globalCompositeOperation = 'destination-over';
+			dest.drawImage(canvas,0,0);
+			action = new app.Actions.Update_layer_image_action(output,layer.id);
+		}
+		else {
+			app.Selection.clip_canvas(canvas);
+			const settings = {type:'image', link:canvas, width,height, width_original:width,height_original:height,x:0,y:0};
+			action = layer.type === null ? new app.Actions.Update_layer_action(layer.id,settings)
+				: new app.Actions.Insert_layer_action({...settings, name:'Color', ...app.Layers.get_position_beside(layer,false)},false);
+		}
+		return app.State.do_action(new app.Actions.Bundle_action('fill_tool','Fill Tool',[action]));
 	}
 
 	fill_with_color(ctx) {

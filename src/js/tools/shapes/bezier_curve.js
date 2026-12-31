@@ -1,9 +1,8 @@
+import app from '../../app.js';
+import {pathOf,segments,interpolate} from '../../libs/curve-path.js';
 import config from './../../config.js';
 import Base_point_shape_class from './../../core/base-point-shape.js';
 import { set_line_style } from './../../libs/line-style.js';
-
-//other end of control line
-const PAIRS = { start: 'cp1', cp1: 'start', end: 'cp2', cp2: 'end' };
 
 /**
  * First drag sets start and its control point, second drag sets end and its control point.
@@ -18,6 +17,22 @@ class Bezier_Curve_class extends Base_point_shape_class {
 	add_point(e, mouse) {
 		var point = this.get_snapped_position(e, mouse.x, mouse.y);
 
+		const layer = config.layer;
+		if (this.extend === layer && !layer.status && !layer.params.closed && !app.Layers.warn_if_locked(layer)) {
+			this.extend = null;
+			const data = {...layer.data};
+			const parts = segments(data);
+			const n = parts.length + 1;
+			const start = data[parts.at(-1)[3]];
+			const end = {x:point.x-layer.x,y:point.y-layer.y};
+			data['cp'+(n*2-1)] = layer.params.smooth ? interpolate(data[parts.at(-1)[2]],start,2) : interpolate(start,end,1/3);
+			data['cp'+(n*2)] = interpolate(start,end,2/3);
+			data['end'+n] = end;
+			app.State.do_action(new app.Actions.Update_layer_action(layer.id,{data}));
+			app.GUI.GUI_object.select(layer.id);
+			return;
+		}
+		this.extend = null;
 		if (!this.is_adding() || this.get_params_hash() != this.params_hash) {
 			//current layer is not ours, is finished, or params changed
 			this.insert_point_layer({
@@ -53,11 +68,24 @@ class Bezier_Curve_class extends Base_point_shape_class {
 	}
 
 	move_point(start, key, position, e) {
-		if (e.shiftKey) {
-			var other = start.data[PAIRS[key]];
-			position = this.keep_direction(position, { x: start.x + other.x, y: start.y + other.y });
+		const parts = segments(start.data);
+		const i = parts.findIndex(part => part.includes(key));
+		const index = parts[i].indexOf(key);
+		const anchor = start.data[parts[i][[1,0,3,2][index]]];
+		if (e.shiftKey) position = this.keep_direction(position,{x:start.x+anchor.x,y:start.y+anchor.y});
+		const {data} = super.move_point(start,key,position,e);
+		if (index === 0 || index === 3) {
+			for (const [a,b,c,d] of parts) {
+				const handle = key === a ? b : key === d ? c : null;
+				if (handle) data[handle] = {x:data[handle].x+data[key].x-start.data[key].x,
+					y:data[handle].y+data[key].y-start.data[key].y};
+			}
 		}
-		return super.move_point(start, key, position, e);
+		else if (start.params.smooth) {
+			const other = index === 1 ? parts[i-1]?.[2] : parts[i+1]?.[1];
+			if (other) data[other] = interpolate(data[key],anchor,2);
+		}
+		return {data};
 	}
 
 	render_overlay() {
@@ -74,9 +102,9 @@ class Bezier_Curve_class extends Base_point_shape_class {
 
 	render_control_lines(layer) {
 		var { x, y, data } = layer;
-		for (var key of ['start', 'end']) {
+		for (const [key,handle] of segments(data).flatMap(([a,b,c,d]) => [[a,b],[d,c]])) {
 			var point = data[key];
-			var control = data[PAIRS[key]];
+			var control = data[handle];
 			if (point.x !== null && control.x !== null) {
 				this.Helper.draw_special_line(this.ctx, x + point.x, y + point.y, x + control.x, y + control.y);
 			}
@@ -93,7 +121,23 @@ class Bezier_Curve_class extends Base_point_shape_class {
 	}
 
 	render(ctx, layer) {
-		this.draw_bezier(ctx, layer.x, layer.y, layer.data, layer.params.size, layer.color, layer.params.line_style);
+		if (layer.data.end.x == null || layer.data.cp2.x == null) return;
+		const path = pathOf(layer);
+		const params = layer.params;
+		ctx.save();
+		if (params.fill && params.closed) {
+			ctx.fillStyle = params.fill_color;
+			ctx.fill(path);
+		}
+		if (params.stroke !== false) {
+			ctx.strokeStyle = layer.color;
+			ctx.lineWidth = params.size;
+			ctx.lineCap = params.cap || 'round';
+			ctx.lineJoin = params.join || 'round';
+			set_line_style(ctx, params.line_style, params.size);
+			ctx.stroke(path);
+		}
+		ctx.restore();
 	}
 
 	draw_bezier(ctx, x, y, data, size, color, line_style) {
