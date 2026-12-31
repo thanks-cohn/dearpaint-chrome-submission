@@ -1,0 +1,7 @@
+# Drawing Expansion baseline
+
+Product 0c64a2c, descendant of 8f4397f. Compared git ls-tree -r HEAD src/js to the same listing at read-only paintx Icon-Change 7a25940db6dc0c9fb538e66d6762dbaeb27a1064. Zero differences across 317 files including 296 JS-family files. No imports from the reference. See baseline.tsv for pre-change registry and local menu visibility, source and direct dependencies. Hidden means no explicit local command, not proof that no other invocation exists.
+
+Fallback 0.3.0 SHA-256 44c263efc3cb62162a3ab3f4fc6128e4c56fe692879c9798f9a07b5de266f5db. Node 24.22.3 npm ci, lint, web build (three size warnings), 106 entitlement checks passed. Prior external welcome assertion failure recorded in submission/REPORT.md. Offline unpacked Chromium showed nine primary tools. Shapes > Bézier activated via exception despite absent ID. A closed brush loop stayed type brush after bucket click with “This layer must contain an image”. Fill.fill_empty colors the whole selection by construction. Preserve vector data and use document sampling. Tool visibility, active getter and activation, menu filtering, shortcuts, module guards and internal style checks all require consistent decisions.
+
+Product code under MIT-LICENSE.txt. Existing glfx header MIT Evan Wallace 2011. ImageFilters embeds a source attribution but no license at its header. Verify embedded rights independently before distribution. No third-party additions. Preserve existing package notices, local fonts, dependency audit, AVIF and PSD exclusions. No codec or worker claims from source presence.
