@@ -7,9 +7,10 @@ const dir = path.resolve(process.argv[2] || 'build/paintx');
 	const context = await chromium.launchPersistentContext('', {
 		executablePath: process.env.CHROMIUM || chromium.executablePath(),
 		ignoreDefaultArgs:['--disable-extensions'], headless: !process.env.TOOLBAR, viewport:{width:1280,height:720}, acceptDownloads:true,
-		args:process.env.HTTP_FIXTURE ? [] : ['--force-renderer-accessibility','--disable-extensions-except='+dir, '--load-extension='+dir],
+		args:process.env.HTTP_FIXTURE ? [] : ['--host-resolver-rules=MAP * ~NOTFOUND','--force-renderer-accessibility','--disable-extensions-except='+dir, '--load-extension='+dir],
 	});
 	const errors = [];
+	await context.route('https://dearpaint.online/', route => route.fulfill({body:'Offline welcome fixture'}));
 	try {
 		let url;
 		if (process.env.HTTP_FIXTURE) {

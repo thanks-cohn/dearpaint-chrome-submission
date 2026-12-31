@@ -11,7 +11,7 @@ const profile=fs.mkdtempSync('/tmp/gate-browser-');
 const root=upgrade?path.join(profile,'unpacked'):dir;
 if(upgrade) fs.cpSync(path.resolve(process.argv[4]),root,{recursive:true});
 const manifest=require(path.join(root,'manifest.json'));
-assert.equal(manifest.version,live?'0.4.0':'0.2.0');
+assert.equal(manifest.version,live?'0.4.1':'0.2.0');
 const seen=new Set();
 let context,page,url,original,step='startup';
 async function restore(){

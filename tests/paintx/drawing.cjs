@@ -16,7 +16,7 @@ const suites = process.argv.slice(3);
 		const c=await chromium.launchPersistentContext('',{
 			deviceScaleFactor:process.env.HIDPI?2:1,
 			executablePath:chromium.executablePath(),headless:true,ignoreDefaultArgs:['--disable-extensions'],
-			args:[process.env.NO_GL?'--disable-webgl':'--enable-unsafe-swiftshader','--disable-extensions-except='+dir,'--load-extension='+dir],
+			args:['--host-resolver-rules=MAP * ~NOTFOUND',process.env.NO_GL?'--disable-webgl':'--enable-unsafe-swiftshader','--disable-extensions-except='+dir,'--load-extension='+dir],
 		});
 		try {
 			await c.route('https://**',r=>r.fulfill({body:'offline'}));

@@ -21,8 +21,8 @@ if (live) {
 		throw Error('Invalid production trust');
 	config.resolve.alias['./release-profile.mjs$'] = path.join(dir, 'live-profile.mjs');
 	const manifest = require('../extension/manifest.json');
-	manifest.version = '0.4.0';
-	manifest.version_name = '0.4.0 DearPaint';
+	manifest.version = '0.4.1';
+	manifest.version_name = '0.4.1 DearPaint';
 	const host = 'https://baracrmlfizliuujmdez.supabase.co';
 	manifest.content_security_policy.extension_pages = manifest.content_security_policy.extension_pages.replace(
 		manifest.host_permissions[0].slice(0,-2), host);

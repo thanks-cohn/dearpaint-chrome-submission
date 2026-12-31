@@ -9,7 +9,7 @@ const profile=path.join(root,'profile');
 async function run(source,first) {
 	fs.cpSync(source,dir,{recursive:true});
 	const c=await chromium.launchPersistentContext(profile,{channel:'chromium',headless:true,ignoreDefaultArgs:['--disable-extensions'],
-		args:['--disable-extensions-except='+dir,'--load-extension='+dir]});
+		args:['--host-resolver-rules=MAP * ~NOTFOUND','--disable-extensions-except='+dir,'--load-extension='+dir]});
 	try {
 		await c.route('https://**',r=>r.fulfill({body:'offline'}));
 		await c.setOffline(true);
@@ -42,9 +42,9 @@ async function run(source,first) {
 		fs.rmSync(dir,{recursive:true});
 		const current=await run(process.argv[3],false);
 		assert.equal(old.version,'0.3.0');
-		assert.equal(current.version,'0.4.0');
+		assert.equal(current.version,'0.4.1');
 		assert.equal(current.id,old.id);
 		assert.ok(current.pixels===old.pixels);
-		console.log('Same unpacked ID, 0.3.0 to 0.4.0, old project pixels and skin passed');
+		console.log('Same unpacked ID, 0.3.0 to 0.4.1, old project pixels and skin passed');
 	} finally {fs.rmSync(root,{recursive:true,force:true});}
 })().catch(e=>{console.error(e);process.exitCode=1});
