@@ -5,7 +5,7 @@ const evidence=process.argv[3];
 (async()=>{
 	const context=await chromium.launchPersistentContext(process.env.DP_PROFILE || '',{
 		channel:'chromium',headless:true,ignoreDefaultArgs:['--disable-extensions'],
-		args:['--load-extension='+dir,'--disable-extensions-except='+dir],
+		args:['--host-resolver-rules=MAP * ~NOTFOUND','--load-extension='+dir,'--disable-extensions-except='+dir],
 		viewport:{width:1440,height:960},
 	});
 	try {
@@ -98,7 +98,8 @@ const evidence=process.argv[3];
 		await page.click('#dp-buy');
 		await expect(page.locator('.dp-notice')).toContainText('unavailable');
 		await expect(page.locator('#dp-buy')).toBeEnabled();
-		await expect(page.locator('#lasso')).not.toBeVisible();
+		await expect(page.locator('#lasso')).toBeVisible();
+		await expect(page.locator('#heal')).not.toBeVisible();
 		if(evidence){
 			await page.click('#dp-license');
 			await page.screenshot({path:evidence+'/license.png'});

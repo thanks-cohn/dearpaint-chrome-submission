@@ -57,16 +57,18 @@ module.exports = async function composite({page,menu}) {
 	const dir = process.env.DP_FREE_REOPEN;
 	const context = dir ? await require('@playwright/test').chromium.launchPersistentContext('', {
 		channel:'chromium',headless:true,ignoreDefaultArgs:['--disable-extensions'],
-		args:['--load-extension='+dir,'--disable-extensions-except='+dir],
+		args:['--host-resolver-rules=MAP * ~NOTFOUND','--load-extension='+dir,'--disable-extensions-except='+dir],
 	}) : page.context();
 	if (dir) await context.setOffline(true);
 	try {
 		const other = await context.newPage();
-		await other.goto(page.url());
+		const worker = dir && (context.serviceWorkers()[0] || await context.waitForEvent('serviceworker'));
+		await other.goto(dir ? new URL('index.html',worker.url()).href : page.url());
 		await other.waitForFunction(()=>window.Layers && !AppConfig.need_render);
 		if (dir) {
 			await other.waitForSelector('#dp-buy');
-			expect(await other.locator('#lasso').isVisible()).toBe(false);
+			await expect(other.locator('#lasso')).toBeVisible();
+			await expect(other.locator('#heal')).toBeHidden();
 		}
 		const [picker] = await Promise.all([other.waitForEvent('filechooser'),other.evaluate(()=>window.FileOpen.project())]);
 		await picker.setFiles({name:'layers.json',mimeType:'application/json',buffer:Buffer.from(project)});

@@ -21,6 +21,10 @@ module.exports = [
 	},
 	js.configs.recommended,
 	{
+		files: ['docs/drawing/*.{cjs,mjs}'],
+		languageOptions: { globals: globals.node },
+	},
+	{
 		files: ['extension/*.js'],
 		languageOptions: { globals: { ...globals.browser, chrome: 'readonly' } },
 	},

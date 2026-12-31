@@ -5,7 +5,7 @@ import {execFileSync} from 'node:child_process';
 import {pair,issueLease,thumb} from '../../src/js/unlimited/licensing/premium-crypto.mjs';
 import {seal,now,audience} from '../../src/js/unlimited/licensing/premium-contract.mjs';
 import {licensingProfile as profile} from '../../src/js/unlimited/licensing/release-profile.mjs';
-export async function installFixture(expired=false) {
+export async function buildSandbox() {
 	if (profile.mode !== 'sandbox' || !fs.existsSync('.temporary-drawing-test')) throw Error('Disposable sandbox required');
 	const root=await pair(), leaf=await pair();
 	const file='src/js/unlimited/licensing/sandbox-trust.json';
@@ -14,6 +14,10 @@ export async function installFixture(expired=false) {
 		fs.writeFileSync(file,JSON.stringify({...JSON.parse(original),root:root.jwk}));
 		execFileSync(process.execPath,['tools/extension.cjs'],{env:{...process.env,DEARPAINT_RELEASE:'',PAINTX_FAST:'1'}});
 	} finally { fs.writeFileSync(file,original); }
+	return {root,leaf};
+}
+export async function installFixture(expired=false) {
+	const {root,leaf}=await buildSandbox();
 	return async p=>{
 		const jwk=await p.evaluate(async()=>{
 			const keys=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},false,['sign','verify']);
