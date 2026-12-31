@@ -135,3 +135,17 @@ body.theme-dark[data-skin=floppy] {
 .dp-looks .art {background:repeating-conic-gradient(#444 0 25%,#555 0 50%) 0 0/20px 20px;margin:10px 0}
 .dp-looks .choices {display:flex;align-items:center;flex-wrap:wrap;gap:4px}
 .dp-looks .choices button:first-of-type {background:#77e3c6;color:#122922}
+
+/* Two adjacent tools occupy the original sidebar width. */
+#tools_container {display:grid; grid-template-columns:repeat(2,28px); gap:3px; padding:4px; align-content:start; overflow-x:hidden}
+#tools_container > .item {width:28px; height:31px; margin:0}
+#tools_container > button {grid-column:1/-1; width:100%; margin:0}
+#tools_container .line:after {background-image:url('images/icons/line-segment.svg')}
+#tools_container .bezier_curve:after {background-image:url('images/icons/curve-handles.svg')}
+@media (max-height:620px) {
+	#tools_container > .item {height:26px}
+	#tools_container > button {padding:3px 0}
+}
+@media (min-width:460px) and (max-width:700px) {
+	#tools_container.sidebar_left {position:relative;transform:none;visibility:visible}
+}

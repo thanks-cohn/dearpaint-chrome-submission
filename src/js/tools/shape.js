@@ -83,6 +83,11 @@ class Shape_class extends Base_tools_class {
 			this.set_last_shape(button, this.Helper.getCookie('last_shape'));
 		}
 		var is_active = this.is_shape(name);
+		if (config.PAINTX && ['line','bezier_curve'].includes(name)) {
+			button.classList.remove('active');
+			this.close_menu();
+			return;
+		}
 		button.classList.toggle('active', is_active);
 		if (!is_active) {
 			this.close_menu();

@@ -13,6 +13,8 @@ const shortcutsDefinition = {
 	'tool/magic_wand': ['W'],
 	'tool/brush': ['B'],
 	'tool/pencil': ['Shift+B'],
+	'tool/bezier_curve': ['P'],
+	'tool/line': ['Shift+L'],
 	'tool/pick_color': ['I'],
 	'tool/erase': ['E'],
 	'tool/magic_erase': ['Shift+E'],

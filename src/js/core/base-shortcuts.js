@@ -1,3 +1,4 @@
+import {canUse} from '../unlimited/features.mjs';
 /*
  * miniPaint - https://github.com/viliusle/miniPaint
  * author: Vilius L.
@@ -184,6 +185,7 @@ class Base_shortcuts_class {
 	}
 
 	run(id) {
+		if (config.PAINTX && !canUse(id)) return;
 		var command = this.commands.get(id);
 		if (command.target != undefined) {
 			//same as click on menu item

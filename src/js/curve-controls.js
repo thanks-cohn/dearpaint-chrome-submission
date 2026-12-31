@@ -4,7 +4,7 @@ import {pathOf,segments,straighten} from './libs/curve-path.js';
 import {from_path} from './libs/selection-mask.js';
 
 export function curveControls(button) {
-	const anchor = button('Line / Curve', () => {
+	const anchor = button('Path', () => {
 		const layer = config.layer;
 		const curve = layer.type === 'bezier_curve' && !layer.status;
 		const line = layer.type === 'line' && !layer.status;
@@ -73,5 +73,6 @@ export function curveControls(button) {
 		menu.style.top = Math.max(0,Math.min(innerHeight-menu.offsetHeight,anchor.getBoundingClientRect().top))+'px';
 	});
 	anchor.id = 'curve-controls';
+	anchor.title = 'Bend a line, extend a curve, close a path or set fill and stroke';
 	return anchor;
 }

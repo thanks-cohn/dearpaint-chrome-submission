@@ -79,9 +79,9 @@ export function setup_paintx() {
 	}
 	document.body.append(quick);
 	const tools = document.getElementById('tools_container');
-	const labels = {select:'Select / Move', selection:'Pixel Selection', text:'Add Text', brush:'Draw',
-		erase:'Eraser', pick_color:'Color Picker', crop:'Crop', shape:'Shapes', fill:'Fill'};
-	for (const name of ['lasso','magic_wand','clone','heal','remove','pencil','blur','sharpen','smudge','desaturate','dodge_burn','magic_erase','gradient','transform','bulge_pinch']) {
+	const labels = {select:'Select / Move', selection:'Pixel Selection', text:'Add Text', brush:'Brush', pencil:'Pencil', line:'Line', bezier_curve:'Pen / Bézier',
+		erase:'Eraser', pick_color:'Eyedropper', crop:'Crop', shape:'Shapes', fill:'Paint Bucket'};
+	for (const name of ['lasso','magic_wand','clone','heal','remove','blur','sharpen','smudge','desaturate','dodge_burn','magic_erase','gradient','transform','bulge_pinch']) {
 		const tool = config.TOOLS.find(item => item.name == name);
 		if (tool.visible !== false) labels[name] = name == 'remove' ? 'Classic Remove · Esc to cancel' : tool.title || name[0].toUpperCase() + name.slice(1).replaceAll('_',' ');
 	}
@@ -90,7 +90,15 @@ export function setup_paintx() {
 		el.tabIndex = 0;
 		el.setAttribute('role', 'button');
 		el.setAttribute('aria-label', label);
-		el.title = label + (id == 'text' ? ' · Click the canvas to type' : '');
+		const tips = {
+			text:'Click the canvas to type', pencil:'Draw crisp square pixels', brush:'Paint smooth or soft strokes',
+			line:'Drag a straight segment. Hold Shift to constrain', bezier_curve:'Drag twice to place endpoints and handles',
+			fill:'Fill an enclosed area or sample visible layers', pick_color:'Sample a color',
+			erase:'Erase pixels', shape:'Choose an editable shape',
+		};
+		const shortcut = app.Shortcuts.get_tool_label(id);
+		el.title = [label, tips[id], shortcut].filter(Boolean).join(' · ');
+		if (shortcut) el.setAttribute('aria-keyshortcuts', shortcut);
 		el.addEventListener('keydown', e => {
 			if (e.key == 'Enter' || e.key == ' ') {
 				e.preventDefault();
@@ -101,13 +109,14 @@ export function setup_paintx() {
 	const import_image = button('Import', () => command('file/open.open_file'));
 	import_image.title = 'Import Image · PNG, JPEG, WebP';
 	import_image.setAttribute('aria-label', 'Import Image');
-	tools.prepend(import_image,curveControls(button));
+	const essentials = ['brush','pencil','line','bezier_curve','erase','fill','pick_color','shape','select','selection','text','crop'];
+		tools.prepend(import_image,...essentials.map(id=>tools.querySelector('#'+id)),curveControls(button));
 	const looks = button(canUse('layer/style.paste') ? 'Looks' : 'Try Plus',openLooks);
 	looks.id='dp-looks';
 	tools.querySelector('#curve-controls').after(looks);
 	const resize = button('Resize', () => command('image/resize.resize'));
 	resize.title = 'Resize Image';
-	tools.querySelector('#crop').after(resize);
+	tools.append(resize);
 	for (const [label, group, prefix] of [['Rotate','Image','Rotate Document'], ['Flip','Layer','Flip Layer']]) {
 		const item = button(label, () => {
 			const box = item.getBoundingClientRect();

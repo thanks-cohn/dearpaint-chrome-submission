@@ -802,6 +802,7 @@ export function configurePaintXTools() {
 		set: tool => { active = tool; },
 	});
 	for (const tool of config.TOOLS) {
+		if (tool.name === 'line' || tool.name === 'bezier_curve') tool.visible = true;
 		if (tool.name == 'remove') delete tool.attributes.method;
 		if (!canUse('tool/' + tool.name))
 			tool.visible = false;
