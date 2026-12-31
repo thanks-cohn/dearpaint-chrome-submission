@@ -20,14 +20,15 @@
 6. Added isolated signed client simulation for enrollment, USD 2.99 quote, redirect capture, restart, resume, unpaid cancellation, payment winning cancellation, malformed and unknown codes, second-profile restore, simulated slot denial, offline grace, expiry, renewal, revocation and repeated refresh. Purchase and restore during preview retained the original until explicit Apply. Undo restored it. Hosted checkout was replaced by a blank tab. No production trust or backend changes.
 7. Captured both skins and optional preview using original local fox artwork. Drafted listing, single-purpose statement, privacy and permission notes, reviewer steps and website wording. No external listing or website edits.
 
-## Regression status during wrap-up
+## Regression status at immediate handoff
 
 The 845-case broad web run started before the project and shortcut fixes. It extends the handoff's 839 cases with three sample and three sprite tests. The earlier four-worker attempt was interrupted for CPU contention. The replacement uses two workers and tracing off. The corrected-source 57-test run passed 54 and failed three. The original brush opacity, circle geometry, CPU/WebGL comparison, shortcut and security cases passed in that run. See [affected log](submission/0.4.2/evidence/affected.txt). Do not add overlapping run counts.
 
 - Web Help sample timed out waiting for idle. The web 4.7.1 fixture reported a blocked external resource and page errors in the offline environment. The packaged reader had a separate successful migration check. Investigate font and rendering behavior without enabling external resources in production.
 - Mixed Arabic and Latin strings differed from native Arial in four direction/string comparisons at text.spec.js:407. Confirm font availability, glyph placement and text widths. The installed extension uses Liberation fonts. No claim of equivalence across fonts.
 - The signed fixture passed looks, reuse and 20 effects before a new profile unexpectedly showed Free at gallery startup. A possible race is the initial installation record write. The harness now waits for initialization and the licensing lock. Keep the initial failure in the record. No gate or expected entitlement was changed.
-- The broader web and remaining signed checks are in progress. Refresh this section with their terminal summaries before treating the evidence as final.
+- Broad web snapshot at immediate handoff: 656 passed, 4 failed, 9 skipped, 176 without a recorded outcome out of 845. See [web snapshot](submission/0.4.2/evidence/web-snapshot.txt). The run was still active at the requested cutoff. No final total is claimed. The four observed failures were shortcut count (fixed and retested), Help sample, sample round trip and the offline legacy fixture. Rerun the documented web command in a fresh environment.
+- Signed continuation passed gallery, boundaries, cross-profile Free reopening with identical composite pixels, retouch and batch through 100 inputs. Expired and no-WebGL runs passed. See plus-initial.txt, plus-continuation.txt, expired.txt and nogl.txt. Lint passed and webpack completed with three performance warnings. All final installed groups have passing evidence across the runs. See [verification report](submission/0.4.2/VERIFICATION.md).
 
 ## Remaining release gates
 

@@ -78,10 +78,10 @@ Running 57 tests using 1 worker
 
        at helpers.js:267
 
-      265 | 		await page.waitForTimeout(250);
-      266 | 	}
-    > 267 | 	throw new Error('App did not become idle in ' + timeout + 'ms');
-          | 	      ^
+      265 |             await page.waitForTimeout(250);
+      266 |     }
+    > 267 |     throw new Error('App did not become idle in ' + timeout + 'ms');
+          |           ^
       268 | }
       269 |
       270 | /**
@@ -118,9 +118,9 @@ Running 57 tests using 1 worker
 
       38 |
       39 | async function finish(page, report) {
-    > 40 | 	expect(report.errors).toEqual([]);
-         | 	                      ^
-      41 | 	expect(await h.get_alert_errors(page)).toEqual([]);
+    > 40 |      expect(report.errors).toEqual([]);
+         |                            ^
+      41 |      expect(await h.get_alert_errors(page)).toEqual([]);
       42 | }
       43 |
         at finish (/tmp/recheck/tests/smoke/sample.spec.js:40:24)
@@ -163,38 +163,38 @@ Running 57 tests using 1 worker
     +   },
     + ]
 
-      454 | 	}
-      455 | 	await info.attach('results', { body: JSON.stringify(results, null, '\t') });
-    > 456 | 	expect(results.filter((item) => item.width > 3 || item.different > 12)).toEqual([]);
-          | 	                                                                        ^
-      457 | 	expect(report.errors).toEqual([]);
+      454 |     }
+      455 |     await info.attach('results', { body: JSON.stringify(results, null, '\t') });
+    > 456 |     expect(results.filter((item) => item.width > 3 || item.different > 12)).toEqual([]);
+          |                                                                             ^
+      457 |     expect(report.errors).toEqual([]);
       458 | });
       459 |
         at /tmp/recheck/tests/smoke/text.spec.js:456:74
 
     attachment #1: results (text/plain) ────────────────────────────────────────────────────────────
     [
-    	{
-    		"direction": "rtl",
-    		"text": "שלום עולם",
-    		"width": 0,
-    		"different": 0
-    	},
-    	{
-    		"direction": "rtl",
-    		"text": "שלום, עולם!",
-    		"width": 0,
-    		"different": 0
-    	},
-    	{
-    		"direction": "rtl",
-    		"text": "מחיר: 25.50$ (כולל מע\"מ)",
-    		"width": 0,
-    		"different": 0
-    	},
-    	{
-    		"direction": "rtl",
-    		"tex...
+        {
+                "direction": "rtl",
+                "text": "שלום עולם",
+                "width": 0,
+                "different": 0
+        },
+        {
+                "direction": "rtl",
+                "text": "שלום, עולם!",
+                "width": 0,
+                "different": 0
+        },
+        {
+                "direction": "rtl",
+                "text": "מחיר: 25.50$ (כולל מע\"מ)",
+                "width": 0,
+                "different": 0
+        },
+        {
+                "direction": "rtl",
+                "tex...
     ────────────────────────────────────────────────────────────────────────────────────────────────
 
     Error Context: ../recheck-results/text-right-to-left-same-result-as-browser-draws/error-context.md
