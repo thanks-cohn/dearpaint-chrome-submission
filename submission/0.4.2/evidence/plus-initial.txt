@@ -1,0 +1,46 @@
+drawing-looks [ '', 28, 31 ]
+screen White vinyl Plus PASS
+screen Neon type Plus PASS
+screen Warm film Plus PASS
+floppy White vinyl Plus PASS
+floppy Neon type Plus PASS
+floppy Warm film Plus PASS
+drawing-looks passed
+drawing-reuse [ '', 28, 31 ]
+Copied to another title, cleared and reused saved neon on a new project
+drawing-reuse passed
+drawing-effects [ '', 28, 31 ]
+blueprint PASS
+denoise PASS
+dot_screen PASS
+edge PASS
+emboss PASS
+gradient_map PASS
+grains PASS
+heatmap PASS
+hexagonal_pixelate PASS
+lens_blur PASS
+mosaic PASS
+motion_blur PASS
+oil PASS
+pencil PASS
+solarize PASS
+swirl PASS
+tilt_shift PASS
+unsharp_mask PASS
+vignette PASS
+zoom_blur PASS
+drawing-effects passed
+drawing-gallery [ 'none', 0, 0 ]
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+false !== true
+
+    at /tmp/releaseS/tests/paintx/drawing.cjs:50:11 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: 'strictEqual',
+  diff: 'simple'
+}

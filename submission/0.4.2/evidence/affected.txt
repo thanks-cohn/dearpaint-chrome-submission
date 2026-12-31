@@ -1,0 +1,206 @@
+[WebServer] (node:45237) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:45397) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 57 tests using 1 worker
+
+(node:46160) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/smoke/brush.spec.js:385:1 › brush: opacity of whole stroke with alpha of color, flow adds up (45.6s)
+  ✓   2 tests/smoke/file.spec.js:85:1 › opened PNG is saved to the same file (3.8s)
+  ✓   3 tests/smoke/file.spec.js:121:1 › second image is a layer, flat file asks before merging layers (5.2s)
+  ✓   4 tests/smoke/file.spec.js:154:1 › document size chosen by user is kept, opened image is centered (8.4s)
+  ✓   5 tests/smoke/file.spec.js:192:1 › JPG asks quality once, transparency of PNG is kept by default (9.9s)
+  ✓   6 tests/smoke/file.spec.js:226:1 › new document: Ctrl+S is Save As, then saves to selected file (15.2s)
+  ✓   7 tests/smoke/file.spec.js:269:1 › type selected in browser dialog is used (7.8s)
+  ✓   8 tests/smoke/file.spec.js:281:1 › file changed or deleted by other program, no permission, failed write (10.4s)
+  ✓   9 tests/smoke/file.spec.js:328:1 › browser without file access: Save downloads file with the same name (9.9s)
+  ✓  10 tests/smoke/file.spec.js:346:1 › question on exit only with unsaved changes (4.6s)
+  ✓  11 tests/smoke/file.spec.js:381:1 › dropped file can be saved back, hint, internal drag, dialogs (7.4s)
+  ✓  12 tests/smoke/file.spec.js:421:1 › paste: image, file, SVG, data URL, text (8.2s)
+  ✓  13 tests/smoke/file.spec.js:457:1 › image added to document: centered, fitted, Select tool, document is not changed (13.8s)
+  ✓  14 tests/smoke/file.spec.js:508:1 › several images opened to empty document: it gets size of the largest one (5.6s)
+  ✓  15 tests/smoke/file.spec.js:526:1 › Edit > Paste reads clipboard (3.0s)
+  ✓  16 tests/smoke/file.spec.js:537:1 › wrong files show error and do not change document (5.1s)
+  ✓  17 tests/smoke/file.spec.js:556:1 › PSD with parts that were not opened exactly asks before overwriting (5.4s)
+  ✓  18 tests/smoke/file.spec.js:590:1 › export preview: old result is not shown for other type, slow encoding has Calculate & Preview (5.5s)
+  ✓  19 tests/smoke/layout.spec.js:36:1 › default shortcuts are valid (2.2s)
+  ✓  20 tests/smoke/layout.spec.js:63:1 › tools are selected with Photoshop keys (7.1s)
+  ✓  21 tests/smoke/layout.spec.js:92:1 › shortcuts of commands (8.3s)
+  ✓  22 tests/smoke/layout.spec.js:140:1 › shortcuts are ignored in inputs, dialogs and while painting (5.8s)
+  ✓  23 tests/smoke/layout.spec.js:174:1 › keys of other keyboard layouts (4.1s)
+  ✓  24 tests/smoke/layout.spec.js:190:1 › shortcuts can be changed (15.2s)
+  ✓  25 tests/smoke/layout.spec.js:251:1 › history panel shows steps and returns to them (16.6s)
+  ✓  26 tests/smoke/layout.spec.js:300:1 › freed steps are removed from history (4.9s)
+  ✓  27 tests/smoke/layout.spec.js:319:1 › panels: collapse, order, float, hide, remembered layout (11.4s)
+  ✓  28 tests/smoke/layout.spec.js:381:1 › panels: width, hide all, canvas uses free space (9.9s)
+  ✓  29 tests/smoke/layout.spec.js:420:1 › panels: long layers list scrolls inside of its panel (17.1s)
+  ✓  30 tests/smoke/layout.spec.js:452:1 › preview: proportions, moving visible area, zoom (11.1s)
+  ✓  31 tests/smoke/layout.spec.js:555:1 › status bar: zoom, size, mouse position, selection (7.2s)
+  ✓  32 tests/smoke/layout.spec.js:610:1 › status bar: units, hide, small screen (5.6s)
+  ✓  33 tests/smoke/layout.spec.js:645:1 › themes (4.7s)
+  ✘  34 tests/smoke/sample.spec.js:44:1 › sample image: opens from Help menu, shows main features, undo, JSON round trip (45.4s)
+(node:54375) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  35 tests/smoke/sample.spec.js:81:1 › JSON of version 4.7.1: old layer types are migrated, JSON round trip (8.1s)
+(node:54869) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  36 tests/smoke/sample.spec.js:106:1 › JSON with removed Effects > Borders filter: it becomes outside stroke style (2.6s)
+  ✓  37 tests/smoke/security.spec.js:44:2 › file with HTML in layer id is not opened (4.5s)
+  ✓  38 tests/smoke/security.spec.js:44:2 › file with HTML in filter id is not opened (3.7s)
+  ✓  39 tests/smoke/security.spec.js:52:1 › ids written as text are opened as numbers (4.6s)
+  ✓  40 tests/smoke/style.spec.js:171:1 › stroke of circle matches exact geometry (3.7s)
+  ✓  41 tests/smoke/style.spec.js:215:1 › CPU result equals WebGL result (16.5s)
+  ✓  42 tests/smoke/text.spec.js:66:1 › style for next letters: new line and pasted lines keep old text (4.4s)
+  ✓  43 tests/smoke/text.spec.js:81:1 › style is applied to active layer, selection can start at the end of line (9.9s)
+  ✓  44 tests/smoke/text.spec.js:111:1 › text of two layers: click from one to other saves the first one (8.8s)
+  ✓  45 tests/smoke/text.spec.js:133:1 › style of next layer: buttons pressed before click, other layers are not changed (5.5s)
+  ✓  46 tests/smoke/text.spec.js:148:1 › style without selection: whole layer, one step in history (6.1s)
+  ✓  47 tests/smoke/text.spec.js:164:1 › IME: keeps style, replaces selection, is undoable (6.8s)
+  ✓  48 tests/smoke/text.spec.js:191:1 › emoji is one letter (9.0s)
+  ✓  49 tests/smoke/text.spec.js:215:1 › click on rotated and on hidden text (9.4s)
+  ✓  50 tests/smoke/text.spec.js:236:1 › long word is not cut in "Word" mode, kerning and names of fonts (3.5s)
+  ✓  51 tests/smoke/text.spec.js:270:1 › layer without text is removed (14.2s)
+  ✓  52 tests/smoke/text.spec.js:316:1 › keys: undo while typing, words, Escape, Cmd, Caps Lock (8.7s)
+  ✓  53 tests/smoke/text.spec.js:369:1 › default size depends on image, until user changes it (2.7s)
+  ✘  54 tests/smoke/text.spec.js:407:1 › right to left: same result as browser draws (5.2s)
+(node:58347) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  55 tests/smoke/text.spec.js:460:1 › right to left: direction in top bar, typing, cursor, mouse, undo (11.3s)
+  ✓  56 tests/smoke/text.spec.js:516:1 › right to left: text in box is aligned to the right, spans of one word are joined (5.9s)
+  ✓  57 tests/smoke/text.spec.js:556:1 › selected letters and cursor are visible on layer with effects or mask (10.3s)
+
+
+  1) tests/smoke/sample.spec.js:44:1 › sample image: opens from Help menu, shows main features, undo, JSON round trip
+
+    Error: App did not become idle in 10000ms
+
+       at helpers.js:267
+
+      265 | 		await page.waitForTimeout(250);
+      266 | 	}
+    > 267 | 	throw new Error('App did not become idle in ' + timeout + 'ms');
+          | 	      ^
+      268 | }
+      269 |
+      270 | /**
+        at Object.wait_idle (/tmp/recheck/tests/smoke/helpers.js:267:8)
+        at /tmp/recheck/tests/smoke/sample.spec.js:47:17
+
+    Error Context: ../recheck-results/sample-sample-image-opens--95031-atures-undo-JSON-round-trip/error-context.md
+
+  2) tests/smoke/sample.spec.js:81:1 › JSON of version 4.7.1: old layer types are migrated, JSON round trip
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 17
+
+    - Array []
+    + Array [
+    +   "console.error: Failed to load resource: net::ERR_PROXY_CONNECTION_FAILED",
+    +   "pageerror: undefined",
+    +   "pageerror: undefined",
+    +   "pageerror: undefined",
+    +   "pageerror: undefined",
+    +   "pageerror: undefined",
+    +   "pageerror: undefined",
+    +   "pageerror: undefined",
+    +   "pageerror: undefined",
+    +   "pageerror: undefined",
+    +   "pageerror: undefined",
+    +   "pageerror: undefined",
+    +   "pageerror: undefined",
+    +   "pageerror: undefined",
+    +   "pageerror: undefined",
+    + ]
+
+      38 |
+      39 | async function finish(page, report) {
+    > 40 | 	expect(report.errors).toEqual([]);
+         | 	                      ^
+      41 | 	expect(await h.get_alert_errors(page)).toEqual([]);
+      42 | }
+      43 |
+        at finish (/tmp/recheck/tests/smoke/sample.spec.js:40:24)
+        at /tmp/recheck/tests/smoke/sample.spec.js:103:8
+
+    Error Context: ../recheck-results/sample-JSON-of-version-4-7-aaba4-re-migrated-JSON-round-trip/error-context.md
+
+  3) tests/smoke/text.spec.js:407:1 › right to left: same result as browser draws ──────────────────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 26
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "different": 36,
+    +     "direction": "rtl",
+    +     "text": "السعر 100 درهم (Test)",
+    +     "width": 2,
+    +   },
+    +   Object {
+    +     "different": 20,
+    +     "direction": "rtl",
+    +     "text": "ab مرحبا 12-34 cd",
+    +     "width": 2,
+    +   },
+    +   Object {
+    +     "different": 55,
+    +     "direction": "ltr",
+    +     "text": "السعر 100 درهم (Test)",
+    +     "width": 2,
+    +   },
+    +   Object {
+    +     "different": 20,
+    +     "direction": "ltr",
+    +     "text": "ab مرحبا 12-34 cd",
+    +     "width": 2,
+    +   },
+    + ]
+
+      454 | 	}
+      455 | 	await info.attach('results', { body: JSON.stringify(results, null, '\t') });
+    > 456 | 	expect(results.filter((item) => item.width > 3 || item.different > 12)).toEqual([]);
+          | 	                                                                        ^
+      457 | 	expect(report.errors).toEqual([]);
+      458 | });
+      459 |
+        at /tmp/recheck/tests/smoke/text.spec.js:456:74
+
+    attachment #1: results (text/plain) ────────────────────────────────────────────────────────────
+    [
+    	{
+    		"direction": "rtl",
+    		"text": "שלום עולם",
+    		"width": 0,
+    		"different": 0
+    	},
+    	{
+    		"direction": "rtl",
+    		"text": "שלום, עולם!",
+    		"width": 0,
+    		"different": 0
+    	},
+    	{
+    		"direction": "rtl",
+    		"text": "מחיר: 25.50$ (כולל מע\"מ)",
+    		"width": 0,
+    		"different": 0
+    	},
+    	{
+    		"direction": "rtl",
+    		"tex...
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../recheck-results/text-right-to-left-same-result-as-browser-draws/error-context.md
+
+  3 failed
+    tests/smoke/sample.spec.js:44:1 › sample image: opens from Help menu, shows main features, undo, JSON round trip
+    tests/smoke/sample.spec.js:81:1 › JSON of version 4.7.1: old layer types are migrated, JSON round trip
+    tests/smoke/text.spec.js:407:1 › right to left: same result as browser draws ───────────────────
+  54 passed (10.0m)

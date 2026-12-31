@@ -19,6 +19,9 @@ export async function buildSandbox() {
 export async function installFixture(expired=false) {
 	const {root,leaf}=await buildSandbox();
 	return async p=>{
+		// Let the initial Free installation finish writing its record before seeding.
+		await p.waitForSelector('#dp-license:enabled');
+		await p.evaluate(()=>navigator.locks.request('paintx-licensing',()=>{}));
 		const jwk=await p.evaluate(async()=>{
 			const keys=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},false,['sign','verify']);
 			window.drawingKeys={privateKey:keys.privateKey,jwk:await crypto.subtle.exportKey('jwk',keys.publicKey)};
