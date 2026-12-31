@@ -1,0 +1,1 @@
+Synthetic local drop, ellipse, browser cut, undo and paste passed

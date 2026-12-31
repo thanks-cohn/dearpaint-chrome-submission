@@ -1,0 +1,5 @@
+drawing-gallery [ '', 28, 31 ]
+Native formats { BMP: 'unsupported', AVIF: 'unsupported' }
+No WebGL preserved image
+Gallery, search, cancel, graded copies and duplicate filenames passed
+drawing-gallery passed

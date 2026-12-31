@@ -1,0 +1,70 @@
+drawing-toolbar [ 'none', 0, 0 ]
+screen brush b visible, shortcut and pointer passed
+screen pencil Shift+b visible, shortcut and pointer passed
+screen line Shift+l visible, shortcut and pointer passed
+screen bezier_curve p visible, shortcut and pointer passed
+screen erase e visible, shortcut and pointer passed
+screen fill Shift+g visible, shortcut and pointer passed
+screen pick_color i visible, shortcut and pointer passed
+screen shape u visible, shortcut and pointer passed
+screen distinct widths, undo/redo, project download, reopen and PNG passed
+floppy brush b visible, shortcut and pointer passed
+floppy pencil Shift+b visible, shortcut and pointer passed
+floppy line Shift+l visible, shortcut and pointer passed
+floppy bezier_curve p visible, shortcut and pointer passed
+floppy erase e visible, shortcut and pointer passed
+floppy fill Shift+g visible, shortcut and pointer passed
+floppy pick_color i visible, shortcut and pointer passed
+floppy shape u visible, shortcut and pointer passed
+floppy distinct widths, undo/redo, project download, reopen and PNG passed
+drawing-toolbar passed
+drawing-free [ 'none', 0, 0 ]
+screen path, fill, undo/redo, project, handles and selection passed
+screen brush loop fill and undo passed
+screen pencil loop fill and undo passed
+screen soft loop fill and undo passed
+floppy path, fill, undo/redo, project, handles and selection passed
+floppy brush loop fill and undo passed
+floppy pencil loop fill and undo passed
+floppy soft loop fill and undo passed
+drawing-free passed
+drawing-boundaries [ 'none', 0, 0 ]
+screen auto locked ink, boundaries and undo passed
+screen reference locked ink, boundaries and undo passed
+screen split locked ink, boundaries and undo passed
+screen gap locked ink, boundaries and undo passed
+screen closed locked ink, boundaries and undo passed
+screen selection locked ink, boundaries and undo passed
+screen rotated locked ink, boundaries and undo passed
+screen locked locked ink, boundaries and undo passed
+screen hidden locked ink, boundaries and undo passed
+screen brush symmetry passed
+floppy auto locked ink, boundaries and undo passed
+floppy reference locked ink, boundaries and undo passed
+floppy split locked ink, boundaries and undo passed
+floppy gap locked ink, boundaries and undo passed
+floppy closed locked ink, boundaries and undo passed
+floppy selection locked ink, boundaries and undo passed
+floppy rotated locked ink, boundaries and undo passed
+floppy locked locked ink, boundaries and undo passed
+floppy hidden locked ink, boundaries and undo passed
+floppy brush symmetry passed
+drawing-boundaries passed
+drawing-cloud [ 'none', 0, 0 ]
+screen cloud, locked outline, clipped shade, selected eye, revised handle and roundtrip passed
+floppy cloud, locked outline, clipped shade, selected eye, revised handle and roundtrip passed
+drawing-cloud passed
+drawing-looks [ 'none', 0, 0 ]
+screen White vinyl Free PASS
+screen Neon type Free PASS
+screen Warm film Free PASS
+floppy White vinyl Free PASS
+floppy Neon type Free PASS
+floppy Warm film Free PASS
+drawing-looks passed
+drawing-gallery [ 'none', 0, 0 ]
+Native formats { BMP: 'unsupported', AVIF: 'unsupported' }
+drawing-gallery passed
+drawing-font [ 'none', 0, 0 ]
+Local font file, text layer and metadata only passed
+drawing-font passed

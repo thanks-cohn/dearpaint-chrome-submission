@@ -1,0 +1,3 @@
+drawing-reuse [ '', 28, 31 ]
+Copied to another title, cleared and reused saved neon on a new project
+drawing-reuse passed

@@ -34,6 +34,10 @@ module.exports=async ({p,tool,click,drag})=>{
 		for (const mode of ['auto','reference','split','gap','closed','selection','rotated','locked','hidden']) {
 			await load({gap:mode==='gap'||mode==='closed',[mode]:true});
 			await tool('fill');
+			if (process.env.HIDPI) {
+				await p.evaluate(()=>Layers.Base_gui.GUI_preview.zoom(200));
+				await p.waitForFunction(()=>AppConfig.ZOOM===2 && !AppConfig.need_render);
+			}
 			await p.evaluate(async mode=>{
 				const a=AppConfig.TOOL.attributes;
 				a.sample.value=mode==='reference'?'#1 Ink':mode==='rotated'?'Visible':'Auto';
