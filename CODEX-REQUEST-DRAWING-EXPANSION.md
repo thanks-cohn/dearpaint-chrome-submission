@@ -8,10 +8,25 @@ Deliver a complete free drawing workflow with a mouse, stylus or touch. Keep Bé
 
 ## 1. Inventory before importing
 
-- Use the existing PaintX-derived miniPaint clone in this branch as the product and exclusive code source for feature extraction. Inspect src/js, configuration, menus, toolbar, shortcuts, actions, renderer, project serialization, tests and bundled dependencies. Compare with thanks-cohn/paintx Icon-Change at 7a25940db6dc0c9fb538e66d6762dbaeb27a1064 read-only for provenance if needed. Never merge branches or import another engine, upstream distribution, history or unrelated files.
-- Start at src/js/unlimited/features.mjs, config.js, config-menu.js, tools/fill.js, tools/shapes/bezier_curve.js, tools/pen.js and their actual dependencies. Trace each operation from UI to execution, including offline access. Bézier already has code and a config entry. Lasso and wand currently belong to paid Cutout. Reproduce failures before changing them.
+- Use the existing PaintX-derived miniPaint clone in this branch as the product and exclusive code source for feature extraction. Inspect src/js, configuration, menus, toolbar, shortcuts, actions, renderer, project serialization, tests and bundled dependencies. Use [our PaintX clone at Icon-Change](https://github.com/thanks-cohn/paintx/tree/7a25940db6dc0c9fb538e66d6762dbaeb27a1064/src/js) as the required read-only miniPaint reference. All 296 JS/TS-family files under src/js matched the destination by path and Git blob at audit time. Record the comparison again before porting. Never merge branches or import another engine, upstream distribution, history or unrelated files.
+- Start at src/js/unlimited/features.mjs, config.js, config-menu.js, tools/fill.js, tools/shapes/bezier_curve.js, tools/shapes/line.js and their actual dependencies. Trace each operation from UI to execution, including offline access. Bézier already has code and a config entry. Lasso and wand currently belong to paid Cutout. Reproduce failures before changing them.
 - Produce a row for every candidate below and every additional user-facing operation found in the clone. Record exact paths, operation IDs, current availability, target edition, dependencies, rights evidence, risk, implementation and test status. Distinguish working, hidden, gated, broken, partial, absent and excluded. Reuse working code, expose hidden features, repair incomplete ones and write original JS/TS for missing behavior. Continue through implementation and qualification.
 - Establish build and test baselines. Preserve prior failures separately. Make small reversible commits by workflow. Keep DearPaint branding, both skins, ten mascots, icons, existing project compatibility and compact toolbar. Keep all current free capabilities free and preserve paid functionality for existing owners.
+
+### Audit findings and implementation order
+
+- The reference contains no tools/pen.js or libs/path.js. Build connected paths using the existing editable Bézier and point-shape infrastructure where feasible. Verify the toolbar can actually activate it on a fresh free install. The existing bucket rejects vector targets. Compute a separate boundary mask from rendered outlines and paint on a writable layer beneath them, leaving the original editable.
+- The current registry assigns every families entry to unlimited and freeTools covers only tools. Introduce explicit free command IDs as well as free tools. Move lasso, wand, shape children, selection editing, clone, masks, groups, alignment, basic stroke/shadow and other section 3 fundamentals into the intended free routes. Keep a single canonical tier per operation. Split basic and premium style commands where necessary. Do not gate the entire Shapes or Fill menu. Verify old paid projects and guard unknown IDs.
+- First prove the free drawing loop. Next ship the three Plus demonstrations in section 5 as complete workflows, then the remaining free requirements and feasible Plus enhancements. Inventory every candidate. Keep unfinished or blocked extras out of sales copy. Preserve existing paid capabilities when moving other tools to Free. A narrower stable release takes priority over a long list of unfinished buttons.
+
+### Non-negotiable Free release tests
+
+Run on a clean installation with no license, no account and the network disabled. Require all cases to pass in both skins. A paywall, upgrade prompt or disabled essential control in these tasks blocks release.
+
+1. Draw a straight line, switch to Curve, drag both handles, edit endpoints, join segments, close and recolor the path. Reopen the project and move a handle again. Verify independent stroke and fill, undo and redo.
+2. Draw a closed loop with an ordinary brush on a transparent layer. Click inside with the bucket. Verify interior color, untouched exterior and preserved black ink. Repeat with the pencil and a soft antialiased brush. No tracing, manual selection, merging or conversion required.
+3. Draw a face with separate enclosed eyes and a mouth. Lock the ink, add a blank color layer below it and fill one eye. Verify the other eye and background remain unchanged, the locked layer is byte-identical and undo removes only that fill. Repeat with visible boundaries split across layers, including an editable curve. Test a one-pixel gap with closing off and on. Inspect for white fringes over dark and light backgrounds.
+4. Save, reopen and export full-size artwork without a watermark or payment. Add independent expected-Free assertions to tests/paintx/entitlements.mjs. Deriving expected results solely from the registry would let an accidental paywall pass. Verify real packaged interactions too.
 
 ## 2. Licensing and architecture
 
@@ -56,6 +71,36 @@ Give Plus a visible, compact place in the toolbar and offer relevant presets in 
 | Finish a photo | Crop and correct brightness and contrast | Compare the original with an adjustable color grade, film grain and vignette. Save the combination for another photo. |
 
 Provide original presets with useful defaults at different canvas resolutions. Give each result a before/after control, editable settings and a clear reset. Show only working, tested features. Keep the full library, saved custom presets and multi-layer style reuse in Plus. Keep basic outlines and shadows free.
+
+### What makes the one-time purchase useful tomorrow
+
+Sell an outcome people can repeat. Use the existing layer/style.js, libs/distance-field.js, libs/layer-styles.js, adjustment layers and local filter code as starting points. Validate the actual renderer and free fallback on each device. These are proposed workflows, not claims that all the commands already exist.
+
+- **Sticker Sheet.** Combine a silhouette outline, offset shadow and automatic transparent padding into a single preview. Offer white vinyl, dark badge and pastel variants. Detect opaque backgrounds and offer free selection tools to isolate the subject. Keep holes recognizable and avoid clipping shadows at the canvas edge. Let Plus apply a saved look to multiple selected layers and lay them out on a printable sheet with adjustable margins.
+- **Poster Lettering.** Offer original neon, vintage ink and dimensional title presets built from editable style stacks. Render the user's actual title in each thumbnail. Keep text editable, scale stroke widths with type size and provide one-click reuse on a second title. Verify a long title, a transparent logo and undo after a multi-layer change.
+- **Photo Finish.** Offer warm film, cool contrast and monochrome presets with a strength slider and split view. Preserve the original pixels through adjustment layers. Let Plus save a recipe, apply it to several local photos and export copies with unique filenames. Show progress and cancellation. Do not overwrite originals.
+- **Illustrator follow-up.** Preview one hand-drawn stroke repeated around a movable center. Plus adds radial repeats, alternating reflections and reusable pattern presets. Basic horizontal and vertical mirrors remain free. Aim for this as the next paid addition after the three launch workflows.
+
+### Upgrade panel copy and discovery
+
+Use one compact entry labeled “Try Plus” and relevant optional previews. Lead with the result for the current selection. Show the price and included tools together. Example copy for a completed build follows.
+
+> **Turn your drawing into a sticker sheet**
+>
+> Pick a border, adjust the shadow and arrange your stickers for printing. Save the look for your next drawing.
+>
+> **Unlock all of DearPaint+ for $2.99 once**
+>
+> Includes editable lettering and photo presets. No subscription.
+>
+> [Compare]  [Unlock Plus]  [Restore purchase]  [Back to drawing]
+
+Adapt the first two lines for text and photos. After purchase, return to the exact project and offer Apply. Remove sales prompts for verified owners. Show the full one-time price at any checkout entry. Use existing localized prices if available. Never promise unshipped features, perpetual updates or guaranteed results.
+
+### Validate the offer before claiming success
+
+- With consenting testers, give at least five first-time users the same unprompted task of drawing and coloring a character, then invite them to explore optional finishing tools. Record how many complete the free task, discover Plus, can describe a specific use, understand the one-time price and independently choose a favorite result. Ask “What would you use again?” before asking about willingness to pay. Separate actual purchases from stated interest.
+- Treat four of five completing the free task and recognizing the price without help as an initial usability target only. For missed targets, fix the confusing interaction and retest. Compare sticker, lettering and photo demonstrations using the same art and decision criteria. Test for repeat value by applying a saved style to a second project. Report observations and sample size. If no participants are available, deliver a runnable script and mark the study pending. No invented results, live checkout, telemetry or outreach.
 
 ### Purchase experience and acceptance
 
