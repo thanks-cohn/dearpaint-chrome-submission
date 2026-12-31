@@ -14,8 +14,9 @@ const { expect } = require('@playwright/test');
  */
 function get_menu_targets() {
 	var file = path.join(__dirname, '..', '..', 'src', 'js', 'config-menu.js');
-	var code = fs.readFileSync(file, 'utf8').replace(/export\s+default\s+menuDefinition\s*;?/, 'return menuDefinition;');
-	var menu = new Function(code)();
+	// The menu imports the access registry. Load the module without configuring
+	// the extension menu so web smoke tests still see every original target.
+	var menu = require(file).default;
 
 	var result = [];
 	(function walk(items, parents) {

@@ -1,3 +1,4 @@
+import {encodeNative} from '../../libs/native-export.mjs';
 import app from './../../app.js';
 import config from './../../config.js';
 import Base_layers_class from './../../core/base-layers.js';
@@ -49,6 +50,12 @@ class File_save_class {
 		//formats with layers
 		this.LAYERED_TYPES = config.PAINTX ? ['JSON'] : ['JSON', 'PSD'];
 		if (config.PAINTX) {
+			const probe = document.createElement('canvas');
+			probe.width = probe.height = 8;
+			for (const key of ['BMP','AVIF']) {
+				const title = this.SAVE_TYPES[key];
+				encodeNative(probe,key,0.9).then(()=>{this.SAVE_TYPES[key]=title;}).catch(()=>{});
+			}
 			for (const key of Object.keys(this.SAVE_TYPES)) {
 				if (!['PNG', 'JPG', 'WEBP'].includes(key)) delete this.SAVE_TYPES[key];
 			}
@@ -912,6 +919,7 @@ class File_save_class {
 	 * @returns {Promise<Blob>}
 	 */
 	encode(canvas, type, quality) {
+		if (config.PAINTX && ['BMP','AVIF'].includes(type)) return encodeNative(canvas,type,quality);
 		if (config.PAINTX && !['PNG','JPG','WEBP'].includes(type)) return Promise.reject(Error('Unsupported type.'));
 		if (type == 'AVIF') {
 			return this.encode_avif(canvas, quality);

@@ -255,7 +255,7 @@ class Layer_style_class {
 			className: 'side_panel',
 			overlay: false,
 			live: true,
-			params: this.get_params(type, values).filter(field => !config.PAINTX || canUse('layer/style.copy')
+			params: this.get_params(type, values).filter(field => !config.PAINTX || canUse('style/advanced')
 				|| !['position', 'spread'].includes(field.name)),
 			on_load: (params) => {
 				set_styles(get_styles(params));

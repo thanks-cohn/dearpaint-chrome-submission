@@ -1,3 +1,4 @@
+import {canUse} from '../../unlimited/features.mjs';
 import app from './../../app.js';
 import config from './../../config.js';
 import Base_layers_class from './../../core/base-layers.js';
@@ -27,6 +28,7 @@ class Tools_contentFill_class {
 			return;
 		}
 
+		const target = config.layer;
 		var settings = {
 			title: 'Extend edges',
 			preview: true,
@@ -52,7 +54,8 @@ class Tools_contentFill_class {
 				{name: "clone_count", title: "Clone count:", value: 15, range: [10, 50]},
 			],
 			on_finish: function (params) {
-				_this.apply_affect(params);
+				if (config.layer !== target || app.Layers.warn_if_locked(target)) return;
+				if (!config.PAINTX || canUse('tools/content_fill.content_fill')) _this.apply_affect(params);
 			},
 		};
 		this.POP.show(settings);

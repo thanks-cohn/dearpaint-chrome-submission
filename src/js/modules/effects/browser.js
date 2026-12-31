@@ -24,6 +24,8 @@ class Effects_browser_class extends Base_tools_class {
 			return;
 		}
 
+		const target = app.Config.layer;
+		const generation = this.generation = (this.generation || 0)+1;
 		var groups = this.get_effects_list();
 		var thumb = this.get_thumb();
 
@@ -38,12 +40,18 @@ class Effects_browser_class extends Base_tools_class {
 		//let dialog appear before thumbnails are generated
 		await new Promise(r => setTimeout(r, 10));
 		for (var item of groups.flatMap((group) => group.items)) {
-			if (this.POP.active != true) {
+			await new Promise(resolve=>requestAnimationFrame(resolve));
+			if (this.POP.active != true || generation !== this.generation || target !== app.Config.layer) {
 				return; //dialog was closed
 			}
 			var canvas = this.POP.el.querySelector('canvas[data-target="' + item.target + '"]');
 			if (typeof item.object.demo == 'function') {
-				item.object.demo(canvas, thumb, thumb.scale);
+				try {
+					item.object.demo(canvas, thumb, thumb.scale);
+				} catch {
+					canvas.parentElement.setAttribute('aria-disabled','true');
+					canvas.parentElement.title='Preview unavailable on this device';
+				}
 			}
 		}
 	}
@@ -111,6 +119,9 @@ class Effects_browser_class extends Base_tools_class {
 	build_item(item, thumb) {
 		var node = document.createElement('div');
 		node.classList.add('item');
+		node.tabIndex=0;
+		node.setAttribute('role','button');
+		node.onkeydown=event=>{if (event.key==='Enter' || event.key===' ') node.click();};
 		node.dataset.target = item.target;
 		node.dataset.search = (item.title + ' ' + this.Tools_translate.get_text(item.title)).toLowerCase();
 		node.title = this.Tools_translate.get_text(item.title);
@@ -128,6 +139,7 @@ class Effects_browser_class extends Base_tools_class {
 		node.appendChild(title);
 
 		node.addEventListener('click', () => {
+			if (node.hasAttribute('aria-disabled')) return;
 			this.POP.hide();
 			app.GUI.GUI_menu.emit('select_target', item.target, { target: item.target });
 		});
@@ -173,10 +185,11 @@ class Effects_browser_class extends Base_tools_class {
 	 * last group.
 	 */
 	get_effects_list() {
-		var menu = menu_definition.find((item) => item.name == 'Effects');
+		var menu = menu_definition.find((item) => item.name == (app.Config.PAINTX ? 'DearPaint+' : 'Effects'));
 		var groups = [];
 		var other = { title: null, items: [] };
 		var add = (definition, items) => {
+			if (app.Config.PAINTX && !definition.target?.startsWith('effects/')) return;
 			if (definition.target == undefined || definition.target == 'effects/browser.browser') {
 				return;
 			}

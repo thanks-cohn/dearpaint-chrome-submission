@@ -40,7 +40,7 @@ export async function openLooks() {
 	const last=()=>app.State.action_history[app.State.action_history_index-1];
 	const previous=last();
 	const valid=()=>config.layer===layer && previous===last() && config.layers.includes(layer);
-	const paid=()=>canUse('layer/style.paste') && canUse('layer/adjustment.edit');
+	const paid=()=>canUse('looks/apply');
 	const dialog=document.createElement('dialog');
 	dialog.className='dp-looks';
 	dialog.innerHTML=`
@@ -139,14 +139,14 @@ export async function openLooks() {
 		if (paid()) {
 			button(choicesBox,'Apply',apply);
 			button(choicesBox,'Save look',()=>{
-				if (!paid() || !valid()) return;
+				if (!canUse('looks/save') || !valid()) return;
 				try {
 					localStorage.setItem(key,JSON.stringify(data()));
 					status.textContent='Saved on this device.';
 				} catch { status.textContent='Local storage unavailable.'; }
 			});
 			button(choicesBox,'Load look',()=>{
-				if (!paid()) return;
+				if (!canUse('looks/save')) return;
 				try {
 					const value=JSON.parse(localStorage.getItem(key));
 					if (!names.includes(value.look) || !Number.isInteger(value.strength) || (editing && !grades.includes(value.look))) throw Error();

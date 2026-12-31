@@ -97,6 +97,7 @@ config.FONTS = [
 config.BRUSH_PRESETS = {
 	'Hard Round': { hardness: 100, spacing: 10, smoothing: 10, pressure: false },
 	'Soft Round': { hardness: 0, spacing: 10, smoothing: 10, pressure: false },
+	'Airbrush': { hardness: 0, spacing: 6, smoothing: 12, pressure: false, flow: 18 },
 	'Ink Pen': { hardness: 100, spacing: 10, smoothing: 40, pressure: true },
 	'Soft Pen': { hardness: 30, spacing: 10, smoothing: 20, pressure: true },
 	'Dotted Line': { hardness: 100, spacing: 200, smoothing: 30, pressure: false },
@@ -794,11 +795,11 @@ export function configurePaintXTools() {
 	config.FONTS = ['LiberationSans', 'LiberationSerif', 'LiberationMono'];
 	const font = config.TOOLS.find(item => item.name == 'text').attributes.font;
 	font.value = config.FONTS[0];
-	font.values = () => config.FONTS;
+	font.values = () => [...config.FONTS, '[Load local font...]'];
 	let active = config.TOOL;
 	const brush = active;
 	Object.defineProperty(config, 'TOOL', {
-		get: () => active && (canUse('tool/' + active.name)) ? active : brush,
+		get: () => active && canUse('tool/' + active.name) ? active : brush,
 		set: tool => { active = tool; },
 	});
 	for (const tool of config.TOOLS) {

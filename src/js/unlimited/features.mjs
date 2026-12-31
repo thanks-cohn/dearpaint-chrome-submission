@@ -10,16 +10,16 @@ export const freeCommands = {
 	Group: 'layer/group.new layer/group.group layer/group.ungroup',
 	Outline: 'layer/style.stroke layer/style.drop_shadow',
 	Layers: 'layer/raster.raster layer/lock.toggle layer/merge.merge layer/flatten.flatten layer/composition.composition layer/visibility.toggle',
-	Document: 'file/print.print file/quicksave.quicksave file/quickload.quickload image/trim.trim image/skew.skew',
+	Document: 'image/transform.transform file/print.print file/quicksave.quicksave file/quickload.quickload image/trim.trim image/skew.skew',
 	Workspace: 'view/grid.grid view/grid.settings view/guides.toggle view/guides.insert view/guides.update view/guides.remove view/ruler.ruler view/full_screen.fs view/panels.toggle_all tools/search.search help/shortcuts.shortcuts',
 	Layout: 'layer/align.left layer/align.center layer/align.right layer/align.top layer/align.middle layer/align.bottom layer/align.distribute_horizontal layer/align.distribute_vertical',
 };
 export const families = {
 	Adjustment: 'layer/adjustment.levels layer/adjustment.curves layer/adjustment.hue_saturation layer/adjustment.exposure layer/adjustment.color_balance layer/adjustment.edit layer/adjustment.clip',
-	Illustration: 'tool/brush_repeat',
 	Retouch: 'tool/heal tool/remove tool/bulge_pinch tools/content_fill.content_fill',
 	Color: 'image/adjust.levels image/adjust.curves image/vibrance.vibrance image/histogram.histogram image/palette.palette image/decrease_colors.decrease_colors',
 	Style: 'layer/style.inner_shadow layer/style.inner_glow layer/style.bevel layer/style.outer_glow layer/style.color_overlay layer/style.gradient_overlay layer/style.copy layer/style.paste layer/style.clear',
+	Gallery: 'effects/browser.browser',
 	Finish: 'blueprint denoise dot_screen edge emboss gradient_map grains heatmap hexagonal_pixelate lens_blur mosaic motion_blur oil pencil solarize swirl tilt_shift unsharp_mask vignette zoom_blur'.split(' ').map(name => 'effects/' + name + '.' + name).join(' '),
 	Production: 'layer/differences.differences tools/sprites.sprites',
 };
@@ -39,6 +39,12 @@ for (const [family, ids] of Object.entries(families)) {
 	for (const id of ids.split(' ')) register(id, family, 'unlimited');
 }
 
+for (const [id,owner] of [['pattern/radial','brush-pattern'],['looks/apply','unlimited/looks'],
+	['looks/save','unlimited/looks'],['style/advanced','modules/layer/style']]) {
+	register(id,'Capability','unlimited');
+	Object.assign(registry.get(id),{owner,entries:['panel']});
+}
+
 export function createAccess(provider) {
 	return id => {
 		const feature = registry.get(id);
@@ -49,13 +55,13 @@ export const canUse = createAccess(hasVerifiedLease);
 
 export function guardOperations(modules, allowed = canUse) {
 	for (const {id, tier} of registry.values()) {
-		if (id.startsWith('tool/') || registry.get(id).family === 'Shortcut') continue;
+		if (id.startsWith('tool/') || registry.get(id).family === 'Capability') continue;
 		const [key, method] = id.split('.');
 		const owner = modules[key];
 		const run = owner?.[method];
 		if (typeof run !== 'function') throw Error('Missing operation ' + id);
 		if (tier === 'free') continue;
-		if (id.startsWith('effects/')) owner.checkAccess = () => allowed(id);
+		if (id.startsWith('effects/')) Object.defineProperty(owner,'checkAccess',{value:()=>allowed(id),configurable:true});
 		owner[method] = function (...args) {
 			if (allowed(id)) return run.apply(this, args);
 		};

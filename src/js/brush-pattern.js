@@ -24,7 +24,7 @@ function transforms({mode,x,y,count}) {
 // Persist generated strokes in the existing vector format, including pressure.
 export function repeats() {
 	if (!settings || settings.width!==config.WIDTH || settings.height!==config.HEIGHT) return [];
-	if (modes.indexOf(settings.mode)>3 && !canUse('tool/brush_repeat')) return [];
+	if (modes.indexOf(settings.mode)>3 && !canUse('pattern/radial')) return [];
 	return transforms(settings);
 }
 
@@ -44,7 +44,7 @@ export function patternDialog() {
 	const [apply,cancel]=dialog.querySelectorAll('button');
 	const ctx=dialog.querySelector('canvas').getContext('2d');
 	const inputs=Array.from(dialog.querySelectorAll('input'));
-	const paid=()=>canUse('tool/brush_repeat');
+	const paid=()=>canUse('pattern/radial');
 	for (const [i,mode] of modes.entries()) select.add(new Option(mode+(i>3?' · Plus':''),mode));
 	if (settings?.width===width && settings.height===height) {
 		select.value=settings.mode;

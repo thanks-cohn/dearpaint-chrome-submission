@@ -2942,6 +2942,38 @@ class Text_class extends Base_tools_class {
 		}
 	}
 
+	load_local_font() {
+		const input = document.createElement('input');
+		input.type = 'file';
+		input.accept = '.ttf,.otf,.woff,.woff2';
+		const target = config.layer;
+		input.onchange = async () => {
+			const file = input.files[0];
+			if (!file) return;
+			if (file.size > 16*1024*1024) return alertify.error('Choose a font up to 16 MiB.');
+			try {
+				const bytes = await file.arrayBuffer();
+				const hash = new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
+				const suffix = Array.from(hash.slice(0,5),n=>n.toString(16).padStart(2,'0')).join('');
+				const name = 'Local ' + file.name.split('.')[0].replace(/[^a-zA-Z0-9_-]/g,' ').slice(0,40) + ' ' + suffix;
+				if (!config.FONTS.includes(name)) {
+					const face = await new FontFace(name,bytes).load();
+					document.fonts.add(face);
+					config.FONTS.push(name);
+					fontLoadMap.set(name,true);
+				}
+				if (config.TOOL.name === 'text' && config.layer === target) {
+					app.GUI.GUI_tools.on_attribute_change(config.TOOL,'font',name);
+					app.GUI.GUI_tools.show_action_attributes();
+				}
+				alertify.success('Loaded for this tab. Reload the same font file when reopening your project.');
+			} catch {
+				alertify.error('Unable to load this font file.');
+			}
+		};
+		input.click();
+	}
+
 	on_params_update(param) {
 		if (config.layer && config.layer.type === 'text' && this.Base_layers.is_locked(config.layer)) {
 			return;
@@ -2954,10 +2986,11 @@ class Text_class extends Base_tools_class {
 				if (value.includes('...')) {
 					returnValue = {
 						new_values: {
-							font: ''
+							font: config.PAINTX ? config.FONTS[0] : ''
 						}
 					};
-					new Google_fonts_search_class().show();
+					if (config.PAINTX) this.load_local_font();
+					else new Google_fonts_search_class().show();
 				}
 				else if (value) meta.family = value;
 				break;

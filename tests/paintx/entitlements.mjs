@@ -64,3 +64,14 @@ for (const id of ['effects/pencil.pencil','effects/edge.edge','layer/style.bevel
 	assert.equal(createAccess(()=>false)(id),false,id);
 	assert.equal(createAccess(()=>true)(id),true,id);
 }
+
+const film={...defaults,version:2,look:'Warm film',strength:65};
+assert.deepEqual(validate(JSON.parse(JSON.stringify(film))),film);
+for (const patch of [{strength:Infinity},{strength:0},{look:'bad'},{watermark:1},{extra:true},{height:0}]) {
+	assert.throws(()=>validate({...film,...patch}));
+}
+for (const id of ['pattern/radial','looks/apply','looks/save','style/advanced']) {
+	assert.equal(createAccess(()=>false)(id),false,id);
+	assert.equal(createAccess(()=>true)(id),true,id);
+}
+assert.throws(()=>guardOperations({}),/Missing operation/);

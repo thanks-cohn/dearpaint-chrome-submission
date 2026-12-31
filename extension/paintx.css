@@ -7,7 +7,7 @@ body.theme-dark {
 }
 body :focus-visible { outline: 2px solid #60e0ca; outline-offset: -2px; }
 body .logo { color: #8cedd5; padding-left: 8px; width: 78px; letter-spacing: .4px; font-size: 16px; }
-body .logo:after, body #undo_button, body #layer_group_add, body #layer_mask_add { display: none; }
+body .logo:after, body #undo_button { display: none; }
 .px-actions { position: fixed; z-index: 101; top: 2px; right: 8px; display: flex; gap: 4px; }
 .px-actions button, .px-commands button, #tools_container > button {
 	color: #f2f7f8; background: #34414a; border: 0; border-radius: 4px;
@@ -149,3 +149,8 @@ body.theme-dark[data-skin=floppy] {
 @media (min-width:460px) and (max-width:700px) {
 	#tools_container.sidebar_left {position:relative;transform:none;visibility:visible}
 }
+#tools_container > #dp-looks {padding-inline:0;white-space:nowrap;font-size:11px}
+#tools_container :is(#heal,#remove,#bulge_pinch)::before {position:absolute;content:'+';right:1px;top:-3px;font-weight:bold;color:var(--text-color)}
+.dp-looks .looks button {flex:none}
+.dp-looks .looks canvas {background:#70707035}
+.dp-looks input[type=number] {width:60px}

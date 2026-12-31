@@ -112,7 +112,7 @@ export function setup_paintx() {
 	import_image.setAttribute('aria-label', 'Import Image');
 	const essentials = ['brush','pencil','line','bezier_curve','erase','fill','pick_color','shape','select','selection','text','crop'];
 		tools.prepend(import_image,...essentials.map(id=>tools.querySelector('#'+id)),curveControls(button));
-	const looks = button(canUse('layer/style.paste') ? 'Looks' : 'Try Plus',openLooks);
+	const looks = button(canUse('looks/apply') ? 'Looks' : 'Try Plus',openLooks);
 	looks.id='dp-looks';
 	tools.querySelector('#curve-controls').after(looks,button('Mirror',patternDialog));
 	const resize = button('Resize', () => command('image/resize.resize'));
