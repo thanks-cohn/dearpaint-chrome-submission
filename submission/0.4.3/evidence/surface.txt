@@ -1,0 +1,33 @@
+screen {
+  commands: 130,
+  matched: [],
+  lookup: 80,
+  mediaVisible: false,
+  mediaWidth: 0,
+  removeAI: false,
+  menu: [],
+  tools: [ 'media' ],
+  keys: [],
+  controls: [
+    'Paint Bucket · Fill an enclosed area or sample visible layers · Shift+G Paint Bucket ',
+    'Eyedropper · Sample a color · I Eyedropper '
+  ],
+  remove: 0
+}
+floppy {
+  commands: 130,
+  matched: [],
+  lookup: 80,
+  mediaVisible: false,
+  mediaWidth: 0,
+  removeAI: false,
+  menu: [],
+  tools: [ 'media' ],
+  keys: [],
+  controls: [
+    'Paint Bucket · Fill an enclosed area or sample visible layers · Shift+G Paint Bucket ',
+    'Eyedropper · Sample a color · I Eyedropper '
+  ],
+  remove: 0
+}
+editor HTTP hosts []

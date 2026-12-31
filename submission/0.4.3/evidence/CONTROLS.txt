@@ -1,0 +1,3 @@
+Malformed import and 1920×1080 document turns verified
+Escape, selection context, denied cut, delete, undo and deselect passed
+JPEG and WebP imports passed

@@ -6,3 +6,8 @@ export const licensingProfile = {
 	...profile('live', 'baracrmlfizliuujmdez', trust.root),
 	price: trust.price,
 };
+
+export function rpcEndpoint(p) {
+  need(p.mode === 'live' && p.issuer === licensingProfile.issuer);
+  return licensingProfile.issuer;
+}

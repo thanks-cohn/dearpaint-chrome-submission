@@ -1897,6 +1897,17 @@ class Text_editor_class {
 
 						
 						
+						// Keep contextual shaping and bidi ordering together on plain mixed-script lines.
+						if (isHorizontalTextDirection && line.wraps.length === 1 && wrap.spans.length === 1 &&
+							!kerning && !underline && !strikethrough && !stroke_size &&
+							/\p{Script=Arabic}/u.test(span.text) && /\p{Script=Latin}/u.test(span.text)) {
+							ctx.direction = textDirection;
+							ctx.fillStyle = fillStyle;
+							const baseline = wrapSizes[wrapIndex].offset + wrapSizes[wrapIndex].baseline;
+							ctx.fillText(span.text, drawOffsetLeft + wrap.characterOffsets[0], Math.round(drawOffsetTop + baseline));
+							continue;
+						}
+
 						// Loop through each letter in each span and draw it
 						const glyphs = get_glyphs(span.text, line.text.slice(0, span.start), line.text.slice(span.start + span.text.length));
 						for (const { text: letter, shape } of glyphs) {

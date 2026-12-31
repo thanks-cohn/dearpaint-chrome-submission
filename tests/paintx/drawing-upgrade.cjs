@@ -42,9 +42,9 @@ async function run(source,first) {
 		fs.rmSync(dir,{recursive:true});
 		const current=await run(process.argv[3],false);
 		assert.equal(old.version,'0.3.0');
-		assert.equal(current.version,'0.4.2');
+		assert.equal(current.version,'0.4.3');
 		assert.equal(current.id,old.id);
 		assert.ok(current.pixels===old.pixels);
-		console.log('Same unpacked ID, 0.3.0 to 0.4.2, old project pixels and skin passed');
+		console.log('Same unpacked ID, 0.3.0 to 0.4.3, old project pixels and skin passed');
 	} finally {fs.rmSync(root,{recursive:true,force:true});}
 })().catch(e=>{console.error(e);process.exitCode=1});

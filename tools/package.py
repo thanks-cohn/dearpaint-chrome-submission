@@ -12,7 +12,7 @@ live = os.getenv("DEARPAINT_RELEASE") == "live"
 if os.getenv("DEARPAINT_RELEASE") and not live:
     raise ValueError("Unknown release")
 source = root / ("build/live" if live else "build/paintx")
-artifact = root / ("DearPaint-production.zip" if live else "PaintX-licensing-candidate.zip")
+artifact = root / ("DearPaint-0.4.3-Chrome-Store.zip" if live else "PaintX-licensing-candidate.zip")
 if live:
     subprocess.run(["node", "tools/audit-premium.cjs", str(source), "live"], cwd=root, check=True)
 temporary = artifact.with_suffix(".zip.partial")
@@ -40,7 +40,7 @@ with ZipFile(temporary) as archive:
         raise ValueError("Missing mascot artwork")
     manifest = json.loads(archive.read("manifest.json"))
     assert manifest["manifest_version"] == 3
-    assert manifest["version"] == ("0.4.2" if live else "0.2.0")
+    assert manifest["version"] == ("0.4.3" if live else "0.2.0")
     if live:
         bundle = archive.read("dist/bundle.js")
         trust = json.loads((root / "src/js/unlimited/licensing/live-trust.json").read_text())

@@ -136,7 +136,8 @@ class Remove_class extends Base_brush_class {
 			});
 		}
 		catch (error) {
-			alertify.error(error.message);
+			if (error.name === 'AbortError') alertify.message(error.message);
+			else alertify.error(error.message);
 			return null;
 		}
 		finally {

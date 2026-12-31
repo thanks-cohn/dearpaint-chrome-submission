@@ -1,5 +1,5 @@
 import { thumb, pair, b64, hex, sha, utf8 } from './premium-crypto.mjs';
-import { licensingProfile } from './release-profile.mjs';
+import { licensingProfile, rpcEndpoint } from './release-profile.mjs';
 import { need, now, seal, response, authorized, checkout } from './premium-contract.mjs';
 export function keyStore(p) {
   return new Promise((resolve, reject) => {
@@ -40,9 +40,7 @@ export async function rpc(p, k, action, code, offer, transport = fetch) {
   if (code) body.code = code;
   if (offer) body.offer = offer;
   const packet = await seal(body, k.privateKey);
-  // Keep the qualified issuer and installation keys for both sandbox catalogs.
-  const sale = ['quote','buy','resume','cancel','inspect'].includes(action);
-  const endpoint = sale && p.mode === 'sandbox' && p.candidate ? new URL('paintx-sandbox-299', p.issuer).href : p.issuer;
+  const endpoint = rpcEndpoint(p, action);
   const r = await transport(endpoint, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

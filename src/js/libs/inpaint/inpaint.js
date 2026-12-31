@@ -10,7 +10,7 @@ var requests = {};
 export function cancel_inpaint() {
 	worker?.terminate();
 	worker = null;
-	for (const request of Object.values(requests)) request.reject(new Error('Retouch canceled.'));
+	for (const request of Object.values(requests)) request.reject(new DOMException('Retouch canceled.', 'AbortError'));
 	requests = {};
 }
 

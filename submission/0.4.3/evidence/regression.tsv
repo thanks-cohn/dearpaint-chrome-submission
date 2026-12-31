@@ -1,0 +1,879 @@
+Run number	Source	Case	Original	Qualification
+1	adjustment.spec.js:151:2	WebGL equals CPU reference: curves	PASS	PASS
+2	adjustment.spec.js:103:1	math: defaults change nothing, known values	PASS	PASS
+3	adjustment.spec.js:151:2	WebGL equals CPU reference: hue_saturation	PASS	PASS
+4	adjustment.spec.js:151:2	WebGL equals CPU reference: levels	PASS	PASS
+5	adjustment.spec.js:151:2	WebGL equals CPU reference: exposure	PASS	PASS
+6	adjustment.spec.js:151:2	WebGL equals CPU reference: color_balance	PASS	PASS
+7	adjustment.spec.js:165:1	semi transparent pixels, blend modes, opacity	PASS	PASS
+8	adjustment.spec.js:199:1	levels dialog: live preview, channels, one history step, edit, cancel	PASS	PASS
+9	adjustment.spec.js:275:1	levels dialog: auto, eyedroppers, preview	PASS	PASS
+10	adjustment.spec.js:334:1	hue / saturation dialog: color ranges, pick range, colorize	PASS	PASS
+11	adjustment.spec.js:385:1	curves dialog: add, move, remove point	PASS	PASS
+12	adjustment.spec.js:415:1	order: added above active layer	PASS	PASS
+13	adjustment.spec.js:435:1	mask: from selection, painted, not changed outside, geometry, JSON	PASS	PASS
+14	adjustment.spec.js:507:1	clip to layer below, merge, flatten, duplicate	PASS	PASS
+15	adjustment.spec.js:543:1	render cache matches direct render	PASS	PASS
+16	adjustment.spec.js:590:1	crop and resize keep adjustment of same area	PASS	PASS
+17	adjustment.spec.js:645:1	histogram: counts colors after adjustment	PASS	PASS
+18	adjustment.spec.js:659:2	Image > levels: changes pixels in selection, live histogram	PASS	PASS
+19	adjustment.spec.js:659:2	Image > curves: changes pixels in selection, live histogram	PASS	PASS
+20	ai.spec.js:165:1	remove background: asks before download, adds layer mask, undo	PASS	PASS
+21	brush.spec.js:19:1	math: smoothing does not depend on count of events, ends at pointer	PASS	PASS
+22	brush.spec.js:51:1	math: smoothing removes shaking	PASS	PASS
+23	brush.spec.js:62:1	math: dabs have equal distances for any length of lines, spacing follows size	PASS	PASS
+24	brush.spec.js:83:1	math: curve is continuous and ends at last point	PASS	PASS
+25	brush.spec.js:98:1	math: pressure	PASS	PASS
+26	brush.spec.js:111:1	math: alpha of points is kept by every step	PASS	PASS
+27	brush.spec.js:248:2	pen pressure changes size: brush	PASS	PASS
+28	ai.spec.js:196:1	remove background: keeps existing mask, changes only selected area	PASS	PASS
+29	ai.spec.js:216:1	select subject on moved, resized and rotated layer	PASS	PASS
+30	brush.spec.js:248:2	pen pressure changes size: pencil	PASS	PASS
+31	brush.spec.js:248:2	pen pressure changes size: erase	PASS	PASS
+32	brush.spec.js:248:2	pen pressure changes size: clone	PASS	PASS
+33	ai.spec.js:236:1	errors do not change document	PASS	PASS
+34	brush.spec.js:248:2	pen pressure changes size: remove	PASS	PASS
+35	brush.spec.js:248:2	pen pressure changes size: heal	PASS	PASS
+36	brush.spec.js:248:2	pen pressure changes size: blur	PASS	PASS
+37	ai.spec.js:268:1	cancel, and change of layer while model is running	PASS	PASS
+38	brush.spec.js:248:2	pen pressure changes size: sharpen	PASS	PASS
+39	brush.spec.js:248:2	pen pressure changes size: desaturate	PASS	PASS
+40	ai.spec.js:307:1	layers without pixels show error	PASS	PASS
+41	brush.spec.js:248:2	pen pressure changes size: smudge	PASS	PASS
+42	ai.spec.js:355:1	upscale whole document 2x	PASS	PASS
+43	brush.spec.js:248:2	pen pressure changes size: dodge_burn	PASS	PASS
+44	brush.spec.js:286:1	positions between frames are used	PASS	PASS
+45	brush.spec.js:311:1	two fingers paint two strokes in one history step	PASS	PASS
+46	brush.spec.js:342:2	brush: preview, result, undo, saved file: {"hardness":0}	PASS	PASS
+47	brush.spec.js:342:2	brush: preview, result, undo, saved file: {"hardness":60,"spacing":5}	PASS	PASS
+48	brush.spec.js:342:2	brush: preview, result, undo, saved file: {"hardness":100,"spacing":200}	PASS	PASS
+49	ai.spec.js:402:1	upscale active layer enlarges canvas if it is the only layer, after crop	PASS	PASS
+50	brush.spec.js:342:2	brush: preview, result, undo, saved file: {"hardness":100}	PASS	PASS
+51	ai.spec.js:450:1	upscale active layer 4x, size limit, change of document	PASS	PASS
+52	brush.spec.js:342:2	brush: preview, result, undo, saved file: {"hardness":100,"pressure":true}	PASS	PASS
+53	brush.spec.js:342:2	brush: preview, result, undo, saved file: {"hardness":100,"opacity":50}	PASS	PASS
+54	brush.spec.js:342:2	brush: preview, result, undo, saved file: {"hardness":0,"opacity":60,"flow":40}	PASS	PASS
+55	brush.spec.js:342:2	brush: preview, result, undo, saved file: {"hardness":100,"spacing":5,"flow":30,"pressure_flow":true}	PASS	PASS
+56	brush.spec.js:385:1	brush: opacity of whole stroke with alpha of color, flow adds up	PASS	PASS
+57	ai.spec.js:485:2	runs on CPU without WebGPU	PASS	PASS
+58	ai.spec.js:485:2	runs on CPU when GPU fails	PASS	PASS
+59	ai.spec.js:569:1	remove tool AI: asks before download, fills painted area, undo	FAIL	NOT APPLICABLE
+60	brush.spec.js:411:1	pen pressure changes flow	PASS	PASS
+61	brush.spec.js:427:2	Shift + click: straight line from end of previous stroke: brush	PASS	PASS
+62	ai.spec.js:600:1	remove tool AI: content of lower resolution is refined with details of image	PASS	PASS
+63	brush.spec.js:427:2	Shift + click: straight line from end of previous stroke: pencil	PASS	PASS
+64	brush.spec.js:427:2	Shift + click: straight line from end of previous stroke: erase	PASS	PASS
+65	brush.spec.js:427:2	Shift + click: straight line from end of previous stroke: blur	PASS	PASS
+66	brush.spec.js:452:1	brush: hardness, spacing	PASS	PASS
+67	brush.spec.js:479:1	brush layer of old version: rendered as before, new stroke gets own layer	PASS	PASS
+68	brush.spec.js:497:1	presets: apply, change, save, reload, delete	PASS	PASS
+69	brush.spec.js:547:1	erase: opacity of whole stroke, soft edge, square, rotated and resized layer	PASS	PASS
+70	brush.spec.js:578:1	erase cuts brush strokes, keeps other strokes	PASS	PASS
+71	brush.spec.js:595:1	clone: exact copy, Alt + click, previous layer, resized and rotated layer	PASS	PASS
+72	brush.spec.js:638:1	clone: layer grows when stroke goes over its edge	PASS	PASS
+73	brush.spec.js:692:1	clone: rotated layer grows when stroke goes over its edge	PASS	PASS
+74	brush.spec.js:763:1	clone: Shift + click continues previous stroke	PASS	PASS
+75	brush.spec.js:776:1	clone: aligned strokes keep distance to source	PASS	PASS
+76	brush.spec.js:799:1	clone: source mark is shown and follows stroke	PASS	PASS
+77	brush.spec.js:831:1	clone: long press chooses source without painting, right click during stroke is ignored	PASS	PASS
+78	brush.spec.js:867:1	clone: previous layer is copied as it looks	PASS	PASS
+79	brush.spec.js:941:1	clone: locked empty layer shows one error	PASS	PASS
+80	brush.spec.js:956:1	moving canvas with space does not paint	PASS	PASS
+81	brush.spec.js:970:1	right button does not paint, stroke ends when pointer is canceled	PASS	PASS
+82	colors.spec.js:25:1	hex input	PASS	PASS
+83	colors.spec.js:54:1	alpha is always visible, in percents	PASS	PASS
+84	colors.spec.js:75:1	sliders do not change other values	PASS	PASS
+85	colors.spec.js:111:1	RGB or HSL channels	PASS	PASS
+86	colors.spec.js:130:1	swatches	PASS	PASS
+87	colors.spec.js:181:1	broken saved swatches are ignored	PASS	PASS
+88	colors.spec.js:191:1	recent colors are the used ones	PASS	PASS
+89	colors.spec.js:215:1	color picker dialog	PASS	PASS
+90	colors.spec.js:236:1	colors of image palette are added to swatches	PASS	PASS
+91	colors.spec.js:248:1	image palette: colors sorted by area, white kept, click sets color, count changes	PASS	PASS
+92	colors.spec.js:278:1	image palette of transparent layer shows error	PASS	PASS
+93	effect-area.spec.js:129:2	area of effect: effects/black_and_white	PASS	PASS
+94	effect-area.spec.js:129:2	area of effect: effects/blueprint	PASS	PASS
+95	effect-area.spec.js:129:2	area of effect: effects/denoise	PASS	PASS
+96	effect-area.spec.js:129:2	area of effect: effects/dot_screen	PASS	PASS
+97	effect-area.spec.js:129:2	area of effect: effects/edge	PASS	PASS
+98	effect-area.spec.js:129:2	area of effect: effects/emboss	PASS	PASS
+99	effect-area.spec.js:129:2	area of effect: effects/heatmap	PASS	PASS
+100	effect-area.spec.js:129:2	area of effect: effects/mosaic	PASS	PASS
+101	effect-area.spec.js:129:2	area of effect: effects/oil	PASS	PASS
+102	effect-area.spec.js:129:2	area of effect: effects/pencil	PASS	PASS
+103	effect-area.spec.js:129:2	area of effect: effects/sharpen	PASS	PASS
+104	effect-area.spec.js:129:2	area of effect: effects/solarize	PASS	PASS
+105	effect-area.spec.js:129:2	area of effect: effects/tilt_shift	PASS	PASS
+106	effect-area.spec.js:129:2	area of effect: effects/vignette	PASS	PASS
+107	effect-area.spec.js:129:2	area of effect: effects/zoom_blur	PASS	PASS
+108	effect-area.spec.js:129:2	area of effect: effects/unsharp_mask	PASS	PASS
+109	effect-area.spec.js:129:2	area of effect: effects/lens_blur	PASS	PASS
+110	effect-area.spec.js:129:2	area of effect: effects/motion_blur	PASS	PASS
+111	effect-area.spec.js:129:2	area of effect: effects/swirl	PASS	PASS
+112	effect-area.spec.js:129:2	area of effect: effects/hexagonal_pixelate	PASS	PASS
+113	effect-area.spec.js:129:2	area of effect: effects/gradient_map	PASS	PASS
+114	effect-area.spec.js:129:2	area of effect: tools/color_to_alpha	PASS	PASS
+115	effect-area.spec.js:129:2	area of effect: tools/replace_color	PASS	PASS
+116	effect-area.spec.js:129:2	area of effect: effects/instagram/1977	PASS	PASS
+117	effect-area.spec.js:129:2	area of effect: effects/instagram/aden	PASS	PASS
+118	effect-area.spec.js:129:2	area of effect: effects/instagram/clarendon	PASS	PASS
+119	effect-area.spec.js:129:2	area of effect: effects/instagram/gingham	PASS	PASS
+120	effect-area.spec.js:129:2	area of effect: effects/instagram/inkwell	PASS	PASS
+121	effect-area.spec.js:129:2	area of effect: effects/instagram/toaster	PASS	PASS
+122	effect-area.spec.js:129:2	area of effect: effects/instagram/lofi	PASS	PASS
+123	effect-area.spec.js:129:2	area of effect: effects/instagram/valencia	PASS	PASS
+124	effect-area.spec.js:129:2	area of effect: effects/instagram/xpro2	PASS	PASS
+125	effect-area.spec.js:129:2	area of effect: effects/common/blur	PASS	PASS
+126	effect-area.spec.js:129:2	area of effect: effects/common/shadow	PASS	PASS
+127	effect-area.spec.js:129:2	area of effect: effects/common/invert	PASS	PASS
+128	effect-area.spec.js:129:2	area of effect: effects/grains	PASS	PASS
+129	effect-area.spec.js:129:2	area of effect: effects/vintage	PASS	PASS
+130	effect-area.spec.js:129:2	area of effect: image/vibrance	PASS	PASS
+131	effect-area.spec.js:170:1	only needed pixels are given to effect	PASS	PASS
+132	effects-browser.spec.js:14:1	effect browser lists menu effects, search and click open effect	PASS	PASS
+133	effects-browser.spec.js:58:1	black and white dithering keeps brightness	PASS	PASS
+134	effects-browser.spec.js:80:1	blur preview radius is scaled like preview image	PASS	PASS
+135	embed.spec.js:46:1	open: canvas, image, bitmap, file, address, each replaces document	PASS	PASS
+136	embed.spec.js:95:1	canvas of other window can be inserted as layer	PASS	PASS
+137	embed.spec.js:105:1	export: types, layers are kept in JSON and PSD, old load_json() parameter	PASS	PASS
+138	embed.spec.js:138:1	wrong values are rejected and do not change document	PASS	PASS
+139	embed.spec.js:163:1	Ctrl+S gives image to the page, failed save stays unsaved	PASS	PASS
+140	embed.spec.js:208:1	free transform that is not applied yet is in exported image	PASS	PASS
+141	embed.spec.js:227:1	example: open, save, layers	PASS	PASS
+142	file.spec.js:85:1	opened PNG is saved to the same file	PASS	PASS
+143	file.spec.js:121:1	second image is a layer, flat file asks before merging layers	PASS	PASS
+144	file.spec.js:154:1	document size chosen by user is kept, opened image is centered	PASS	PASS
+145	file.spec.js:192:1	JPG asks quality once, transparency of PNG is kept by default	PASS	PASS
+146	file.spec.js:226:1	new document: Ctrl+S is Save As, then saves to selected file	PASS	PASS
+147	file.spec.js:269:1	type selected in browser dialog is used	PASS	PASS
+148	file.spec.js:281:1	file changed or deleted by other program, no permission, failed write	PASS	PASS
+149	file.spec.js:328:1	browser without file access: Save downloads file with the same name	PASS	PASS
+150	file.spec.js:346:1	question on exit only with unsaved changes	PASS	PASS
+151	file.spec.js:381:1	dropped file can be saved back, hint, internal drag, dialogs	PASS	PASS
+152	file.spec.js:421:1	paste: image, file, SVG, data URL, text	PASS	PASS
+153	file.spec.js:457:1	image added to document: centered, fitted, Select tool, document is not changed	PASS	PASS
+154	file.spec.js:508:1	several images opened to empty document: it gets size of the largest one	PASS	PASS
+155	file.spec.js:526:1	Edit > Paste reads clipboard	PASS	PASS
+156	file.spec.js:537:1	wrong files show error and do not change document	PASS	PASS
+157	file.spec.js:556:1	PSD with parts that were not opened exactly asks before overwriting	PASS	PASS
+158	file.spec.js:590:1	export preview: old result is not shown for other type, slow encoding has Calculate & Preview	PASS	PASS
+159	filters.spec.js:27:2	effects/sharpen in workers equals main thread	PASS	PASS
+160	filters.spec.js:27:2	effects/sharpen in workers equals main thread, with selection	PASS	PASS
+161	filters.spec.js:27:2	effects/oil in workers equals main thread	PASS	PASS
+162	filters.spec.js:27:2	effects/oil in workers equals main thread, with selection	PASS	PASS
+163	filters.spec.js:27:2	effects/mosaic in workers equals main thread	PASS	PASS
+164	filters.spec.js:27:2	effects/mosaic in workers equals main thread, with selection	PASS	PASS
+165	filters.spec.js:27:2	effects/edge in workers equals main thread	PASS	PASS
+166	filters.spec.js:27:2	effects/edge in workers equals main thread, with selection	PASS	PASS
+167	filters.spec.js:27:2	effects/emboss in workers equals main thread	PASS	PASS
+168	filters.spec.js:27:2	effects/emboss in workers equals main thread, with selection	PASS	PASS
+169	filters.spec.js:27:2	effects/solarize in workers equals main thread	PASS	PASS
+170	filters.spec.js:27:2	effects/solarize in workers equals main thread, with selection	PASS	PASS
+171	group.spec.js:103:1	pass through group does not change image	PASS	PASS
+172	group.spec.js:126:1	opacity and composition are applied to whole group	PASS	PASS
+173	group.spec.js:178:1	adjustment layer, clipping and filter in group	PASS	PASS
+174	group.spec.js:242:1	render cache matches direct render	PASS	PASS
+175	group.spec.js:300:1	group, move, ungroup with undo	PASS	PASS
+176	group.spec.js:350:1	duplicate, raster, merge, delete, flatten with undo	PASS	PASS
+177	group.spec.js:417:1	JSON keeps groups	PASS	PASS
+178	group.spec.js:446:1	layers panel: collapse, drag and drop	PASS	PASS
+179	group.spec.js:488:1	tools: paint inside of group, move group	PASS	PASS
+180	group.spec.js:531:1	painting on mask of layer in group: preview equals result	PASS	PASS
+181	group.spec.js:568:2	group is active: Edit > Undo	PASS	PASS
+182	group.spec.js:568:2	group is active: Edit > Redo	PASS	PASS
+183	group.spec.js:568:2	group is active: Edit > Delete Selection	PASS	PASS
+184	group.spec.js:568:2	group is active: Edit > Cut	PASS	PASS
+185	group.spec.js:568:2	group is active: Edit > Copy to clipboard	PASS	PASS
+186	group.spec.js:568:2	group is active: Edit > Paste	PASS	PASS
+187	group.spec.js:568:2	group is active: Edit > Fill with Color	PASS	PASS
+188	group.spec.js:568:2	group is active: Select > Select All	PASS	PASS
+189	group.spec.js:568:2	group is active: Select > Deselect	PASS	PASS
+190	group.spec.js:568:2	group is active: Select > Reselect	PASS	PASS
+191	group.spec.js:568:2	group is active: Select > Invert Selection	PASS	PASS
+192	group.spec.js:568:2	group is active: Select > Subject	PASS	PASS
+193	group.spec.js:568:2	group is active: Select > Color Range	PASS	PASS
+194	group.spec.js:568:2	group is active: Select > Modify > Border	PASS	PASS
+195	group.spec.js:568:2	group is active: Select > Modify > Smooth	PASS	PASS
+196	group.spec.js:568:2	group is active: Select > Modify > Feather	PASS	PASS
+197	group.spec.js:568:2	group is active: Select > Modify > Expand	PASS	PASS
+198	group.spec.js:568:2	group is active: Select > Modify > Contract	PASS	PASS
+199	group.spec.js:568:2	group is active: Select > Quick Mask	PASS	PASS
+200	group.spec.js:568:2	group is active: Image > Information	PASS	PASS
+201	group.spec.js:568:2	group is active: Image > Canvas Size	PASS	PASS
+202	group.spec.js:568:2	group is active: Image > Trim	PASS	PASS
+203	group.spec.js:568:2	group is active: Image > Resize	PASS	PASS
+204	group.spec.js:568:2	group is active: Image > Rotate	PASS	PASS
+205	group.spec.js:568:2	group is active: Image > Free Transform	PASS	PASS
+206	group.spec.js:568:2	group is active: Image > Skew	PASS	PASS
+207	group.spec.js:568:2	group is active: Image > Flip > Vertical	PASS	PASS
+208	group.spec.js:568:2	group is active: Image > Flip > Horizontal	PASS	PASS
+209	group.spec.js:568:2	group is active: Image > Levels	PASS	PASS
+210	group.spec.js:568:2	group is active: Image > Remove Background	PASS	PASS
+211	group.spec.js:568:2	group is active: Image > Curves	PASS	PASS
+212	group.spec.js:568:2	group is active: Image > Vibrance	PASS	PASS
+213	group.spec.js:568:2	group is active: Image > Auto Adjust Colors	PASS	PASS
+214	group.spec.js:568:2	group is active: Image > Auto Contrast	PASS	PASS
+215	group.spec.js:568:2	group is active: Image > Decrease Color Depth	PASS	PASS
+216	group.spec.js:568:2	group is active: Image > Color Palette	PASS	PASS
+217	group.spec.js:568:2	group is active: Image > Histogram	PASS	PASS
+218	group.spec.js:568:2	group is active: Layer > New	PASS	PASS
+219	group.spec.js:568:2	group is active: Layer > New from Selection	PASS	PASS
+220	group.spec.js:568:2	group is active: Layer > Duplicate	PASS	PASS
+221	group.spec.js:568:2	group is active: Layer > Layer via Copy	PASS	PASS
+222	group.spec.js:568:2	group is active: Layer > Layer via Cut	PASS	PASS
+223	group.spec.js:568:2	group is active: Layer > Show / Hide	PASS	PASS
+224	group.spec.js:568:2	group is active: Layer > Lock / Unlock	PASS	PASS
+225	group.spec.js:568:2	group is active: Layer > Delete	PASS	PASS
+226	group.spec.js:568:2	group is active: Layer > Convert to Raster	PASS	PASS
+227	group.spec.js:568:2	group is active: Layer > Move > Up	PASS	PASS
+228	group.spec.js:568:2	group is active: Layer > Move > Down	PASS	PASS
+229	group.spec.js:568:2	group is active: Layer > Move > To Top	PASS	PASS
+230	group.spec.js:568:2	group is active: Layer > Move > To Bottom	PASS	PASS
+231	group.spec.js:568:2	group is active: Layer > Align > Left Edges	PASS	PASS
+232	group.spec.js:568:2	group is active: Layer > Align > Horizontal Centers	PASS	PASS
+233	group.spec.js:568:2	group is active: Layer > Align > Right Edges	PASS	PASS
+234	group.spec.js:568:2	group is active: Layer > Align > Top Edges	PASS	PASS
+235	group.spec.js:568:2	group is active: Layer > Align > Vertical Centers	PASS	PASS
+236	group.spec.js:568:2	group is active: Layer > Align > Bottom Edges	PASS	PASS
+237	group.spec.js:568:2	group is active: Layer > Distribute > Left Edges	PASS	PASS
+238	group.spec.js:568:2	group is active: Layer > Distribute > Horizontal Centers	PASS	PASS
+239	group.spec.js:568:2	group is active: Layer > Distribute > Right Edges	PASS	PASS
+240	group.spec.js:568:2	group is active: Layer > Distribute > Top Edges	PASS	PASS
+241	group.spec.js:568:2	group is active: Layer > Distribute > Vertical Centers	PASS	PASS
+242	group.spec.js:568:2	group is active: Layer > Distribute > Bottom Edges	PASS	PASS
+243	group.spec.js:568:2	group is active: Layer > Distribute > Horizontal Spacing	PASS	PASS
+244	group.spec.js:568:2	group is active: Layer > Distribute > Vertical Spacing	PASS	PASS
+245	group.spec.js:568:2	group is active: Layer > Composition	PASS	PASS
+246	group.spec.js:568:2	group is active: Layer > Rename	PASS	PASS
+247	group.spec.js:568:2	group is active: Layer > Clear	PASS	PASS
+248	group.spec.js:568:2	group is active: Layer > Adjustment Layer > Levels	PASS	PASS
+249	group.spec.js:568:2	group is active: Layer > Adjustment Layer > Curves	PASS	PASS
+250	group.spec.js:568:2	group is active: Layer > Adjustment Layer > Hue / Saturation	PASS	PASS
+251	group.spec.js:568:2	group is active: Layer > Adjustment Layer > Exposure	PASS	PASS
+252	group.spec.js:568:2	group is active: Layer > Adjustment Layer > Color Balance	PASS	PASS
+253	group.spec.js:568:2	group is active: Layer > Adjustment Layer > Edit Adjustment	PASS	PASS
+254	group.spec.js:568:2	group is active: Layer > Adjustment Layer > Clip to layer below	PASS	PASS
+255	group.spec.js:568:2	group is active: Layer > Layer Style > Drop Shadow	PASS	PASS
+256	group.spec.js:568:2	group is active: Layer > Layer Style > Inner Shadow	PASS	PASS
+257	group.spec.js:568:2	group is active: Layer > Layer Style > Outer Glow	PASS	PASS
+258	group.spec.js:568:2	group is active: Layer > Layer Style > Inner Glow	PASS	PASS
+259	group.spec.js:568:2	group is active: Layer > Layer Style > Bevel and Emboss	PASS	PASS
+260	group.spec.js:568:2	group is active: Layer > Layer Style > Stroke	PASS	PASS
+261	group.spec.js:568:2	group is active: Layer > Layer Style > Color Overlay	PASS	PASS
+262	group.spec.js:568:2	group is active: Layer > Layer Style > Gradient Overlay	PASS	PASS
+263	group.spec.js:568:2	group is active: Layer > Layer Style > Copy Layer Style	PASS	PASS
+264	group.spec.js:568:2	group is active: Layer > Layer Style > Paste Layer Style	PASS	PASS
+265	group.spec.js:568:2	group is active: Layer > Layer Style > Clear Layer Style	PASS	PASS
+266	group.spec.js:568:2	group is active: Layer > Group > New group	PASS	PASS
+267	group.spec.js:568:2	group is active: Layer > Group > Group Layer	PASS	PASS
+268	group.spec.js:568:2	group is active: Layer > Group > Ungroup	PASS	PASS
+269	group.spec.js:568:2	group is active: Layer > Mask > Add Mask	PASS	PASS
+270	group.spec.js:568:2	group is active: Layer > Mask > Add Mask: Hide	PASS	PASS
+271	group.spec.js:568:2	group is active: Layer > Mask > Edit Mask	PASS	PASS
+272	group.spec.js:568:2	group is active: Layer > Mask > Disable / Enable Mask	PASS	PASS
+273	group.spec.js:568:2	group is active: Layer > Mask > Invert Mask	PASS	PASS
+274	group.spec.js:568:2	group is active: Layer > Mask > Apply Mask	PASS	PASS
+275	group.spec.js:568:2	group is active: Layer > Mask > Delete Mask	PASS	PASS
+276	group.spec.js:568:2	group is active: Layer > Differences Down	PASS	PASS
+277	group.spec.js:568:2	group is active: Layer > Merge Down	PASS	PASS
+278	group.spec.js:568:2	group is active: Layer > Flatten Image	PASS	PASS
+279	group.spec.js:568:2	group is active: Effects > Effect browser	PASS	PASS
+280	group.spec.js:568:2	group is active: Effects > Blur and Sharpen > Gaussian Blur	PASS	PASS
+281	group.spec.js:568:2	group is active: Effects > Blur and Sharpen > Lens Blur	PASS	PASS
+282	group.spec.js:568:2	group is active: Effects > Blur and Sharpen > Motion Blur	PASS	PASS
+283	group.spec.js:568:2	group is active: Effects > Blur and Sharpen > Zoom Blur	PASS	PASS
+284	group.spec.js:568:2	group is active: Effects > Blur and Sharpen > Tilt Shift	PASS	PASS
+285	group.spec.js:568:2	group is active: Effects > Blur and Sharpen > Sharpen	PASS	PASS
+286	group.spec.js:568:2	group is active: Effects > Blur and Sharpen > Unsharp Mask	PASS	PASS
+287	group.spec.js:568:2	group is active: Effects > Noise > Add Noise	PASS	PASS
+288	group.spec.js:568:2	group is active: Effects > Noise > Denoise	PASS	PASS
+289	group.spec.js:568:2	group is active: Effects > Color > Brightness	PASS	PASS
+290	group.spec.js:568:2	group is active: Effects > Color > Contrast	PASS	PASS
+291	group.spec.js:568:2	group is active: Effects > Color > Saturate	PASS	PASS
+292	group.spec.js:568:2	group is active: Effects > Color > Hue rotate	PASS	PASS
+293	group.spec.js:568:2	group is active: Effects > Color > Grayscale	PASS	PASS
+294	group.spec.js:568:2	group is active: Effects > Color > Sepia	PASS	PASS
+295	group.spec.js:568:2	group is active: Effects > Color > Negative	PASS	PASS
+296	group.spec.js:568:2	group is active: Effects > Color > Black and White	PASS	PASS
+297	group.spec.js:568:2	group is active: Effects > Color > Gradient Map	PASS	PASS
+298	group.spec.js:568:2	group is active: Effects > Color > Heatmap	PASS	PASS
+299	group.spec.js:568:2	group is active: Effects > Stylize > Edge	PASS	PASS
+300	group.spec.js:568:2	group is active: Effects > Stylize > Emboss	PASS	PASS
+301	group.spec.js:568:2	group is active: Effects > Stylize > Pencil	PASS	PASS
+302	group.spec.js:568:2	group is active: Effects > Stylize > Blueprint	PASS	PASS
+303	group.spec.js:568:2	group is active: Effects > Stylize > Solarize	PASS	PASS
+304	group.spec.js:568:2	group is active: Effects > Stylize > Oil	PASS	PASS
+305	group.spec.js:568:2	group is active: Effects > Stylize > Swirl	PASS	PASS
+306	group.spec.js:568:2	group is active: Effects > Stylize > Mosaic	PASS	PASS
+307	group.spec.js:568:2	group is active: Effects > Stylize > Hexagonal Pixelate	PASS	PASS
+308	group.spec.js:568:2	group is active: Effects > Stylize > Dot Screen	PASS	PASS
+309	group.spec.js:568:2	group is active: Effects > Photo Filters > Vintage	PASS	PASS
+310	group.spec.js:568:2	group is active: Effects > Photo Filters > Vignette	PASS	PASS
+311	group.spec.js:568:2	group is active: Tools > Sprites	PASS	PASS
+312	group.spec.js:568:2	group is active: Tools > Extend edges	PASS	PASS
+313	group.spec.js:568:2	group is active: Tools > Color to Alpha	PASS	PASS
+314	group.spec.js:568:2	group is active: Tools > Replace Color	PASS	PASS
+315	group.spec.js:568:2	group is active: Tools > Search	PASS	PASS
+316	group.spec.js:568:2	group is active: Tools > Settings	PASS	PASS
+317	guides.spec.js:34:1	guides can be dragged from ruler, moved and deleted	PASS	PASS
+318	guides.spec.js:82:1	guides are not moved by other tools	PASS	PASS
+319	guides.spec.js:94:1	new file clears guides, undo restores them and redo clears them again	PASS	PASS
+320	history.spec.js:27:1	undo/redo from compressed patches	PASS	PASS
+321	language.spec.js:7:1	switch language: lt, de, back to en	PASS	PASS
+322	language.spec.js:31:1	language from URL is applied on load	PASS	PASS
+323	language.spec.js:36:1	right-to-left language sets page direction	PASS	PASS
+324	language.spec.js:60:1	labels with colon or ellipsis use translation of text without it	PASS	PASS
+325	language.spec.js:88:1	English (UK) has no text of other languages	PASS	PASS
+326	language.spec.js:93:1	menu item English (UK) is saved and applied after reload	PASS	PASS
+327	language.spec.js:108:2	English (UK) from URL: en-GB	PASS	PASS
+328	language.spec.js:108:2	English (UK) from URL: en_gb	PASS	PASS
+329	language.spec.js:108:2	English (UK) from URL: uk	PASS	PASS
+330	language.spec.js:116:2	language saved by old version is migrated: uk	PASS	PASS
+331	language.spec.js:116:2	language saved by old version is migrated: lt	PASS	PASS
+332	language.spec.js:127:1	"uk" saved by this version is not changed to English (UK)	PASS	PASS
+333	layer-masks-select.spec.js:87:1	mask on shape: hide, from selection, moves with layer, resize, JSON	PASS	PASS
+334	layer-masks-select.spec.js:137:1	brush and effect on mask of shape and text	PASS	PASS
+335	layer-masks-select.spec.js:197:1	mask on groups: isolated and pass through, preview equals result, move and crop	PASS	PASS
+336	layer-masks-select.spec.js:279:1	several selected layers: delete, duplicate, group, merge, drag in panel	PASS	PASS
+337	layers-panel.spec.js:48:1	every button has icon and title, fits into panel	PASS	PASS
+338	layers-panel.spec.js:83:1	click on thumbnail selects layer, thumbnail follows pixels	PASS	PASS
+339	layers-panel.spec.js:103:1	rename in the list	PASS	PASS
+340	layers-panel.spec.js:139:1	collapse groups and effects	PASS	PASS
+341	layers-panel.spec.js:164:1	JSON keeps collapsed groups and effects, opens older files	PASS	PASS
+342	layers-panel.spec.js:192:1	thumbnails scroll under toolbar	PASS	PASS
+343	layout.spec.js:36:1	default shortcuts are valid	PASS	PASS
+344	layout.spec.js:63:1	tools are selected with Photoshop keys	PASS	PASS
+345	layout.spec.js:92:1	shortcuts of commands	PASS	PASS
+346	layout.spec.js:140:1	shortcuts are ignored in inputs, dialogs and while painting	PASS	PASS
+347	layout.spec.js:174:1	keys of other keyboard layouts	PASS	PASS
+348	layout.spec.js:190:1	shortcuts can be changed	PASS	PASS
+349	layout.spec.js:251:1	history panel shows steps and returns to them	PASS	PASS
+350	layout.spec.js:300:1	freed steps are removed from history	PASS	PASS
+351	layout.spec.js:319:1	panels: collapse, order, float, hide, remembered layout	PASS	PASS
+352	layout.spec.js:381:1	panels: width, hide all, canvas uses free space	PASS	PASS
+353	layout.spec.js:420:1	panels: long layers list scrolls inside of its panel	PASS	PASS
+354	layout.spec.js:452:1	preview: proportions, moving visible area, zoom	PASS	PASS
+355	layout.spec.js:555:1	status bar: zoom, size, mouse position, selection	PASS	PASS
+356	layout.spec.js:610:1	status bar: units, hide, small screen	PASS	PASS
+357	layout.spec.js:645:1	themes	PASS	PASS
+358	lock.spec.js:56:1	locked layer is not changed by tools and commands	PASS	PASS
+359	lock.spec.js:100:1	unlock, undo and redo of lock	PASS	PASS
+360	lock.spec.js:117:1	several selected layers are locked together, move tool does not move them	PASS	PASS
+361	lock.spec.js:134:1	locked group locks its layers, document-wide commands ignore locks	PASS	PASS
+362	lock.spec.js:159:1	JSON and PSD files keep lock	PASS	PASS
+363	lock.spec.js:188:1	lock button does not cover other buttons of layer row	PASS	PASS
+364	mask.spec.js:121:1	add mask: reveal all, hide all, from selection; edit target	PASS	PASS
+365	mask.spec.js:181:1	mask commands: invert, disable, apply, delete	PASS	PASS
+366	mask.spec.js:247:2	tool on mask: brush	PASS	PASS
+367	mask.spec.js:247:2	tool on mask: pencil	PASS	PASS
+368	mask.spec.js:247:2	tool on mask: erase	PASS	PASS
+369	mask.spec.js:247:2	tool on mask: fill	PASS	PASS
+370	mask.spec.js:247:2	tool on mask: gradient	PASS	PASS
+371	mask.spec.js:247:2	tool on mask: clone	PASS	PASS
+372	mask.spec.js:247:2	tool on mask: blur	PASS	PASS
+373	mask.spec.js:247:2	tool on mask: sharpen	PASS	PASS
+374	mask.spec.js:247:2	tool on mask: desaturate	PASS	PASS
+375	mask.spec.js:247:2	tool on mask: bulge_pinch	PASS	PASS
+376	mask.spec.js:247:2	tool on mask: magic_erase	PASS	PASS
+377	mask.spec.js:247:2	tool on mask: remove	PASS	PASS
+378	mask.spec.js:247:2	tool on mask: heal	PASS	PASS
+379	mask.spec.js:247:2	tool on mask: smudge	PASS	PASS
+380	mask.spec.js:247:2	tool on mask: dodge_burn	PASS	PASS
+381	mask.spec.js:290:1	brush on mask: black hides, white shows, live preview, selection respected	PASS	PASS
+382	mask.spec.js:354:2	effect on mask: effects/common/invert.invert	PASS	PASS
+383	mask.spec.js:354:2	effect on mask: effects/mosaic.mosaic	PASS	PASS
+384	mask.spec.js:354:2	effect on mask: effects/vignette.vignette	PASS	PASS
+385	mask.spec.js:383:1	effect on mask respects selection	PASS	PASS
+386	mask.spec.js:393:1	geometry changes transform mask: flip, resize, trim, crop	PASS	PASS
+387	mask.spec.js:436:1	JSON save and open keeps mask	PASS	PASS
+388	mask.spec.js:456:1	duplicate keeps mask, merge down applies it, render cache matches	PASS	PASS
+389	mask.spec.js:501:1	layer via copy and cut: pixels hidden by mask are not copied, also while mask is edited	PASS	PASS
+390	media.spec.js:45:1	search images: previews, credit, paging and large image	FAIL	NOT APPLICABLE
+391	media.spec.js:82:1	image is fitted when only height, or only width of it is bigger, document is not changed	FAIL	NOT APPLICABLE
+392	media.spec.js:120:1	results are cached for 24 hours	FAIL	NOT APPLICABLE
+393	menu.spec.js:56:1	menu has targets	PASS	PASS
+394	menu.spec.js:64:2	File > New [file/new.new]	PASS	PASS
+395	menu.spec.js:64:2	File > Open > Open File [file/open.open_file]	SKIP	SKIP
+396	menu.spec.js:64:2	File > Open > Open Directory [file/open.open_dir]	SKIP	SKIP
+397	menu.spec.js:64:2	File > Open > Open from Webcam [file/open.open_webcam]	SKIP	SKIP
+398	menu.spec.js:64:2	File > Open > Open URL [file/open.open_url]	SKIP	SKIP
+399	menu.spec.js:64:2	File > Open > Open data URL [file/open.open_data_url]	PASS	PASS
+400	menu.spec.js:64:2	File > Search Images [file/open.search]	SKIP	SKIP
+401	menu.spec.js:64:2	File > Save [file/save.save_file]	PASS	PASS
+402	menu.spec.js:64:2	File > Export [file/save.export]	PASS	PASS
+403	menu.spec.js:64:2	File > Save as [file/save.save]	PASS	PASS
+404	menu.spec.js:64:2	File > Save As Data URL [file/save.save_data_url]	PASS	PASS
+405	menu.spec.js:64:2	File > Print [file/print.print]	PASS	PASS
+406	menu.spec.js:64:2	File > Quick Save [file/quicksave.quicksave]	PASS	PASS
+407	menu.spec.js:64:2	File > Quick Load [file/quickload.quickload]	PASS	PASS
+408	menu.spec.js:64:2	Edit > Undo [edit/undo.undo]	PASS	PASS
+409	menu.spec.js:64:2	Edit > Redo [edit/redo.redo]	PASS	PASS
+410	menu.spec.js:64:2	Edit > Delete Selection [edit/selection.delete]	PASS	PASS
+411	menu.spec.js:64:2	Edit > Cut [edit/copy.cut]	PASS	PASS
+412	menu.spec.js:64:2	Edit > Copy to clipboard [edit/copy.copy_to_clipboard]	PASS	PASS
+413	menu.spec.js:64:2	Edit > Paste [edit/paste.paste]	PASS	PASS
+414	menu.spec.js:64:2	Edit > Fill with Color [edit/fill.fill]	PASS	PASS
+415	menu.spec.js:64:2	Select > Select All [edit/selection.select_all]	PASS	PASS
+416	menu.spec.js:64:2	Select > Deselect [edit/selection.deselect]	PASS	PASS
+417	menu.spec.js:64:2	Select > Reselect [edit/selection.reselect]	PASS	PASS
+418	menu.spec.js:64:2	Select > Invert Selection [edit/selection.invert]	PASS	PASS
+419	menu.spec.js:64:2	Select > Subject [image/remove_background.select_subject]	SKIP	SKIP
+420	menu.spec.js:64:2	Select > Color Range [edit/selection.color_range]	PASS	PASS
+421	menu.spec.js:64:2	Select > Modify > Border [edit/selection.border]	PASS	PASS
+422	menu.spec.js:64:2	Select > Modify > Smooth [edit/selection.smooth]	PASS	PASS
+423	menu.spec.js:64:2	Select > Modify > Expand [edit/selection.expand]	PASS	PASS
+424	menu.spec.js:64:2	Select > Modify > Feather [edit/selection.feather]	PASS	PASS
+425	menu.spec.js:64:2	Select > Modify > Contract [edit/selection.contract]	PASS	PASS
+426	menu.spec.js:64:2	Select > Quick Mask [edit/selection.quick_mask]	PASS	PASS
+427	menu.spec.js:64:2	View > Zoom > Zoom in [view/zoom.in]	PASS	PASS
+428	menu.spec.js:64:2	View > Zoom > Zoom out [view/zoom.out]	PASS	PASS
+429	menu.spec.js:64:2	View > Zoom > Original size [view/zoom.original]	PASS	PASS
+430	menu.spec.js:64:2	View > Zoom > Fit window [view/zoom.auto]	PASS	PASS
+431	menu.spec.js:64:2	View > Grid > Show / Hide [view/grid.grid]	PASS	PASS
+432	menu.spec.js:64:2	View > Grid > Settings [view/grid.settings]	PASS	PASS
+433	menu.spec.js:64:2	View > Guides > Show / Hide [view/guides.toggle]	PASS	PASS
+434	menu.spec.js:64:2	View > Guides > Insert [view/guides.insert]	PASS	PASS
+435	menu.spec.js:64:2	View > Guides > Update [view/guides.update]	PASS	PASS
+436	menu.spec.js:64:2	View > Guides > Remove all [view/guides.remove]	PASS	PASS
+437	menu.spec.js:64:2	View > Ruler [view/ruler.ruler]	PASS	PASS
+438	menu.spec.js:64:2	View > Status Bar [view/status_bar.status_bar]	PASS	PASS
+439	menu.spec.js:64:2	View > Panels > Preview [view/panels.toggle("preview")]	PASS	PASS
+440	menu.spec.js:64:2	View > Panels > Colors [view/panels.toggle("colors")]	PASS	PASS
+441	menu.spec.js:64:2	View > Panels > History [view/panels.toggle("history")]	PASS	PASS
+442	menu.spec.js:64:2	View > Panels > Layers [view/panels.toggle("layers")]	PASS	PASS
+443	menu.spec.js:64:2	View > Panels > Show / Hide All Panels [view/panels.toggle_all]	PASS	PASS
+444	menu.spec.js:64:2	View > Panels > Reset Panels [view/panels.reset]	PASS	PASS
+445	menu.spec.js:64:2	View > Full Screen [view/full_screen.fs]	PASS	PASS
+446	menu.spec.js:64:2	Image > Information [image/information.information]	PASS	PASS
+447	menu.spec.js:64:2	Image > Canvas Size [image/size.size]	PASS	PASS
+448	menu.spec.js:64:2	Image > Trim [image/trim.trim]	PASS	PASS
+449	menu.spec.js:64:2	Image > Resize [image/resize.resize]	PASS	PASS
+450	menu.spec.js:64:2	Image > AI Upscale [image/upscale.upscale]	SKIP	SKIP
+451	menu.spec.js:64:2	Image > Rotate [image/rotate.rotate]	PASS	PASS
+452	menu.spec.js:64:2	Image > Free Transform [image/transform.transform]	PASS	PASS
+453	menu.spec.js:64:2	Image > Skew [image/skew.skew]	PASS	PASS
+454	menu.spec.js:64:2	Image > Flip > Vertical [image/flip.vertical]	PASS	PASS
+455	menu.spec.js:64:2	Image > Flip > Horizontal [image/flip.horizontal]	PASS	PASS
+456	menu.spec.js:64:2	Image > Remove Background [image/remove_background.remove_background]	SKIP	SKIP
+457	menu.spec.js:64:2	Image > Levels [image/adjust.levels]	PASS	PASS
+458	menu.spec.js:64:2	Image > Curves [image/adjust.curves]	PASS	PASS
+459	menu.spec.js:64:2	Image > Vibrance [image/vibrance.vibrance]	PASS	PASS
+460	menu.spec.js:64:2	Image > Auto Adjust Colors [image/auto_adjust.auto_adjust]	PASS	PASS
+461	menu.spec.js:64:2	Image > Auto Contrast [image/auto_adjust.auto_contrast]	PASS	PASS
+462	menu.spec.js:64:2	Image > Decrease Color Depth [image/decrease_colors.decrease_colors]	PASS	PASS
+463	menu.spec.js:64:2	Image > Color Palette [image/palette.palette]	PASS	PASS
+464	menu.spec.js:64:2	Image > Histogram [image/histogram.histogram]	PASS	PASS
+465	menu.spec.js:64:2	Layer > New [layer/new.new]	PASS	PASS
+466	menu.spec.js:64:2	Layer > New from Selection [layer/new.new_selection]	PASS	PASS
+467	menu.spec.js:64:2	Layer > Duplicate [layer/duplicate.duplicate]	PASS	PASS
+468	menu.spec.js:64:2	Layer > Layer via Copy [layer/duplicate.via_copy]	PASS	PASS
+469	menu.spec.js:64:2	Layer > Layer via Cut [layer/duplicate.via_cut]	PASS	PASS
+470	menu.spec.js:64:2	Layer > Show / Hide [layer/visibility.toggle]	PASS	PASS
+471	menu.spec.js:64:2	Layer > Lock / Unlock [layer/lock.toggle]	PASS	PASS
+472	menu.spec.js:64:2	Layer > Delete [layer/delete.delete]	PASS	PASS
+473	menu.spec.js:64:2	Layer > Convert to Raster [layer/raster.raster]	PASS	PASS
+474	menu.spec.js:64:2	Layer > Move > Up [layer/move.up]	PASS	PASS
+475	menu.spec.js:64:2	Layer > Move > Down [layer/move.down]	PASS	PASS
+476	menu.spec.js:64:2	Layer > Move > To Top [layer/move.top]	PASS	PASS
+477	menu.spec.js:64:2	Layer > Move > To Bottom [layer/move.bottom]	PASS	PASS
+478	menu.spec.js:64:2	Layer > Align > Left Edges [layer/align.left]	PASS	PASS
+479	menu.spec.js:64:2	Layer > Align > Horizontal Centers [layer/align.center]	PASS	PASS
+480	menu.spec.js:64:2	Layer > Align > Right Edges [layer/align.right]	PASS	PASS
+481	menu.spec.js:64:2	Layer > Align > Top Edges [layer/align.top]	PASS	PASS
+482	menu.spec.js:64:2	Layer > Align > Vertical Centers [layer/align.middle]	PASS	PASS
+483	menu.spec.js:64:2	Layer > Align > Bottom Edges [layer/align.bottom]	PASS	PASS
+484	menu.spec.js:64:2	Layer > Distribute > Horizontal Centers [layer/align.distribute_center]	PASS	PASS
+485	menu.spec.js:64:2	Layer > Distribute > Left Edges [layer/align.distribute_left]	PASS	PASS
+486	menu.spec.js:64:2	Layer > Distribute > Right Edges [layer/align.distribute_right]	PASS	PASS
+487	menu.spec.js:64:2	Layer > Distribute > Top Edges [layer/align.distribute_top]	PASS	PASS
+488	menu.spec.js:64:2	Layer > Distribute > Vertical Centers [layer/align.distribute_middle]	PASS	PASS
+489	menu.spec.js:64:2	Layer > Distribute > Bottom Edges [layer/align.distribute_bottom]	PASS	PASS
+490	menu.spec.js:64:2	Layer > Distribute > Horizontal Spacing [layer/align.distribute_horizontal]	PASS	PASS
+491	menu.spec.js:64:2	Layer > Distribute > Vertical Spacing [layer/align.distribute_vertical]	PASS	PASS
+492	menu.spec.js:64:2	Layer > Composition [layer/composition.composition]	PASS	PASS
+493	menu.spec.js:64:2	Layer > Rename [layer/rename.rename]	PASS	PASS
+494	menu.spec.js:64:2	Layer > Clear [layer/clear.clear]	PASS	PASS
+495	menu.spec.js:64:2	Layer > Adjustment Layer > Levels [layer/adjustment.levels]	PASS	PASS
+496	menu.spec.js:64:2	Layer > Adjustment Layer > Curves [layer/adjustment.curves]	PASS	PASS
+497	menu.spec.js:64:2	Layer > Adjustment Layer > Hue / Saturation [layer/adjustment.hue_saturation]	PASS	PASS
+498	menu.spec.js:64:2	Layer > Adjustment Layer > Exposure [layer/adjustment.exposure]	PASS	PASS
+499	menu.spec.js:64:2	Layer > Adjustment Layer > Color Balance [layer/adjustment.color_balance]	PASS	PASS
+500	menu.spec.js:64:2	Layer > Adjustment Layer > Edit Adjustment [layer/adjustment.edit]	PASS	PASS
+501	menu.spec.js:64:2	Layer > Adjustment Layer > Clip to layer below [layer/adjustment.clip]	PASS	PASS
+502	menu.spec.js:64:2	Layer > Layer Style > Drop Shadow [layer/style.drop_shadow]	PASS	PASS
+503	menu.spec.js:64:2	Layer > Layer Style > Inner Shadow [layer/style.inner_shadow]	PASS	PASS
+504	menu.spec.js:64:2	Layer > Layer Style > Outer Glow [layer/style.outer_glow]	PASS	PASS
+505	menu.spec.js:64:2	Layer > Layer Style > Inner Glow [layer/style.inner_glow]	PASS	PASS
+506	menu.spec.js:64:2	Layer > Layer Style > Bevel and Emboss [layer/style.bevel]	PASS	PASS
+507	menu.spec.js:64:2	Layer > Layer Style > Stroke [layer/style.stroke]	PASS	PASS
+508	menu.spec.js:64:2	Layer > Layer Style > Color Overlay [layer/style.color_overlay]	PASS	PASS
+509	menu.spec.js:64:2	Layer > Layer Style > Gradient Overlay [layer/style.gradient_overlay]	PASS	PASS
+510	menu.spec.js:64:2	Layer > Layer Style > Copy Layer Style [layer/style.copy]	PASS	PASS
+511	menu.spec.js:64:2	Layer > Layer Style > Paste Layer Style [layer/style.paste]	PASS	PASS
+512	menu.spec.js:64:2	Layer > Layer Style > Clear Layer Style [layer/style.clear]	PASS	PASS
+513	menu.spec.js:64:2	Layer > Group > New group [layer/group.new]	PASS	PASS
+514	menu.spec.js:64:2	Layer > Group > Group Layer [layer/group.group]	PASS	PASS
+515	menu.spec.js:64:2	Layer > Group > Ungroup [layer/group.ungroup]	PASS	PASS
+516	menu.spec.js:64:2	Layer > Mask > Add Mask [layer/mask.add]	PASS	PASS
+517	menu.spec.js:64:2	Layer > Mask > Add Mask: Hide [layer/mask.add_hidden]	PASS	PASS
+518	menu.spec.js:64:2	Layer > Mask > Edit Mask [layer/mask.edit]	PASS	PASS
+519	menu.spec.js:64:2	Layer > Mask > Disable / Enable Mask [layer/mask.toggle_enabled]	PASS	PASS
+520	menu.spec.js:64:2	Layer > Mask > Invert Mask [layer/mask.invert]	PASS	PASS
+521	menu.spec.js:64:2	Layer > Mask > Apply Mask [layer/mask.apply]	PASS	PASS
+522	menu.spec.js:64:2	Layer > Mask > Delete Mask [layer/mask.delete]	PASS	PASS
+523	menu.spec.js:64:2	Layer > Differences Down [layer/differences.differences]	PASS	PASS
+524	menu.spec.js:64:2	Layer > Merge Down [layer/merge.merge]	PASS	PASS
+525	menu.spec.js:64:2	Layer > Flatten Image [layer/flatten.flatten]	PASS	PASS
+526	menu.spec.js:64:2	Effects > Effect browser [effects/browser.browser]	PASS	PASS
+527	menu.spec.js:64:2	Effects > Blur and Sharpen > Gaussian Blur [effects/common/blur.blur]	PASS	PASS
+528	menu.spec.js:64:2	Effects > Blur and Sharpen > Lens Blur [effects/lens_blur.lens_blur]	PASS	PASS
+529	menu.spec.js:64:2	Effects > Blur and Sharpen > Motion Blur [effects/motion_blur.motion_blur]	PASS	PASS
+530	menu.spec.js:64:2	Effects > Blur and Sharpen > Zoom Blur [effects/zoom_blur.zoom_blur]	PASS	PASS
+531	menu.spec.js:64:2	Effects > Blur and Sharpen > Tilt Shift [effects/tilt_shift.tilt_shift]	PASS	PASS
+532	menu.spec.js:64:2	Effects > Blur and Sharpen > Sharpen [effects/sharpen.sharpen]	PASS	PASS
+533	menu.spec.js:64:2	Effects > Blur and Sharpen > Unsharp Mask [effects/unsharp_mask.unsharp_mask]	PASS	PASS
+534	menu.spec.js:64:2	Effects > Noise > Add Noise [effects/grains.grains]	PASS	PASS
+535	menu.spec.js:64:2	Effects > Noise > Denoise [effects/denoise.denoise]	PASS	PASS
+536	menu.spec.js:64:2	Effects > Color > Brightness [effects/common/brightness.brightness]	PASS	PASS
+537	menu.spec.js:64:2	Effects > Color > Contrast [effects/common/contrast.contrast]	PASS	PASS
+538	menu.spec.js:64:2	Effects > Color > Saturate [effects/common/saturate.saturate]	PASS	PASS
+539	menu.spec.js:64:2	Effects > Color > Hue rotate [effects/common/hue-rotate.hue_rotate]	PASS	PASS
+540	menu.spec.js:64:2	Effects > Color > Grayscale [effects/common/grayscale.grayscale]	PASS	PASS
+541	menu.spec.js:64:2	Effects > Color > Sepia [effects/common/sepia.sepia]	PASS	PASS
+542	menu.spec.js:64:2	Effects > Color > Negative [effects/common/invert.invert]	PASS	PASS
+543	menu.spec.js:64:2	Effects > Color > Black and White [effects/black_and_white.black_and_white]	PASS	PASS
+544	menu.spec.js:64:2	Effects > Color > Gradient Map [effects/gradient_map.gradient_map]	PASS	PASS
+545	menu.spec.js:64:2	Effects > Color > Heatmap [effects/heatmap.heatmap]	PASS	PASS
+546	menu.spec.js:64:2	Effects > Stylize > Edge [effects/edge.edge]	PASS	PASS
+547	menu.spec.js:64:2	Effects > Stylize > Emboss [effects/emboss.emboss]	PASS	PASS
+548	menu.spec.js:64:2	Effects > Stylize > Pencil [effects/pencil.pencil]	PASS	PASS
+549	menu.spec.js:64:2	Effects > Stylize > Blueprint [effects/blueprint.blueprint]	PASS	PASS
+550	menu.spec.js:64:2	Effects > Stylize > Solarize [effects/solarize.solarize]	PASS	PASS
+551	menu.spec.js:64:2	Effects > Stylize > Oil [effects/oil.oil]	PASS	PASS
+552	menu.spec.js:64:2	Effects > Stylize > Swirl [effects/swirl.swirl]	PASS	PASS
+553	menu.spec.js:64:2	Effects > Stylize > Mosaic [effects/mosaic.mosaic]	PASS	PASS
+554	menu.spec.js:64:2	Effects > Stylize > Hexagonal Pixelate [effects/hexagonal_pixelate.hexagonal_pixelate]	PASS	PASS
+555	menu.spec.js:64:2	Effects > Stylize > Dot Screen [effects/dot_screen.dot_screen]	PASS	PASS
+556	menu.spec.js:64:2	Effects > Photo Filters > 1977 [effects/instagram/1977.1977]	PASS	PASS
+557	menu.spec.js:64:2	Effects > Photo Filters > Aden [effects/instagram/aden.aden]	PASS	PASS
+558	menu.spec.js:64:2	Effects > Photo Filters > Clarendon [effects/instagram/clarendon.clarendon]	PASS	PASS
+559	menu.spec.js:64:2	Effects > Photo Filters > Gingham [effects/instagram/gingham.gingham]	PASS	PASS
+560	menu.spec.js:64:2	Effects > Photo Filters > Inkwell [effects/instagram/inkwell.inkwell]	PASS	PASS
+561	menu.spec.js:64:2	Effects > Photo Filters > Lo-fi [effects/instagram/lofi.lofi]	PASS	PASS
+562	menu.spec.js:64:2	Effects > Photo Filters > Toaster [effects/instagram/toaster.toaster]	PASS	PASS
+563	menu.spec.js:64:2	Effects > Photo Filters > Valencia [effects/instagram/valencia.valencia]	PASS	PASS
+564	menu.spec.js:64:2	Effects > Photo Filters > X-Pro II [effects/instagram/xpro2.xpro2]	PASS	PASS
+565	menu.spec.js:64:2	Effects > Photo Filters > Vintage [effects/vintage.vintage]	PASS	PASS
+566	menu.spec.js:64:2	Effects > Photo Filters > Vignette [effects/vignette.vignette]	PASS	PASS
+567	menu.spec.js:64:2	Tools > Sprites [tools/sprites.sprites]	PASS	PASS
+568	menu.spec.js:64:2	Tools > Extend edges [tools/content_fill.content_fill]	PASS	PASS
+569	menu.spec.js:64:2	Tools > Color to Alpha [tools/color_to_alpha.color_to_alpha]	PASS	PASS
+570	menu.spec.js:64:2	Tools > Replace Color [tools/replace_color.replace_color]	PASS	PASS
+571	menu.spec.js:64:2	Tools > Language > English [tools/translate.translate("en")]	PASS	PASS
+572	menu.spec.js:64:2	Tools > Language > عربي [tools/translate.translate("ar")]	PASS	PASS
+573	menu.spec.js:64:2	Tools > Language > 简体中文 [tools/translate.translate("zh")]	PASS	PASS
+574	menu.spec.js:64:2	Tools > Language > Deutsch [tools/translate.translate("de")]	PASS	PASS
+575	menu.spec.js:64:2	Tools > Language > Dutch [tools/translate.translate("nl")]	PASS	PASS
+576	menu.spec.js:64:2	Tools > Language > English (UK) [tools/translate.translate("en-gb")]	PASS	PASS
+577	menu.spec.js:64:2	Tools > Language > Español [tools/translate.translate("es")]	PASS	PASS
+578	menu.spec.js:64:2	Tools > Language > Français [tools/translate.translate("fr")]	PASS	PASS
+579	menu.spec.js:64:2	Tools > Language > Greek [tools/translate.translate("el")]	PASS	PASS
+580	menu.spec.js:64:2	Tools > Language > Italiano [tools/translate.translate("it")]	PASS	PASS
+581	menu.spec.js:64:2	Tools > Language > 日本語 [tools/translate.translate("ja")]	PASS	PASS
+582	menu.spec.js:64:2	Tools > Language > 한국어 [tools/translate.translate("ko")]	PASS	PASS
+583	menu.spec.js:64:2	Tools > Language > Lietuvių [tools/translate.translate("lt")]	PASS	PASS
+584	menu.spec.js:64:2	Tools > Language > Português [tools/translate.translate("pt")]	PASS	PASS
+585	menu.spec.js:64:2	Tools > Language > русский язык [tools/translate.translate("ru")]	PASS	PASS
+586	menu.spec.js:64:2	Tools > Language > Türkçe [tools/translate.translate("tr")]	PASS	PASS
+587	menu.spec.js:64:2	Tools > Search [tools/search.search]	PASS	PASS
+588	menu.spec.js:64:2	Tools > Settings [tools/settings.settings]	PASS	PASS
+589	menu.spec.js:64:2	Help > Keyboard Shortcuts [help/shortcuts.shortcuts]	PASS	PASS
+590	menu.spec.js:64:2	Help > Open Sample Image [file/open.open_sample]	FAIL	NOT APPLICABLE
+591	menu.spec.js:64:2	Help > About [help/about.about]	PASS	PASS
+592	pick-color.spec.js:67:1	active layer, all layers, transparent, outside	PASS	PASS
+593	pick-color.spec.js:97:1	sample size averages area, transparent pixels count less	PASS	PASS
+594	pick-color.spec.js:110:1	mask edit picks gray of mask	PASS	PASS
+595	pick-color.spec.js:126:1	clipboard only if enabled, with notification	PASS	PASS
+596	psd.spec.js:133:1	layers, groups and settings are saved and opened	FAIL	NOT APPLICABLE
+597	psd.spec.js:181:1	masks and adjustment layers	PASS	PASS
+598	psd.spec.js:219:1	adjustment values survive save and open	PASS	PASS
+599	psd.spec.js:255:1	styles and shadow	PASS	PASS
+600	psd.spec.js:296:1	text stays editable, shapes and filters are saved as pixels	PASS	PASS
+601	psd.spec.js:322:1	features that app does not have are replaced, with warning	PASS	PASS
+602	psd.spec.js:351:1	file without layers	PASS	PASS
+603	psd.spec.js:360:1	opening replaces document and can be undone	PASS	PASS
+604	psd.spec.js:379:1	broken files show error and do not change document	PASS	PASS
+605	psd.spec.js:399:1	save dialog writes PSD file	PASS	PASS
+606	render.spec.js:43:1	render cache matches direct render	PASS	PASS
+607	results.spec.js:67:1	fill: connected area, or all similar pixels	PASS	PASS
+608	results.spec.js:81:1	fill: area of 1 pixel	PASS	PASS
+609	results.spec.js:88:1	fill: layer bigger than document, moved, resized and rotated	PASS	PASS
+610	results.spec.js:103:1	fill: only selected pixels change, empty layer gets new one	PASS	PASS
+611	results.spec.js:122:1	resize: layers keep their proportions to document	PASS	PASS
+612	results.spec.js:162:1	resize: active layer enlarges canvas if it is the only layer and fills it, after crop	PASS	PASS
+613	results.spec.js:198:1	resize: active vector layer	PASS	PASS
+614	results.spec.js:211:1	resize: brush, pencil, polygon, bezier and text layers are scaled with document	PASS	PASS
+615	results.spec.js:259:1	resize: size limit, group and several selected layers	PASS	PASS
+616	results.spec.js:306:1	valencia: color is applied	PASS	PASS
+617	results.spec.js:335:1	auto adjust: each channel uses full range	PASS	PASS
+618	results.spec.js:366:1	auto contrast: same levels in all channels, colors keep their tint	PASS	PASS
+619	results.spec.js:381:1	auto adjust: dark image gets lighter midtones, one color and full range do not change	PASS	PASS
+620	results.spec.js:420:2	auto adjust: background #fdfdfd does not change midtones of subject much	PASS	PASS
+621	results.spec.js:420:2	auto adjust: background #020202 does not change midtones of subject much	PASS	PASS
+622	results.spec.js:440:1	auto adjust: transparent layer and selection outside of layer change nothing	PASS	PASS
+623	results.spec.js:455:1	decrease colors: count of colors, exact colors, dithering, grey	PASS	PASS
+624	results.spec.js:500:1	histogram: only selected pixels are counted	PASS	PASS
+625	results.spec.js:519:1	histogram: feathered selection keeps colors, whole image	PASS	PASS
+626	results.spec.js:548:1	color to alpha: looks the same over removed color	PASS	PASS
+627	results.spec.js:562:1	color to alpha: thresholds make near colors transparent and far colors opaque	PASS	PASS
+628	results.spec.js:575:1	replace color: shades keep lightness, alpha is multiplied	PASS	PASS
+629	results.spec.js:596:1	bulge / pinch: size of circle changes, Alt switches mode	PASS	PASS
+630	retouch.spec.js:79:1	math: dodge and burn tables	PASS	PASS
+631	retouch.spec.js:99:1	math: overlapping dabs of stroke do not add up	PASS	PASS
+632	retouch.spec.js:112:1	math: smudge on one color changes nothing, also half transparent and near image edge	PASS	PASS
+633	retouch.spec.js:125:1	math: healing keeps texture and takes colors of surroundings	PASS	PASS
+634	retouch.spec.js:153:1	math: healing with no known pixels around	PASS	PASS
+635	retouch.spec.js:160:1	dodge and burn: direction, Alt, transparency, result does not depend on mouse speed	PASS	PASS
+636	retouch.spec.js:185:1	smudge carries color	PASS	PASS
+637	retouch.spec.js:205:2	rotated and resized layer: dodge_burn	PASS	PASS
+638	retouch.spec.js:205:2	rotated and resized layer: smudge	PASS	PASS
+639	retouch.spec.js:205:2	rotated and resized layer: heal	PASS	PASS
+640	retouch.spec.js:205:2	rotated and resized layer: blur	PASS	PASS
+641	retouch.spec.js:205:2	rotated and resized layer: sharpen	PASS	PASS
+642	retouch.spec.js:205:2	rotated and resized layer: desaturate	PASS	PASS
+643	retouch.spec.js:237:2	blur: layer grows when pixels are moved over its edge	PASS	PASS
+644	retouch.spec.js:237:2	smudge: layer grows when pixels are moved over its edge	PASS	PASS
+645	retouch.spec.js:237:2	bulge_pinch: layer grows when pixels are moved over its edge	PASS	PASS
+646	retouch.spec.js:288:1	healing brush: automatic and sampled texture	PASS	PASS
+647	rotate.spec.js:16:1	rotate right: all selected layers, document grows	PASS	PASS
+648	rotate.spec.js:40:1	rotate left / right: locked layer is not rotated	PASS	PASS
+649	rotate.spec.js:55:1	rotate left / right: negative and fractional angle is normalized	PASS	PASS
+650	sample.spec.js:44:1	sample image: opens from Help menu, shows main features, undo, JSON round trip	FAIL	NOT APPLICABLE
+651	sample.spec.js:81:1	JSON of version 4.7.1: old layer types are migrated, JSON round trip	FAIL	PASS on retest
+652	sample.spec.js:106:1	JSON with removed Effects > Borders filter: it becomes outside stroke style	PASS	PASS
+653	security.spec.js:44:2	file with HTML in layer id is not opened	PASS	PASS
+654	security.spec.js:44:2	file with HTML in filter id is not opened	PASS	PASS
+655	selected-layers.spec.js:44:1	visibility of selected layers	PASS	PASS
+656	security.spec.js:52:1	ids written as text are opened as numbers	PASS	PASS
+657	selected-layers.spec.js:63:1	arrange selected layers	PASS	PASS
+658	selected-layers.spec.js:103:1	opacity and composition of selected layers	PASS	PASS
+659	selected-layers.spec.js:148:1	composition list: mixed values, readable names, adjustment layers, old values	PASS	PASS
+660	selected-layers.spec.js:191:1	align and distribute selected layers, buttons of move tool	PASS	PASS
+661	selected-layers.spec.js:253:1	move tool: click selects one layer, Ctrl + click adds or removes layer	PASS	PASS
+662	selected-layers.spec.js:315:1	top bar: box of selected layers, only basic fields, units	PASS	PASS
+663	selected-layers.spec.js:394:1	move tool: selection box selects layers it touches	PASS	PASS
+664	selected-layers.spec.js:513:1	move tool: Escape, click on empty place or on selected layer keep one layer selected	PASS	PASS
+665	selected-layers.spec.js:625:1	move tool: Delete key deletes all selected layers	PASS	PASS
+666	selection-apply.spec.js:107:1	effect targets found	PASS	PASS
+667	selection-apply.spec.js:117:2	effect in selection: Image > Vibrance [image/vibrance.vibrance]	PASS	PASS
+668	selection-apply.spec.js:117:2	effect in selection: Image > Auto Adjust Colors [image/auto_adjust.auto_adjust]	PASS	PASS
+669	selection-apply.spec.js:117:2	effect in selection: Image > Auto Contrast [image/auto_adjust.auto_contrast]	PASS	PASS
+670	selection-apply.spec.js:117:2	effect in selection: Image > Decrease Color Depth [image/decrease_colors.decrease_colors]	PASS	PASS
+671	selection-apply.spec.js:117:2	effect in selection: Effects > Effect browser [effects/browser.browser]	SKIP	SKIP
+672	selection-apply.spec.js:117:2	effect in selection: Effects > Blur and Sharpen > Gaussian Blur [effects/common/blur.blur]	PASS	PASS
+673	selection-apply.spec.js:117:2	effect in selection: Effects > Blur and Sharpen > Lens Blur [effects/lens_blur.lens_blur]	PASS	PASS
+674	selection-apply.spec.js:117:2	effect in selection: Effects > Blur and Sharpen > Motion Blur [effects/motion_blur.motion_blur]	PASS	PASS
+675	selection-apply.spec.js:117:2	effect in selection: Effects > Blur and Sharpen > Zoom Blur [effects/zoom_blur.zoom_blur]	PASS	PASS
+676	selection-apply.spec.js:117:2	effect in selection: Effects > Blur and Sharpen > Tilt Shift [effects/tilt_shift.tilt_shift]	PASS	PASS
+677	selection-apply.spec.js:117:2	effect in selection: Effects > Blur and Sharpen > Sharpen [effects/sharpen.sharpen]	PASS	PASS
+678	selection-apply.spec.js:117:2	effect in selection: Effects > Blur and Sharpen > Unsharp Mask [effects/unsharp_mask.unsharp_mask]	PASS	PASS
+679	selection-apply.spec.js:117:2	effect in selection: Effects > Noise > Add Noise [effects/grains.grains]	PASS	PASS
+680	selection-apply.spec.js:117:2	effect in selection: Effects > Noise > Denoise [effects/denoise.denoise]	PASS	PASS
+681	selection-apply.spec.js:117:2	effect in selection: Effects > Color > Brightness [effects/common/brightness.brightness]	PASS	PASS
+682	selection-apply.spec.js:117:2	effect in selection: Effects > Color > Contrast [effects/common/contrast.contrast]	PASS	PASS
+683	selection-apply.spec.js:117:2	effect in selection: Effects > Color > Saturate [effects/common/saturate.saturate]	PASS	PASS
+684	selection-apply.spec.js:117:2	effect in selection: Effects > Color > Hue rotate [effects/common/hue-rotate.hue_rotate]	PASS	PASS
+685	selection-apply.spec.js:117:2	effect in selection: Effects > Color > Grayscale [effects/common/grayscale.grayscale]	PASS	PASS
+686	selection-apply.spec.js:117:2	effect in selection: Effects > Color > Sepia [effects/common/sepia.sepia]	PASS	PASS
+687	selection-apply.spec.js:117:2	effect in selection: Effects > Color > Negative [effects/common/invert.invert]	PASS	PASS
+688	selection-apply.spec.js:117:2	effect in selection: Effects > Color > Black and White [effects/black_and_white.black_and_white]	PASS	PASS
+689	selection-apply.spec.js:117:2	effect in selection: Effects > Color > Gradient Map [effects/gradient_map.gradient_map]	PASS	PASS
+690	selection-apply.spec.js:117:2	effect in selection: Effects > Color > Heatmap [effects/heatmap.heatmap]	PASS	PASS
+691	selection-apply.spec.js:117:2	effect in selection: Effects > Stylize > Edge [effects/edge.edge]	PASS	PASS
+692	selection-apply.spec.js:117:2	effect in selection: Effects > Stylize > Emboss [effects/emboss.emboss]	PASS	PASS
+693	selection-apply.spec.js:117:2	effect in selection: Effects > Stylize > Pencil [effects/pencil.pencil]	PASS	PASS
+694	selection-apply.spec.js:117:2	effect in selection: Effects > Stylize > Blueprint [effects/blueprint.blueprint]	PASS	PASS
+695	selection-apply.spec.js:117:2	effect in selection: Effects > Stylize > Solarize [effects/solarize.solarize]	PASS	PASS
+696	selection-apply.spec.js:117:2	effect in selection: Effects > Stylize > Oil [effects/oil.oil]	PASS	PASS
+697	selection-apply.spec.js:117:2	effect in selection: Effects > Stylize > Swirl [effects/swirl.swirl]	PASS	PASS
+698	selection-apply.spec.js:117:2	effect in selection: Effects > Stylize > Mosaic [effects/mosaic.mosaic]	PASS	PASS
+699	selection-apply.spec.js:117:2	effect in selection: Effects > Stylize > Hexagonal Pixelate [effects/hexagonal_pixelate.hexagonal_pixelate]	PASS	PASS
+700	selection-apply.spec.js:117:2	effect in selection: Effects > Stylize > Dot Screen [effects/dot_screen.dot_screen]	PASS	PASS
+701	selection-apply.spec.js:117:2	effect in selection: Effects > Photo Filters > 1977 [effects/instagram/1977.1977]	PASS	PASS
+702	selection-apply.spec.js:117:2	effect in selection: Effects > Photo Filters > Aden [effects/instagram/aden.aden]	PASS	PASS
+703	selection-apply.spec.js:117:2	effect in selection: Effects > Photo Filters > Clarendon [effects/instagram/clarendon.clarendon]	PASS	PASS
+704	selection-apply.spec.js:117:2	effect in selection: Effects > Photo Filters > Gingham [effects/instagram/gingham.gingham]	PASS	PASS
+705	selection-apply.spec.js:117:2	effect in selection: Effects > Photo Filters > Inkwell [effects/instagram/inkwell.inkwell]	PASS	PASS
+706	selection-apply.spec.js:117:2	effect in selection: Effects > Photo Filters > Lo-fi [effects/instagram/lofi.lofi]	PASS	PASS
+707	selection-apply.spec.js:117:2	effect in selection: Effects > Photo Filters > Toaster [effects/instagram/toaster.toaster]	PASS	PASS
+708	selection-apply.spec.js:117:2	effect in selection: Effects > Photo Filters > Valencia [effects/instagram/valencia.valencia]	PASS	PASS
+709	selection-apply.spec.js:117:2	effect in selection: Effects > Photo Filters > X-Pro II [effects/instagram/xpro2.xpro2]	PASS	PASS
+710	selection-apply.spec.js:117:2	effect in selection: Effects > Photo Filters > Vintage [effects/vintage.vintage]	PASS	PASS
+711	selection-apply.spec.js:117:2	effect in selection: Effects > Photo Filters > Vignette [effects/vignette.vignette]	PASS	PASS
+712	selection-apply.spec.js:117:2	effect in selection: Tools > Extend edges [tools/content_fill.content_fill]	PASS	PASS
+713	selection-apply.spec.js:117:2	effect in selection: Tools > Replace Color [tools/replace_color.replace_color]	PASS	PASS
+714	selection-apply.spec.js:156:2	tool in selection: brush	PASS	PASS
+715	selection-apply.spec.js:156:2	tool in selection: pencil	PASS	PASS
+716	selection-apply.spec.js:156:2	tool in selection: erase	PASS	PASS
+717	selection-apply.spec.js:156:2	tool in selection: fill	PASS	PASS
+718	selection-apply.spec.js:156:2	tool in selection: gradient	PASS	PASS
+719	selection-apply.spec.js:156:2	tool in selection: clone	PASS	PASS
+720	selection-apply.spec.js:156:2	tool in selection: blur	PASS	PASS
+721	selection-apply.spec.js:156:2	tool in selection: sharpen	PASS	PASS
+722	selection-apply.spec.js:156:2	tool in selection: desaturate	PASS	PASS
+723	selection-apply.spec.js:156:2	tool in selection: bulge_pinch	PASS	PASS
+724	selection-apply.spec.js:156:2	tool in selection: magic_erase	PASS	PASS
+725	selection-apply.spec.js:156:2	tool in selection: remove	PASS	PASS
+726	selection-apply.spec.js:156:2	tool in selection: heal	PASS	PASS
+727	selection-apply.spec.js:156:2	tool in selection: smudge	PASS	PASS
+728	selection-apply.spec.js:156:2	tool in selection: dodge_burn	PASS	PASS
+729	selection-apply.spec.js:200:1	brush strokes in selection: painted into active image layer, or new image layer	PASS	PASS
+730	selection-apply.spec.js:242:1	changes through soft selection on scaled and rotated layer	PASS	PASS
+731	selection-apply.spec.js:308:1	geometry changes ignore selection	PASS	PASS
+732	selection.spec.js:9:1	mask operations match per-pixel reference	PASS	PASS
+733	selection.spec.js:94:1	rectangle tool, marching ants, select all, invert, deselect	PASS	PASS
+734	selection.spec.js:149:1	delete and copy selected pixels of moved and scaled layers	PASS	PASS
+735	selection.spec.js:199:1	color, expand, contract, feather match reference	PASS	PASS
+736	selection.spec.js:340:1	ellipse, modes with modifier keys, lasso, polygonal lasso	PASS	PASS
+737	selection.spec.js:413:1	magic wand, color range, menu modify commands	PASS	PASS
+738	selection.spec.js:474:1	quick mask: selection edited as layer	PASS	PASS
+739	selection.spec.js:517:1	magic eraser equals magic wand + delete, respects selection, works on scaled layer	PASS	PASS
+740	selection.spec.js:579:1	transform, border, smooth match reference	PASS	PASS
+741	selection.spec.js:683:1	selection follows flip, crop, rotate and resize	PASS	PASS
+742	selection.spec.js:727:1	crop with rotated layer keeps the same image	PASS	PASS
+743	selection.spec.js:766:1	selection outline is dragged with selection tools; border and smooth commands	PASS	PASS
+744	shapes.spec.js:50:1	size and position of shapes, Shift keeps ratio, Alt draws from center	PASS	PASS
+745	shapes.spec.js:72:1	line and arrow: direction, Shift makes them straight	PASS	PASS
+746	shapes.spec.js:88:1	click without drag: size dialog	PASS	PASS
+747	shapes.spec.js:104:1	polygon: corners are added by clicks, dragged with Select tool, undo	PASS	PASS
+748	shapes.spec.js:128:1	bezier curve: two drags, points are dragged with Select tool, Shift, undo	PASS	PASS
+749	shapes.spec.js:167:1	drawn shape stays selected: bar, move, resize, Escape, Delete	PASS	PASS
+750	shapes.spec.js:221:1	line: length and angle in bar, ends are dragged	PASS	PASS
+751	shapes.spec.js:245:1	rectangle: radius handle, resize of rotated layer keeps opposite side	PASS	PASS
+752	shapes.spec.js:261:1	top bar: fields that do not fit are in popup, buttons of number are saved	PASS	PASS
+753	shapes.spec.js:284:1	top bar: text style of whole layer, ratio of image	PASS	PASS
+754	shapes.spec.js:312:1	top bar: brush layer has settings and position, but no size	PASS	PASS
+755	shapes.spec.js:326:1	shapes menu: button activates last shape, menu does not disturb drawing, keys	PASS	PASS
+756	shapes.spec.js:401:1	line style: dashed and dotted, new and drawn shape, undo	PASS	PASS
+757	shapes.spec.js:457:1	attributes: style is shared between shapes, remembered after reload, broken data is ignored	PASS	PASS
+758	sprites.spec.js:52:1	sprites in one row, with gap	PASS	PASS
+759	sprites.spec.js:69:1	sprites in same size cells, 2 columns	PASS	PASS
+760	sprites.spec.js:84:1	group is one sprite, its layers are sprites if it is only one	PASS	PASS
+761	style.spec.js:112:1	CPU distances match exact geometry	PASS	PASS
+762	style.spec.js:141:1	stroke has exact size and position	PASS	PASS
+763	style.spec.js:171:1	stroke of circle matches exact geometry	PASS	PASS
+764	style.spec.js:187:1	stroke of complex shape equals CPU distances	PASS	PASS
+765	style.spec.js:215:1	CPU result equals WebGL result	PASS	PASS
+766	style.spec.js:253:1	outer glow fades out from the edge and is not visible through layer	PASS	PASS
+767	style.spec.js:281:1	color overlay: color, blend mode, alpha does not change	PASS	PASS
+768	style.spec.js:307:1	size follows zoom, part of layer outside of canvas is used	PASS	PASS
+769	style.spec.js:340:1	layer opacity, mask, filters and shadow	PASS	PASS
+770	style.spec.js:370:1	group, clipped layers and adjustment layers	PASS	PASS
+771	style.spec.js:430:1	render cache matches direct render	PASS	PASS
+772	style.spec.js:467:1	drop shadow: offset, blur, spread, made from layer with stroke, hidden under layer	PASS	PASS
+773	style.spec.js:503:1	inner shadow and inner glow: inside of layer, alpha does not change	PASS	PASS
+774	style.spec.js:535:1	bevel: light from angle, inside or outside of layer	PASS	PASS
+775	style.spec.js:585:1	gradient overlay: styles, angle and scale follow bounds of layer	PASS	PASS
+776	style.spec.js:630:1	copy and paste layer style to selected layers	PASS	PASS
+777	style.spec.js:666:2	dialog: stroke	PASS	PASS
+778	style.spec.js:666:2	dialog: outer_glow	PASS	PASS
+779	style.spec.js:666:2	dialog: color_overlay	PASS	PASS
+780	style.spec.js:666:2	dialog: drop_shadow	PASS	PASS
+781	style.spec.js:666:2	dialog: inner_shadow	PASS	PASS
+782	style.spec.js:666:2	dialog: inner_glow	PASS	PASS
+783	style.spec.js:666:2	dialog: bevel	PASS	PASS
+784	style.spec.js:666:2	dialog: gradient_overlay	PASS	PASS
+785	style.spec.js:715:1	delete style while its dialog is open	PASS	PASS
+786	style.spec.js:742:1	clear, duplicate, raster, trim, resize, JSON	PASS	PASS
+787	style.spec.js:798:1	wrong values in file do not break rendering	PASS	PASS
+788	style.spec.js:810:1	layers that can not have styles	PASS	PASS
+789	text.spec.js:66:1	style for next letters: new line and pasted lines keep old text	PASS	PASS
+790	text.spec.js:81:1	style is applied to active layer, selection can start at the end of line	PASS	PASS
+791	text.spec.js:111:1	text of two layers: click from one to other saves the first one	PASS	PASS
+792	text.spec.js:133:1	style of next layer: buttons pressed before click, other layers are not changed	PASS	PASS
+793	text.spec.js:148:1	style without selection: whole layer, one step in history	PASS	PASS
+794	text.spec.js:164:1	IME: keeps style, replaces selection, is undoable	PASS	PASS
+795	text.spec.js:191:1	emoji is one letter	PASS	PASS
+796	text.spec.js:215:1	click on rotated and on hidden text	PASS	PASS
+797	text.spec.js:236:1	long word is not cut in "Word" mode, kerning and names of fonts	PASS	PASS
+798	text.spec.js:270:1	layer without text is removed	PASS	PASS
+799	text.spec.js:316:1	keys: undo while typing, words, Escape, Cmd, Caps Lock	PASS	PASS
+800	text.spec.js:369:1	default size depends on image, until user changes it	PASS	PASS
+801	text.spec.js:407:1	right to left: same result as browser draws	FAIL	PASS on retest
+802	text.spec.js:460:1	right to left: direction in top bar, typing, cursor, mouse, undo	PASS	PASS
+803	text.spec.js:516:1	right to left: text in box is aligned to the right, spans of one word are joined	PASS	PASS
+804	tools.spec.js:19:1	tools list	PASS	PASS
+805	tools.spec.js:26:2	tool: select	PASS	PASS
+806	text.spec.js:556:1	selected letters and cursor are visible on layer with effects or mask	PASS	PASS
+807	tools.spec.js:26:2	tool: selection	PASS	PASS
+808	tools.spec.js:26:2	tool: lasso	PASS	PASS
+809	tools.spec.js:26:2	tool: magic_wand	PASS	PASS
+810	tools.spec.js:26:2	tool: brush	PASS	PASS
+811	tools.spec.js:26:2	tool: pencil	PASS	PASS
+812	tools.spec.js:26:2	tool: pick_color	PASS	PASS
+813	tools.spec.js:26:2	tool: erase	PASS	PASS
+814	tools.spec.js:26:2	tool: magic_erase	PASS	PASS
+815	tools.spec.js:26:2	tool: fill	PASS	PASS
+816	tools.spec.js:26:2	tool: shape	PASS	PASS
+817	tools.spec.js:26:2	tool: line	PASS	PASS
+818	tools.spec.js:26:2	tool: arrow	PASS	PASS
+819	tools.spec.js:26:2	tool: rectangle	PASS	PASS
+820	tools.spec.js:26:2	tool: ellipse	PASS	PASS
+821	tools.spec.js:26:2	tool: media	SKIP	SKIP
+822	tools.spec.js:26:2	tool: triangle	PASS	PASS
+823	tools.spec.js:26:2	tool: right_triangle	PASS	PASS
+824	tools.spec.js:26:2	tool: romb	PASS	PASS
+825	tools.spec.js:26:2	tool: parallelogram	PASS	PASS
+826	tools.spec.js:26:2	tool: trapezoid	PASS	PASS
+827	tools.spec.js:26:2	tool: plus	PASS	PASS
+828	tools.spec.js:26:2	tool: pentagon	PASS	PASS
+829	tools.spec.js:26:2	tool: hexagon	PASS	PASS
+830	tools.spec.js:26:2	tool: star	PASS	PASS
+831	tools.spec.js:26:2	tool: heart	PASS	PASS
+832	tools.spec.js:26:2	tool: cylinder	PASS	PASS
+833	tools.spec.js:26:2	tool: human	PASS	PASS
+834	tools.spec.js:26:2	tool: tear	PASS	PASS
+835	tools.spec.js:26:2	tool: cog	PASS	PASS
+836	tools.spec.js:26:2	tool: bezier_curve	PASS	PASS
+837	tools.spec.js:26:2	tool: moon	PASS	PASS
+838	tools.spec.js:26:2	tool: callout	PASS	PASS
+839	tools.spec.js:26:2	tool: pie	PASS	PASS
+840	tools.spec.js:26:2	tool: text	PASS	PASS
+841	tools.spec.js:26:2	tool: gradient	PASS	PASS
+842	tools.spec.js:26:2	tool: clone	PASS	PASS
+843	tools.spec.js:26:2	tool: remove	FAIL	PASS on retest
+844	tools.spec.js:26:2	tool: heal	FAIL	PASS on retest
+845	tools.spec.js:26:2	tool: transform	PASS	PASS
+846	tools.spec.js:26:2	tool: crop	PASS	PASS
+847	tools.spec.js:26:2	tool: blur	PASS	PASS
+848	tools.spec.js:26:2	tool: sharpen	PASS	PASS
+849	tools.spec.js:26:2	tool: smudge	PASS	PASS
+850	tools.spec.js:26:2	tool: dodge_burn	PASS	PASS
+851	tools.spec.js:26:2	tool: desaturate	PASS	PASS
+852	tools.spec.js:26:2	tool: bulge_pinch	PASS	PASS
+853	tools.spec.js:26:2	tool: animation	PASS	PASS
+854	tools.spec.js:26:2	tool: polygon	PASS	PASS
+855	transform.spec.js:110:1	math: matrix, warp, geometry	PASS	PASS
+856	transform.spec.js:158:2	WebGL equals CPU reference: perspective	PASS	PASS
+857	transform.spec.js:147:1	math: not changed shape draws the same image	PASS	PASS
+858	transform.spec.js:158:2	WebGL equals CPU reference: warp	PASS	PASS
+859	transform.spec.js:182:1	free mode: move, resize, rotate keep pixels of layer	PASS	PASS
+860	transform.spec.js:215:1	distort, perspective, warp with mouse, undo of one drag, mirror	PASS	PASS
+861	transform.spec.js:272:1	preview equals result, with layer mask and style	PASS	PASS
+862	transform.spec.js:302:1	changes are applied when other tool, layer or menu item is used	PASS	PASS
+863	transform.spec.js:355:1	empty group: nothing to transform	PASS	PASS
+864	transform.spec.js:368:1	group, and layers selected with Ctrl + click	PASS	PASS
+865	transform.spec.js:425:1	selected pixels are moved, selection follows them	PASS	PASS
+866	transform.spec.js:460:1	vector layers stay editable, or are converted after question	PASS	PASS
+867	transform.spec.js:526:1	number fields and snapping	PASS	PASS
+868	transform.spec.js:550:1	brush strokes and mask of adjustment layer	PASS	PASS
+869	transform.spec.js:603:1	move tool: box around selected layers, its handle starts free transform, outline of layer under mouse	PASS	PASS
+870	trim.spec.js:102:1	trim layer: plain, stretched and outside of canvas	PASS	PASS
+871	trim.spec.js:140:1	trim rotated layer keeps content in place	PASS	PASS
+872	trim.spec.js:157:1	trim canvas to visible content, also rotated, never grows	PASS	PASS
+873	trim.spec.js:191:1	trim layer and canvas is one step; empty layer is skipped	PASS	PASS
+874	trim.spec.js:232:1	trim dialog	PASS	PASS
+875	trim.spec.js:245:1	trim layer crops its mask too	PASS	PASS
+876	filter-cache.spec.js:61:1	layer filters run only when layer changes, result matches direct render	PASS	PASS
+877	filter-cache.spec.js:121:1	layer filters while dragging at fractional zoom, and while painting	PASS	PASS
+878	filter-cache.spec.js:177:1	filters of groups and vector layers are cached	PASS	PASS

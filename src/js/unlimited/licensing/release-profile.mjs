@@ -10,3 +10,10 @@ function configuredProfile() {
 }
 
 export const licensingProfile = configuredProfile();
+
+export function rpcEndpoint(p, action) {
+  const sale = ['quote', 'buy', 'resume', 'cancel', 'inspect'].includes(action);
+  return sale && p.mode === 'sandbox' && p.candidate
+    ? new URL('paintx-sandbox-299', p.issuer).href
+    : p.issuer;
+}

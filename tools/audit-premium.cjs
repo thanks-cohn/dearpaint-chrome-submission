@@ -6,7 +6,7 @@ const files = fs.readdirSync(dir,{recursive:true}).filter(f=>fs.statSync(path.jo
 const manifest = JSON.parse(fs.readFileSync(path.join(dir,'manifest.json')));
 const live = process.argv[3] === 'live';
 const sandbox = process.argv[3] === 'sandbox';
-assert.equal(manifest.version,live ? '0.4.2' : '0.2.0');
+assert.equal(manifest.version,live ? '0.4.3' : '0.2.0');
 const origin = live ? 'https://baracrmlfizliuujmdez.supabase.co' :
 	sandbox ? 'https://symmutvipaafyreltxuq.supabase.co' : '';
 if (origin) assert.deepEqual(manifest.host_permissions, [origin+'/*']);
@@ -21,6 +21,11 @@ for (const file of files) {
 	assert.match(file,/\.(js|json|html|css|png|svg|ttf|txt)$/i);
 	if (!file.endsWith('.js')) continue;
 	const source = fs.readFileSync(path.join(dir,file),'utf8');
+	if (live) {
+		assert.doesNotMatch(source, /paintx-sandbox-|symmutvipaafyreltxuq|BEGIN (?:EC )?PRIVATE KEY|sk_(?:live|test)_/);
+		for (const price of source.match(/price_[A-Za-z0-9]{15,}/g) || [])
+			assert.equal(price, require('../src/js/unlimited/licensing/live-trust.json').price);
+	}
 	for (const pattern of [/WebAssembly/,/AGFzbQ/,/\.onnx\b/i,/\beval\s*\(/,/\bnew Function\s*\(/,/importScripts\s*\(/]) {
 		assert.ok(!pattern.test(source),file+' contains '+pattern);
 	}
