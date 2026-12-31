@@ -53,6 +53,9 @@ for (const [dir,pkg] of Object.entries(require('../package-lock.json').packages)
 const gifNotice = fs.readFileSync('node_modules/gif.js.optimized/README.md','utf8');
 if (!gifNotice.includes('The MIT License (MIT)')) throw Error('Missing GIF license');
 notices.push('gif.js.optimized\n'+gifNotice.slice(gifNotice.indexOf('The MIT License (MIT)')));
+for (const library of ['ImageFilters.js','glfx.js','Intersection.js','StackBlur','canvas-to-tiff']) {
+	notices.push(library+'\n'+fs.readFileSync('docs/drawing/licenses/'+library+'.txt','utf8'));
+}
 fs.writeFileSync(path.join(out,'NOTICES.txt'), notices.join('\n\n'));
 config.output.path = path.join(out,'dist');
 config.output.environment = { globalThis: true };

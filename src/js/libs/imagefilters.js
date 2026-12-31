@@ -276,98 +276,35 @@ ImageFilters.ConvolutionFilter = function (srcImageData, matrixX, matrixY, matri
 	return dstImageData;
 };
 
-/**
- * Algorithm based on BoxBlurFilter.java by Huxtable.com
- * @see http://www.jhlabs.com/ip/blurring.html
- * Copyright 2005 Huxtable.com. All rights reserved.
- */
-ImageFilters.BoxBlur = (function () {
-	var blur = function (src, dst, width, height, radius) {
-		var tableSize = radius * 2 + 1;
-		var radiusPlus1 = radius + 1;
-		var widthMinus1 = width - 1;
-
-		var r, g, b, a;
-
-		var srcIndex = 0;
-		var dstIndex;
-		var p, next, prev;
-		var i, l, x, y,
-			nextIndex, prevIndex;
-
-		var sumTable = [];
-		for (i = 0, l = 256 * tableSize; i < l; i += 1) {
-			sumTable[i] = i / tableSize | 0;
-		}
-
-		for (y = 0; y < height; y += 1) {
-			r = g = b = a = 0;
-			dstIndex = y;
-
-			p = srcIndex << 2;
-			r += radiusPlus1 * src[p];
-			g += radiusPlus1 * src[p + 1];
-			b += radiusPlus1 * src[p + 2];
-			a += radiusPlus1 * src[p + 3];
-
-			for (i = 1; i <= radius; i += 1) {
-				p = (srcIndex + (i < width ? i : widthMinus1)) << 2;
-				r += src[p];
-				g += src[p + 1];
-				b += src[p + 2];
-				a += src[p + 3];
-			}
-
-			for (x = 0; x < width; x += 1) {
-				p = dstIndex << 2;
-				dst[p] = sumTable[r];
-				dst[p + 1] = sumTable[g];
-				dst[p + 2] = sumTable[b];
-				dst[p + 3] = sumTable[a];
-
-				nextIndex = x + radiusPlus1;
-				if (nextIndex > widthMinus1) {
-					nextIndex = widthMinus1;
+// Independent prefix-sum box filter. Replicate edge samples outside the
+// canvas. Quantize after each axis to keep the existing two-pass output.
+ImageFilters.BoxBlur = function (source, horizontal, vertical, passes) {
+	const {width,height} = source;
+	const output = this.utils.createImageData(width,height);
+	const scratch = new Uint8ClampedArray(source.data.length);
+	const prefix = new Float64Array(Math.max(width,height)+1);
+	function axis(input,result,length,lines,pitch,stride,radius) {
+		const r = Math.max(0,Math.floor(radius));
+		for (let row=0;row<lines;row++) {
+			for (let channel=0;channel<4;channel++) {
+				const start=row*pitch+channel;
+				for (let n=0;n<length;n++) prefix[n+1]=prefix[n]+input[start+n*stride];
+				for (let n=0;n<length;n++) {
+					const left=n-r, right=n+r+1;
+					let sum=prefix[Math.min(length,right)]-prefix[Math.max(0,left)];
+					if (left<0) sum-=left*input[start];
+					if (right>length) sum+=(right-length)*input[start+(length-1)*stride];
+					result[start+n*stride]=Math.floor(sum/(2*r+1));
 				}
-
-				prevIndex = x - radius;
-				if (prevIndex < 0) {
-					prevIndex = 0;
-				}
-
-				next = (srcIndex + nextIndex) << 2;
-				prev = (srcIndex + prevIndex) << 2;
-
-				r += src[next] - src[prev];
-				g += src[next + 1] - src[prev + 1];
-				b += src[next + 2] - src[prev + 2];
-				a += src[next + 3] - src[prev + 3];
-
-				dstIndex += height;
 			}
-			srcIndex += width;
 		}
-	};
-
-	return function (srcImageData, hRadius, vRadius, quality) {
-		var srcPixels = srcImageData.data,
-			srcWidth = srcImageData.width,
-			srcHeight = srcImageData.height,
-			srcLength = srcPixels.length,
-			dstImageData = this.utils.createImageData(srcWidth, srcHeight),
-			dstPixels = dstImageData.data,
-			tmpImageData = this.utils.createImageData(srcWidth, srcHeight),
-			tmpPixels = tmpImageData.data;
-
-		for (var i = 0; i < quality; i += 1) {
-			// only use the srcPixels on the first loop
-			blur(i ? dstPixels : srcPixels, tmpPixels, srcWidth, srcHeight, hRadius);
-			blur(tmpPixels, dstPixels, srcHeight, srcWidth, vRadius);
-		}
-
-		return dstImageData;
-	};
-}());
+	}
+	for (let i=0;i<passes;i++) {
+		axis(i ? output.data : source.data,scratch,width,height,width*4,4,horizontal);
+		axis(scratch,output.data,height,width,4,width*4,vertical);
+	}
+	return output;
+};
 
 /**
  * @ param strength 1 <= n <= 4
