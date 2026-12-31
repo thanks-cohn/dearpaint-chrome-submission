@@ -63,7 +63,7 @@ test('default shortcuts are valid', async ({ page }) => {
 test('tools are selected with Photoshop keys', async ({ page }) => {
 	const report = await h.open_app(page);
 	await h.add_test_layers(page);
-	const keys = { v: 'select', m: 'selection', l: 'lasso', w: 'magic_wand', b: 'brush', 'Shift+B': 'pencil', i: 'pick_color', e: 'erase',
+	const keys = { p: 'bezier_curve', 'Shift+L': 'line', v: 'select', m: 'selection', l: 'lasso', w: 'magic_wand', b: 'brush', 'Shift+B': 'pencil', i: 'pick_color', e: 'erase',
 		'Shift+E': 'magic_erase', g: 'gradient', 'Shift+G': 'fill', t: 'text', s: 'clone', j: 'heal', 'Shift+J': 'remove', c: 'crop',
 		o: 'dodge_burn', 'Control+t': 'transform', 'Alt+t': 'transform' };
 	for (const key in keys) {

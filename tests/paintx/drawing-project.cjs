@@ -4,7 +4,7 @@ const fs=require('node:fs');
 
 module.exports=async({p,tool,drag})=>{
 	let discard=false;
-	p.on('dialog',d=>discard?d.accept('DISCARD'):d.dismiss());
+	p.on('dialog',d=>d.type()==='beforeunload'?d.accept():discard?d.accept('DISCARD'):d.dismiss());
 	const pixels=()=>p.evaluate(()=>FileSave.build_save_canvas('PNG','All').canvas.toDataURL());
 	const quick=method=>p.evaluate(method=>Layers.Base_gui.modules['file/'+method][method](),method);
 	for(const skin of ['screen','floppy']){

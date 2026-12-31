@@ -144,7 +144,9 @@ class Base_shortcuts_class {
 		};
 
 		for (var tool of config.TOOLS) {
-			if (tool.visible !== false && TOOL_MENU_ITEMS[tool.name] == undefined) {
+			// The web toolbar groups Line and Bézier under Shapes, but both have default keys.
+			const grouped = !config.PAINTX && (tool.name === 'line' || tool.name === 'bezier_curve');
+			if ((tool.visible !== false || grouped) && TOOL_MENU_ITEMS[tool.name] == undefined) {
 				add('tool/' + tool.name, { category: 'Tools', path: [this.get_tool_title(tool)], tool: tool.name });
 			}
 		}
