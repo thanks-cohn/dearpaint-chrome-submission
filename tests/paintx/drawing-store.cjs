@@ -55,4 +55,13 @@ module.exports=async ({p,tool})=>{
 	await p.click('[data-choice=floppy]');
 	await p.waitForSelector('#dp-mascot[data-ready=floppy]');
 	await capture('03-floppy');
+	await tool('dp-looks');
+	await p.getByRole('button',{name:'Neon type',exact:true}).click();
+	await p.waitForFunction(()=>document.querySelector('.dp-looks .art canvas')?.width>0);
+	await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+	await capture('04-neon-preview');
+	await p.getByRole('button',{name:'Warm film',exact:true}).click();
+	await p.waitForFunction(()=>document.querySelector('.dp-looks .art canvas')?.width>0);
+	await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+	await capture('05-warm-film-preview');
 };

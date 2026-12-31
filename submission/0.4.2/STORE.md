@@ -39,7 +39,7 @@ Draw and color offline for free. Save layered projects and export PNG, JPEG or W
 
 ## Screenshot order
 
-Use 01-editor.png for the brush and layer workspace, 02-preview.png for the optional white sticker preview and 03-floppy.png for the light skin. All are 1280×800 captures. The fox is an original test illustration imported as a PNG. The preview shows the one-time purchase price. Keep the filenames and controls visible for review.
+Use 01-editor.png for the brush and layer workspace, 02-preview.png for the optional white sticker preview 03-floppy.png for the light skin, 04-neon-preview.png for Neon type, and 05-warm-film-preview.png for Warm film. All are 1280×800 captures. The fox is an original test illustration imported as a PNG. The preview shows the one-time purchase price. Keep the filenames and controls visible for review.
 
 ## Storage clarification
 
