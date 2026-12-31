@@ -1,3 +1,4 @@
+import {grade,grades} from '../../unlimited/finish.mjs';
 import app from '../../app.js';
 import {checkHeader,defaults,validate,geometry,filename} from '../../unlimited/recipe.mjs';
 import {canUse} from '../../unlimited/features.mjs';
@@ -32,6 +33,7 @@ async function convert(file, recipe, logo) {
 		ctx.filter = 'brightness('+recipe.brightness+'%) contrast('+recipe.contrast+'%)';
 		ctx.drawImage(image,(width-dw)/2,(height-dh)/2,dw,dh);
 		ctx.filter = 'none';
+		if (recipe.version === 2) grade(ctx,recipe,width,height);
 		ctx.globalAlpha = 0.8;
 		if (logo) {
 			const scale = Math.min(width/4/logo.width,height/4/logo.height);
@@ -73,6 +75,8 @@ export default class Batch {
 			<label>Quality 1–100 (lossy)<input type="number" id="quality"></label>
 			<label>Brightness 0–200%<input type="number" id="brightness"></label>
 			<label>Contrast 0–200%<input type="number" id="contrast"></label>
+			<label>Photo finish<select id="look"><option value="">None</option></select></label>
+			<label>Strength<input id="strength" type="number" min="1" max="100" value="75"></label>
 			<label>Text watermark<input id="text" maxlength="100"></label>
 			<label>Use logo<input type="checkbox" id="watermark"></label>
 			<label>Logo (reselect for presets)<input type="file" id="logo" accept="${accept}"></label>
@@ -83,6 +87,7 @@ export default class Batch {
 			<button id="stop" disabled>Cancel</button><button id="done">Close</button>
 			<p role="status"></p><ol></ol>`;
 		const find = id => dialog.querySelector('#'+id);
+		for (const look of grades) find('look').add(new Option(look,look));
 		const status = dialog.querySelector('p[role]');
 		const results = dialog.querySelector('ol');
 		const fields = dialog.querySelector('fieldset');
@@ -99,9 +104,13 @@ export default class Batch {
 				const el = find(key);
 				value[key] = el.type === 'checkbox' ? el.checked : el.type === 'number' ? el.valueAsNumber : el.value;
 			}
+			if (find('look').value) Object.assign(value,{version:2,look:find('look').value,strength:find('strength').valueAsNumber});
 			return validate(value);
 		}
 		function apply(value) {
+			validate(value);
+			find('look').value = '';
+			find('strength').value = 75;
 			for (const [key,v] of Object.entries(validate(value))) {
 				if (key !== 'version') find(key)[typeof v === 'boolean' ? 'checked' : 'value'] = v;
 			}
@@ -156,12 +165,12 @@ export default class Batch {
 			try {
 				if (recipe.watermark) logo = await decode(find('logo').files[0]);
 				for (const [index,file] of files.entries()) {
-					if (canceled) break;
+					if (canceled || !canUse('file/batch.open')) break;
 					status.textContent = 'Processing '+(index+1)+' / '+files.length;
 					const row = document.createElement('li');
 					try {
 						const blob = await convert(file,recipe,logo);
-						if (canceled) break;
+						if (canceled || !canUse('file/batch.open')) break;
 						if (bytes + blob.size > 128*1024*1024) throw Error('128 MiB result limit. Split this batch.');
 						bytes += blob.size;
 						const link = document.createElement('a');

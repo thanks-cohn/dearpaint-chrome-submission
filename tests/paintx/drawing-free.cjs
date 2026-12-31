@@ -1,3 +1,4 @@
+/* global FileOpen */
 const assert=require('node:assert/strict');
 
 module.exports=async ({p,drag,tool,click})=>{

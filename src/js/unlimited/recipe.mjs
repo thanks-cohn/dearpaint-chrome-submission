@@ -1,6 +1,13 @@
+import {grades} from './finish.mjs';
 export const defaults = {version:1, name:'Web', width:1600, height:1200, mode:'Fit', format:'WEBP',
 	quality:85, brightness:100, contrast:100, text:'', watermark:false};
 export function validate(value) {
+	if (value?.version === 2) {
+		const {look,strength,...legacy} = value;
+		validate({...legacy,version:1});
+		if (!grades.includes(look) || !Number.isInteger(strength) || strength<1 || strength>100) throw Error('Invalid photo finish');
+		return Object.freeze({...value});
+	}
 	const valid = (n,min,max) => Number.isInteger(n) && n >= min && n <= max;
 	if (!value || Object.keys(value).length !== Object.keys(defaults).length ||
 		!Object.entries(defaults).every(([k,v]) => Object.hasOwn(value,k) && typeof value[k] === typeof v)

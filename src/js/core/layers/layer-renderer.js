@@ -1,3 +1,4 @@
+import {grade} from '../../unlimited/finish.mjs';
 /*
  * miniPaint - https://github.com/viliusle/miniPaint
  * author: Vilius L.
@@ -809,6 +810,10 @@ class Layers_renderer_class {
 				//mask is outside of canvas
 				return;
 			}
+		}
+		if (layer.data?.kind === 'photo_finish') {
+			grade(ctx,layer.data,config.WIDTH,config.HEIGHT,{opacity:layer.opacity/100,mask});
+			return;
 		}
 		adjust_canvas(ctx, layer.data, {
 			opacity: layer.opacity / 100,

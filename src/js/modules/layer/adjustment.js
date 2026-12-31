@@ -113,6 +113,8 @@ class Layer_adjustment_class {
 	edit() {
 		var layer = this.get_layer();
 		if (layer != null) {
+			if (config.PAINTX && !canUse('layer/adjustment.edit')) return;
+			if (layer.data?.kind === 'photo_finish') return document.getElementById('dp-looks')?.click();
 			this.show_dialog(layer, false);
 		}
 	}

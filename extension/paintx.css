@@ -125,3 +125,13 @@ body.theme-dark[data-skin=floppy] {
 #tools_container > * { flex-shrink:0; }
 #curve-controls { white-space:normal; line-height:1.1; }
 .px-commands { max-height:90vh; overflow:auto; }
+.dp-looks { background:var(--background-color,#25262a); color:var(--text-color,#eee); border:1px solid #888; border-radius:10px; padding:18px; width:min(620px,90vw); max-height:90vh; overflow:auto; }
+.dp-looks::backdrop {background:#0008}
+.dp-looks .looks {display:flex;overflow:auto;gap:5px;padding:4px}
+.dp-looks button {color:inherit;background:#8882;border:1px solid #8887;padding:6px;border-radius:5px;cursor:pointer;margin:2px}
+.dp-looks button:hover,.dp-looks button[aria-pressed=true] {outline:2px solid #43b6a1}
+.dp-looks .looks button {white-space:nowrap}
+.dp-looks canvas {display:block;margin:auto;max-width:100%}
+.dp-looks .art {background:repeating-conic-gradient(#444 0 25%,#555 0 50%) 0 0/20px 20px;margin:10px 0}
+.dp-looks .choices {display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+.dp-looks .choices button:first-of-type {background:#77e3c6;color:#122922}

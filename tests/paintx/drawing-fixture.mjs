@@ -1,3 +1,4 @@
+/* global indexedDB, window, AppConfig */
 // Run only in a throwaway clone. Test trust never enters the shipping tree.
 import fs from 'node:fs';
 import {execFileSync} from 'node:child_process';
