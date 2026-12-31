@@ -1,3 +1,4 @@
+import { grades } from '../../unlimited/finish.mjs';
 import app from './../../app.js';
 import config from './../../config.js';
 import Base_layers_class from './../../core/base-layers.js';
@@ -264,6 +265,86 @@ class File_open_class {
 			this.file_open_url_handler({ url: url });
 	}
 
+	async parse_project(text) {
+		const data = JSON.parse(text, (key, value) => {
+			if (['__proto__', 'constructor', 'prototype'].includes(key)) throw Error();
+			return value;
+		});
+		if (!Array.isArray(data.layers) || !Array.isArray(data.data)) throw Error();
+		validate_ids(data);
+		validate_parents(data.layers);
+		const ids = new Set(data.layers.map(layer => layer.id));
+		if (ids.size != data.layers.length || !ids.has(Number(data.info.layer_active))) throw Error();
+		const {width, height} = data.info;
+		if (![width, height].every(n => Number.isInteger(n) && n > 0 && n <= 16384)
+			|| width * height > 64000000 || !data.layers.length || data.layers.length > 500) throw Error();
+		const images = new Set();
+		for (const item of data.data) {
+			if (item.data) images.add(Number(item.id));
+			for (const pixels of [item.data, item.mask]) {
+				if (!pixels) continue;
+				if (typeof pixels != 'string' || !pixels.startsWith('data:image/png;base64,iVBORw0KGgo')) throw Error();
+				const bytes = Uint8Array.from(atob(pixels.slice(22, 54)), char => char.charCodeAt(0));
+				const header = new DataView(bytes.buffer);
+				const w = header.getUint32(16), h = header.getUint32(20);
+				if (!w || !h || w > 16384 || h > 16384 || w * h > 64000000) throw Error();
+				const image = new Image();
+				image.src = pixels;
+				await image.decode();
+			}
+		}
+		// Pencil draws one rectangle per pixel along each segment. Bound work before rendering.
+		let pencilBudget = 64000000;
+		for (const layer of data.layers) {
+			if (layer.type === 'adjustment') {
+				const {kind, look, strength} = layer.data;
+				if (kind === 'photo_finish') {
+					if (!grades.includes(look) || !Number.isInteger(strength) || strength < 1 || strength > 100) throw Error();
+				} else if (!['levels','curves','hue_saturation','exposure','color_balance'].includes(kind)) throw Error();
+			}
+			if (layer.type === 'pencil') {
+				if (!layer.params || !Array.isArray(layer.data)) throw Error();
+				let previous = null;
+				for (const point of layer.data) {
+					if (point === null && previous) {
+						previous = null;
+						continue;
+					}
+					if (!Array.isArray(point) || !Number.isFinite(point[0]) || !Number.isFinite(point[1])
+						|| Math.abs(point[0]) > 65536 || Math.abs(point[1]) > 65536
+						|| point[2] != null && !Number.isFinite(point[2])) throw Error();
+					if (previous) pencilBudget -= Math.ceil(Math.hypot(point[0]-previous[0],point[1]-previous[1]));
+					if (pencilBudget < 0) throw Error();
+					previous = point;
+				}
+			}
+			if (layer.type === 'gradient') {
+				const {color_1, color_2, alpha, radial, radial_power} = layer.params;
+				if (![color_1,color_2].every(c=>typeof c === 'string' && /^#[0-9a-f]{6}$/i.test(c))
+					|| typeof radial !== 'boolean' || !Number.isFinite(alpha) || !Number.isFinite(radial_power)
+					|| radial_power < 0 || ![layer.x,layer.y,layer.width,layer.height].every(Number.isFinite)) throw Error();
+			}
+			if (layer.type == 'image' && !images.has(layer.id)) throw Error();
+			if (layer.filters?.some(filter => !['brightness', 'contrast', 'blur', 'sepia', 'hue-rotate', 'saturate', 'grayscale', 'invert'].includes(filter.name))) throw Error();
+			if (layer.type != null && !['image','text','brush','pencil','gradient','group','adjustment'].includes(layer.type)
+				&& !app.GUI.GUI_tools.tools_modules.shape.object.is_shape(layer.type)) throw Error();
+			if (layer.type == 'text') {
+				for (const line of layer.data) {
+					for (const span of line) {
+						const family = span.meta?.family;
+						if (typeof span.text != 'string' || family && !config.FONTS.includes(family)
+							&& !(typeof family === 'string' && /^Local [a-zA-Z0-9_ -]{0,40} [0-9a-f]{10}$/.test(family))) throw Error();
+					}
+				}
+			}
+			if (layer.link && typeof layer.link == 'string' || layer.mask || layer.type == 'media'
+				|| layer.render_function && (layer.render_function[1] != 'render'
+					|| layer.render_function[0] != layer.type)) throw Error();
+		}
+		data.user_fonts = {};
+		return data;
+	}
+
 	project() {
 		const picker = document.createElement('input');
 		picker.type = 'file';
@@ -273,51 +354,7 @@ class File_open_class {
 			if (!file) return;
 			try {
 				if (file.size > 128 * 1024 * 1024) throw Error();
-				const data = JSON.parse(await file.text(), (key, value) => {
-					if (['__proto__', 'constructor', 'prototype'].includes(key)) throw Error();
-					return value;
-				});
-				if (!Array.isArray(data.layers) || !Array.isArray(data.data)) throw Error();
-				validate_ids(data);
-				validate_parents(data.layers);
-				const ids = new Set(data.layers.map(layer => layer.id));
-				if (ids.size != data.layers.length || !ids.has(Number(data.info.layer_active))) throw Error();
-				const {width, height} = data.info;
-				if (![width, height].every(n => Number.isInteger(n) && n > 0 && n <= 16384)
-					|| width * height > 64000000 || !data.layers.length || data.layers.length > 500) throw Error();
-				const images = new Set();
-				for (const item of data.data) {
-					if (item.data) images.add(Number(item.id));
-					for (const pixels of [item.data, item.mask]) {
-						if (!pixels) continue;
-						if (typeof pixels != 'string' || !pixels.startsWith('data:image/png;base64,iVBORw0KGgo')) throw Error();
-						const bytes = Uint8Array.from(atob(pixels.slice(22, 54)), char => char.charCodeAt(0));
-						const header = new DataView(bytes.buffer);
-						const w = header.getUint32(16), h = header.getUint32(20);
-						if (!w || !h || w > 16384 || h > 16384 || w * h > 64000000) throw Error();
-						const image = new Image();
-						image.src = pixels;
-						await image.decode();
-					}
-				}
-				for (const layer of data.layers) {
-					if (layer.type == 'adjustment' && !['levels','curves','hue_saturation','exposure','color_balance'].includes(layer.data?.kind)) throw Error();
-					if (layer.type == 'image' && !images.has(layer.id)) throw Error();
-					if (layer.filters?.some(filter => !['brightness', 'contrast', 'blur', 'sepia'].includes(filter.name))) throw Error();
-					if (layer.type != null && !['image','text','brush','group','adjustment'].includes(layer.type)
-						&& !app.GUI.GUI_tools.tools_modules.shape.object.is_shape(layer.type)) throw Error();
-					if (layer.type == 'text') {
-						for (const line of layer.data) {
-							for (const span of line) {
-								if (typeof span.text != 'string' || span.meta?.family && !config.FONTS.includes(span.meta.family)) throw Error();
-							}
-						}
-					}
-					if (layer.link && typeof layer.link == 'string' || layer.mask || layer.type == 'media'
-						|| layer.render_function && (layer.render_function[1] != 'render'
-							|| layer.render_function[0] != layer.type)) throw Error();
-				}
-				data.user_fonts = {};
+				const data = await this.parse_project(await file.text());
 				if (!app.DocumentFile.confirm_replacement()) return;
 				await this.load_json(data, app.DocumentFile.create_file(file.name));
 			} catch {

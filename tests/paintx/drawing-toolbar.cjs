@@ -71,6 +71,7 @@ module.exports=async ({p,tool,drag,menu})=>{
 		const [file]=await Promise.all([p.waitForEvent('download'),menu('File','Save Project')]);
 		const project=JSON.parse(fs.readFileSync(await file.path()));
 		assert.ok(['pencil','brush'].every(id=>project.layers.some(l=>l.type===id)));
+		await require("./reopen.cjs")(p,project,painted);
 		await p.evaluate(project=>FileOpen.load_document(project,'test','Reopen'),project);
 		assert.ok(await pixels()===painted);
 		await menu('File','Export');

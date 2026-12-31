@@ -65,6 +65,7 @@ module.exports=async ({p,tool,drag,click})=>{
 				await button('Apply');
 				await p.waitForFunction(n=>State.action_history_index===n+1,index);
 				const after=await output();
+				if(goal==="Warm film") await require("./reopen.cjs")(p,await p.evaluate(()=>JSON.parse(FileSave.export_as_json())),after);
 				assert.ok(after!==original);
 				await undo();
 				assert.ok(await output()===original);

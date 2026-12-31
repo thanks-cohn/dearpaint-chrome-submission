@@ -22,7 +22,12 @@ class File_quicksave_class {
 			alertify.error('Sorry, image is too big, max 5 MB.');
 			return false;
 		}
-		localStorage.setItem('quicksave_data', data_json);
+		try {
+			localStorage.setItem('quicksave_data', data_json);
+		} catch {
+			alertify.error('Quick Save failed. Use Save Project to keep your work.');
+			return false;
+		}
 	}
 
 }

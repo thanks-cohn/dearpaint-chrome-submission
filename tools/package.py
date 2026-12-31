@@ -40,7 +40,7 @@ with ZipFile(temporary) as archive:
         raise ValueError("Missing mascot artwork")
     manifest = json.loads(archive.read("manifest.json"))
     assert manifest["manifest_version"] == 3
-    assert manifest["version"] == ("0.4.1" if live else "0.2.0")
+    assert manifest["version"] == ("0.4.2" if live else "0.2.0")
     if live:
         bundle = archive.read("dist/bundle.js")
         trust = json.loads((root / "src/js/unlimited/licensing/live-trust.json").read_text())

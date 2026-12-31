@@ -3201,6 +3201,8 @@ class Text_class extends Base_tools_class {
 		}
 		if (!editor) {
 			editor = new Text_editor_class();
+			// Packaged fonts can complete the migration callback synchronously.
+			editor.Base_layers = this.Base_layers;
 
 			// Convert legacy to new format
 			if (layer.params && layer.params.text) {
@@ -3278,7 +3280,6 @@ class Text_class extends Base_tools_class {
 			}
 
 			editor.set_lines(layer.data);
-			editor.Base_layers = this.Base_layers;
 			editor.layer = layer;
 			layerEditors.set(layer, editor);
 		}
