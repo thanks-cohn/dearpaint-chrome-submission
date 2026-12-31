@@ -1,0 +1,6 @@
+Lock, visibility, horizontal and vertical flips passed
+Layer resize, document resize and canvas size passed
+Brightness and contrast changed pixels and reverted
+Color picker, fill and eraser passed
+Duplicate, deletion, last-layer placeholder and undo passed
+Shape on new history branch passed

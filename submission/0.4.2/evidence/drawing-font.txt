@@ -1,0 +1,3 @@
+drawing-font [ 'none', 0, 0 ]
+Local font file, text layer and metadata only passed
+drawing-font passed
