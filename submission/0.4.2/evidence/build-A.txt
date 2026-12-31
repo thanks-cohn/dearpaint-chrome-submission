@@ -1,0 +1,28 @@
+npm warn deprecated abab@2.0.6: Use your platform's native atob() and btoa() methods instead
+
+added 540 packages in 1m
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   protobufjs@7.6.6 (postinstall: node scripts/postinstall)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+WARNING in asset size limit: The following asset(s) exceed the recommended size limit (244 KiB).
+This can impact web performance.
+Assets:
+  bundle.js (1.11 MiB)
+    Largest modules: ./node_modules/jquery/dist/jquery.js (282 KiB), ./src/js/main.js + 49 modules (161 KiB), ./src/js/tools/text.js + 1 modules (127 KiB)
+
+WARNING in entrypoint size limit: The following entrypoint(s) combined asset size exceeds the recommended limit (244 KiB). This can impact web performance.
+Entrypoints:
+  main (1.11 MiB)
+      bundle.js
+
+WARNING in webpack performance recommendations:
+The runtime is part of the initial chunk of main. It describes every other chunk, so a change anywhere in the build rewrites these assets and clients download them again.
+Set 'optimization.runtimeChunk' to emit the runtime as its own chunk.
+For more info visit https://webpack.js.org/configuration/optimization/#optimizationruntimechunk
+
+webpack compiled with 3 warnings
+125 files checked. 37 production dependency records.
+Dependency declarations: [ 'MIT', 'Apache-2.0', 'BSD-3-Clause', 'ISC', '(MIT AND Zlib)' ]
+125 files verified
+69417ed9b9f23bf2077d4b3f40fb333987a6b684fa427494c99e789da57f479d DearPaint-production.zip
