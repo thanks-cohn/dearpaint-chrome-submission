@@ -1,25 +1,39 @@
 import {hasVerifiedLease} from './licensing/access.mjs';
 
 // Stable operation IDs are also the menu dispatch targets.
-export const freeTools = 'select text brush crop erase pick_color shape fill selection'.split(' ');
-export const families = {
-	Cutout: 'tool/lasso tool/magic_wand edit/selection.color_range edit/selection.invert edit/selection.feather edit/selection.expand edit/selection.contract tools/color_to_alpha.color_to_alpha tools/replace_color.replace_color',
-	Retouch: 'tool/clone tool/heal tool/remove',
-	Color: 'image/adjust.levels image/adjust.curves image/vibrance.vibrance image/auto_adjust.auto_adjust image/auto_adjust.auto_contrast image/histogram.histogram effects/common/blur.blur effects/sharpen.sharpen effects/common/sepia.sepia',
+export const freeTools = 'select text brush crop erase pick_color shape fill selection pencil magic_erase gradient transform blur sharpen smudge dodge_burn desaturate clone lasso magic_wand line arrow rectangle ellipse triangle right_triangle romb parallelogram trapezoid plus pentagon hexagon star heart cylinder human tear cog bezier_curve moon callout pie polygon'.split(' ');
+export const freeCommands = {
+	Cutout: 'edit/selection.color_range edit/selection.invert edit/selection.feather edit/selection.expand edit/selection.contract tools/color_to_alpha.color_to_alpha tools/replace_color.replace_color',
+	Selection: 'edit/selection.reselect edit/selection.smooth edit/selection.border edit/paste.paste layer/duplicate.via_copy layer/duplicate.via_cut',
+	Color: 'image/auto_adjust.auto_adjust image/auto_adjust.auto_contrast effects/common/saturate.saturate effects/common/hue-rotate.hue_rotate effects/common/grayscale.grayscale effects/common/invert.invert effects/black_and_white.black_and_white effects/common/blur.blur effects/sharpen.sharpen effects/common/sepia.sepia',
 	Mask: 'layer/mask.add layer/mask.add_hidden layer/mask.edit layer/mask.toggle_enabled layer/mask.invert layer/mask.apply layer/mask.delete',
-	Adjustment: 'layer/adjustment.levels layer/adjustment.curves layer/adjustment.hue_saturation layer/adjustment.exposure layer/adjustment.color_balance layer/adjustment.edit layer/adjustment.clip',
 	Group: 'layer/group.new layer/group.group layer/group.ungroup',
-	Style: 'layer/style.drop_shadow layer/style.outer_glow layer/style.stroke layer/style.color_overlay layer/style.gradient_overlay layer/style.copy layer/style.paste layer/style.clear',
+	Outline: 'layer/style.stroke layer/style.drop_shadow',
+	Layers: 'layer/raster.raster layer/lock.toggle layer/merge.merge layer/flatten.flatten layer/composition.composition layer/visibility.toggle',
+	Document: 'file/print.print file/quicksave.quicksave file/quickload.quickload image/trim.trim image/skew.skew',
+	Workspace: 'view/grid.grid view/grid.settings view/guides.toggle view/guides.insert view/guides.update view/guides.remove view/ruler.ruler view/full_screen.fs view/panels.toggle_all tools/search.search help/shortcuts.shortcuts',
 	Layout: 'layer/align.left layer/align.center layer/align.right layer/align.top layer/align.middle layer/align.bottom layer/align.distribute_horizontal layer/align.distribute_vertical',
+};
+export const families = {
+	Adjustment: 'layer/adjustment.levels layer/adjustment.curves layer/adjustment.hue_saturation layer/adjustment.exposure layer/adjustment.color_balance layer/adjustment.edit layer/adjustment.clip',
+	Retouch: 'tool/heal tool/remove tool/bulge_pinch tools/content_fill.content_fill',
+	Color: 'image/adjust.levels image/adjust.curves image/vibrance.vibrance image/histogram.histogram image/palette.palette image/decrease_colors.decrease_colors',
+	Style: 'layer/style.inner_shadow layer/style.inner_glow layer/style.bevel layer/style.outer_glow layer/style.color_overlay layer/style.gradient_overlay layer/style.copy layer/style.paste layer/style.clear',
+	Finish: 'blueprint denoise dot_screen edge emboss gradient_map grains heatmap hexagonal_pixelate lens_blur mosaic motion_blur oil pencil solarize swirl tilt_shift unsharp_mask vignette zoom_blur'.split(' ').map(name => 'effects/' + name + '.' + name).join(' '),
+	Production: 'layer/differences.differences tools/sprites.sprites',
 };
 export const registry = new Map();
 function register(id, family, tier) {
+	if (registry.has(id)) throw Error('Duplicate operation ' + id);
 	const tool = id.startsWith('tool/');
 	registry.set(id, {id, family, tier, owner: tool ? 'tools/' + id.slice(5) : 'modules/' + id.split('.')[0],
 		entries: tool ? ['toolbar','shortcut','Activate_tool_action'] : ['menu','shortcut','select_target','module'],
 		tests: ['entitlements', 'extension'], dependencies: ['history','layers'], status: tier === 'free' ? 'foundation' : 'QA'});
 }
 for (const name of freeTools) register('tool/' + name, 'Tools', 'free');
+for (const [family, ids] of Object.entries(freeCommands)) {
+	for (const id of ids.split(' ')) register(id, family, 'free');
+}
 for (const [family, ids] of Object.entries(families)) {
 	for (const id of ids.split(' ')) register(id, family, 'unlimited');
 }
@@ -34,11 +48,12 @@ export const canUse = createAccess(hasVerifiedLease);
 
 export function guardOperations(modules, allowed = canUse) {
 	for (const {id, tier} of registry.values()) {
-		if (tier === 'free' || id.startsWith('tool/')) continue;
+		if (id.startsWith('tool/') || registry.get(id).family === 'Shortcut') continue;
 		const [key, method] = id.split('.');
 		const owner = modules[key];
-		const run = owner[method];
+		const run = owner?.[method];
 		if (typeof run !== 'function') throw Error('Missing operation ' + id);
+		if (tier === 'free') continue;
 		owner[method] = function (...args) {
 			if (allowed(id)) return run.apply(this, args);
 		};

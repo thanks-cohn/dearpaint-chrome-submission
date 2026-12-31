@@ -18,7 +18,7 @@ export class Activate_tool_action extends Base_action {
 	}
 
 	async do() {
-		if (config.PAINTX && !canUse('tool/' + this.key) && !app.GUI.GUI_tools.tools_modules.shape.object.is_shape(this.key)) {
+		if (config.PAINTX && !canUse('tool/' + this.key)) {
 			throw new Error('Unavailable tool');
 		}
 		super.do();

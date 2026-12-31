@@ -1,4 +1,4 @@
-import {canUse, registry} from './unlimited/features.mjs';
+import {canUse} from './unlimited/features.mjs';
 //main config file
 
 var config = { PAINTX: globalThis.PAINTX === true };
@@ -789,13 +789,10 @@ export function configurePaintXTools() {
 	const font = config.TOOLS.find(item => item.name == 'text').attributes.font;
 	font.value = config.FONTS[0];
 	font.values = () => config.FONTS;
-	const premiumToolNames = new Set([...registry.values()]
-		.filter(feature => feature.tier === 'unlimited' && feature.id.startsWith('tool/'))
-		.map(feature => feature.id.slice(5)));
 	let active = config.TOOL;
 	const brush = active;
 	Object.defineProperty(config, 'TOOL', {
-		get: () => active && (canUse('tool/' + active.name) || !premiumToolNames.has(active.name)) ? active : brush,
+		get: () => active && (canUse('tool/' + active.name)) ? active : brush,
 		set: tool => { active = tool; },
 	});
 	for (const tool of config.TOOLS) {

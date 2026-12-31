@@ -119,3 +119,7 @@ body.theme-dark[data-skin=floppy] {
 	body[data-skin]:has(#dp-cancel:not([hidden])) .px-actions {left:4px;flex-wrap:wrap;justify-content:center}
 	body[data-skin]:has(#dp-cancel:not([hidden])) .wrapper {top:142px}
 }
+
+/* Keep tools reachable at high zoom without covering the canvas. */
+#tools_container { writing-mode: horizontal-tb; display:flex; flex-flow:column nowrap; overflow-y:auto; scrollbar-width:thin; }
+#tools_container > * { flex-shrink:0; }

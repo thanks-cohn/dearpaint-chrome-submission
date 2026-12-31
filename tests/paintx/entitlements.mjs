@@ -56,3 +56,11 @@ for (const [name,id] of [['brush','tool/brush'],['selection','tool/selection'],[
 	['contrast','effects/common/contrast.contrast'],['project','file/open.project'],['export','file/save.export']]) {
 	assert.ok(createAccess(()=>false)(id),name);
 }
+
+for (const id of ('tool/line tool/bezier_curve tool/brush tool/pencil tool/fill tool/clone tool/magic_wand tool/lasso tool/gradient tool/polygon tool/rectangle tool/ellipse layer/style.stroke layer/style.drop_shadow layer/mask.edit layer/group.group layer/align.center edit/selection.invert effects/common/blur.blur effects/sharpen.sharpen file/save.export').split(' ')) {
+	assert.equal(createAccess(()=>false)(id),true,id);
+}
+for (const id of ['effects/pencil.pencil','effects/edge.edge','layer/style.bevel','tool/heal','file/batch.open']) {
+	assert.equal(createAccess(()=>false)(id),false,id);
+	assert.equal(createAccess(()=>true)(id),true,id);
+}

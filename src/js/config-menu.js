@@ -1,4 +1,4 @@
-import {localMenu, families, canUse} from './unlimited/features.mjs';
+import {localMenu, freeCommands, families, canUse} from './unlimited/features.mjs';
 const menuDefinition = [
 	{
 		name: 'File',
@@ -1176,6 +1176,10 @@ export function configurePaintXMenu() {
 	}
 	index(menuDefinition);
 	if (canUse('file/batch.open')) localMenu[0].children.push({name:'Batch Studio', target:'file/batch.open'});
+	const drawing = Object.entries(freeCommands).map(([name, ids]) => ({
+		name, children: ids.split(' ').map(id => items.get(id)),
+	}));
+	localMenu.push({name:'Draw', children:drawing});
 	const children = [];
 	for (const [name, ids] of Object.entries(families)) {
 		const commands = ids.split(' ').filter(id => !id.startsWith('tool/') && canUse(id));

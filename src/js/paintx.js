@@ -78,9 +78,9 @@ export function setup_paintx() {
 	const tools = document.getElementById('tools_container');
 	const labels = {select:'Select / Move', selection:'Pixel Selection', text:'Add Text', brush:'Draw',
 		erase:'Eraser', pick_color:'Color Picker', crop:'Crop', shape:'Shapes', fill:'Fill'};
-	for (const name of ['lasso','magic_wand','clone','heal','remove']) {
+	for (const name of ['lasso','magic_wand','clone','heal','remove','pencil','blur','sharpen','smudge','desaturate','dodge_burn','magic_erase','gradient','transform','bulge_pinch']) {
 		const tool = config.TOOLS.find(item => item.name == name);
-		if (tool.visible !== false) labels[name] = name == 'remove' ? 'Classic Remove · Esc to cancel' : tool.title || 'Clone';
+		if (tool.visible !== false) labels[name] = name == 'remove' ? 'Classic Remove · Esc to cancel' : tool.title || name[0].toUpperCase() + name.slice(1).replaceAll('_',' ');
 	}
 	for (const [id, label] of Object.entries(labels)) {
 		const el = tools.querySelector('#' + id);

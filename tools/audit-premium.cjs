@@ -6,7 +6,7 @@ const files = fs.readdirSync(dir,{recursive:true}).filter(f=>fs.statSync(path.jo
 const manifest = JSON.parse(fs.readFileSync(path.join(dir,'manifest.json')));
 const live = process.argv[3] === 'live';
 const sandbox = process.argv[3] === 'sandbox';
-assert.equal(manifest.version,live ? '0.3.0' : '0.2.0');
+assert.equal(manifest.version,live ? '0.4.0' : '0.2.0');
 const origin = live ? 'https://baracrmlfizliuujmdez.supabase.co' :
 	sandbox ? 'https://symmutvipaafyreltxuq.supabase.co' : '';
 if (origin) assert.deepEqual(manifest.host_permissions, [origin+'/*']);

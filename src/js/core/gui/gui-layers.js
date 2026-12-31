@@ -206,7 +206,7 @@ class GUI_layers_class {
 			}
 			else if (target.id == 'delete_style') {
 				//delete layer style
-				if (config.PAINTX && !canUse('layer/style.clear')) return;
+				if (config.PAINTX && !canUse('layer/style.' + target.dataset.style)) return;
 				_this.Layer_style.delete(parseInt(target.dataset.pid), target.dataset.style);
 			}
 			else if (target.id == 'style_name') {
