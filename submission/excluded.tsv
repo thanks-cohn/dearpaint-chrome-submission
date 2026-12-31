@@ -1,0 +1,214 @@
+path	exclusion reason
+.github/workflows/paintx.yml	workflow
+.github/workflows/premium.yml	workflow
+AGENTS.md	historical documentation, instructions or evidence
+BUSINESS_PARTNERSHIPS.md	historical documentation, instructions or evidence
+CLAUDE.md	historical documentation, instructions or evidence
+CODEX_REQUEST.md	historical documentation, instructions or evidence
+DearPaint-Icons.zip	archive or release materials
+FINISHING-TOUCH-CODEX-REQUEST.md	historical documentation, instructions or evidence
+GRAFT-1-CODEX-REQUEST.md	historical documentation, instructions or evidence
+PENULTIMATE-TEST-CODEX-REQUEST.md	historical documentation, instructions or evidence
+PREMIUM_CODEX_REQUEST.md	historical documentation, instructions or evidence
+PRODUCTION-CODEX-REQUEST.md	historical documentation, instructions or evidence
+PaintX-foundation-unpacked.zip	archive or release materials
+PaintX-licensing-candidate.zip	archive or release materials
+PaintX-licensing-candidate.zip.sha256	archive or release materials
+PaintX-premium-dev-unpacked.zip	archive or release materials
+PaintX-premium-dev-unpacked.zip.sha256	archive or release materials
+README.md	historical documentation, instructions or evidence
+SECURITY.md	historical documentation, instructions or evidence
+SEMI-FINALS-CODEX-REQUEST.md	historical documentation, instructions or evidence
+STRIPE-TEST-CODEX-REQUEST.md	historical documentation, instructions or evidence
+design-reference/dearpaint/skin-lab.html	non-runtime example or preview
+dist/103.bundle.js	precompiled upstream output
+dist/234.bundle.js	precompiled upstream output
+dist/234.bundle.js.LICENSE.txt	precompiled upstream output
+dist/234.bundle.js.map	precompiled upstream output
+dist/236.bundle.js	precompiled upstream output
+dist/237.bundle.js	precompiled upstream output
+dist/238.bundle.js	precompiled upstream output
+dist/259.bundle.js	precompiled upstream output
+dist/259.bundle.js.map	precompiled upstream output
+dist/265.bundle.js	precompiled upstream output
+dist/273.bundle.js	precompiled upstream output
+dist/273.bundle.js.LICENSE.txt	precompiled upstream output
+dist/273.bundle.js.map	precompiled upstream output
+dist/282.bundle.js	precompiled upstream output
+dist/298.bundle.js	precompiled upstream output
+dist/3.bundle.js	precompiled upstream output
+dist/411.bundle.js	precompiled upstream output
+dist/465f1e43d2985beb67e2.onnx	precompiled upstream output
+dist/479.bundle.js	precompiled upstream output
+dist/479.bundle.js.map	precompiled upstream output
+dist/4d9c0a1afef994fa383f.wasm	precompiled upstream output
+dist/543.bundle.js	precompiled upstream output
+dist/543.bundle.js.map	precompiled upstream output
+dist/617.bundle.js	precompiled upstream output
+dist/617.bundle.js.map	precompiled upstream output
+dist/63.bundle.js	precompiled upstream output
+dist/661.bundle.js	precompiled upstream output
+dist/661.bundle.js.map	precompiled upstream output
+dist/695.bundle.js	precompiled upstream output
+dist/730.bundle.js	precompiled upstream output
+dist/765.bundle.js	precompiled upstream output
+dist/769.bundle.js	precompiled upstream output
+dist/8.bundle.js	precompiled upstream output
+dist/8.bundle.js.map	precompiled upstream output
+dist/800.bundle.js	precompiled upstream output
+dist/826.bundle.js	precompiled upstream output
+dist/826.bundle.js.map	precompiled upstream output
+dist/840.bundle.js	precompiled upstream output
+dist/840.bundle.js.map	precompiled upstream output
+dist/860.bundle.js	precompiled upstream output
+dist/860.bundle.js.map	precompiled upstream output
+dist/876.bundle.js	precompiled upstream output
+dist/932.bundle.js	precompiled upstream output
+dist/932.bundle.js.LICENSE.txt	precompiled upstream output
+dist/932.bundle.js.map	precompiled upstream output
+dist/942.bundle.js	precompiled upstream output
+dist/a17666a14406a44c54a0.mjs	precompiled upstream output
+dist/a17666a14406a44c54a0.mjs.LICENSE.txt	precompiled upstream output
+dist/ae86c793c46ed060a6f3.wasm	precompiled upstream output
+dist/bundle.js	precompiled upstream output
+dist/bundle.js.LICENSE.txt	precompiled upstream output
+dist/bundle.js.map	precompiled upstream output
+docs/ADAPTATION.md	historical documentation, instructions or evidence
+docs/AGENT_AUTO_UPKEEP.md	historical documentation, instructions or evidence
+docs/BASELINE.md	historical documentation, instructions or evidence
+docs/FOUNDATION.md	historical documentation, instructions or evidence
+docs/LICENSING.md	historical documentation, instructions or evidence
+docs/QUALIFICATION.md	historical documentation, instructions or evidence
+docs/TESTING.md	historical documentation, instructions or evidence
+docs/UNLIMITED-QA.md	historical documentation, instructions or evidence
+docs/UNLIMITED.md	historical documentation, instructions or evidence
+docs/baseline-final.jsonl	historical documentation, instructions or evidence
+docs/baseline-repeat.json	historical documentation, instructions or evidence
+docs/baseline-repeat.jsonl	historical documentation, instructions or evidence
+docs/baseline.json	historical documentation, instructions or evidence
+docs/baseline.jsonl	historical documentation, instructions or evidence
+docs/chrome-store/LISTING.md	historical documentation, instructions or evidence
+docs/chrome-store/PRIVACY.md	historical documentation, instructions or evidence
+docs/chrome-store/RELEASE.md	historical documentation, instructions or evidence
+docs/chrome-store/REVIEWER.md	historical documentation, instructions or evidence
+docs/chrome-store/SUBMISSION.md	historical documentation, instructions or evidence
+docs/chrome-store/assets/export.png	historical documentation, instructions or evidence
+docs/chrome-store/assets/floppy.png	historical documentation, instructions or evidence
+docs/chrome-store/assets/icon-128.png	historical documentation, instructions or evidence
+docs/chrome-store/assets/marquee.png	historical documentation, instructions or evidence
+docs/chrome-store/assets/promo.png	historical documentation, instructions or evidence
+docs/chrome-store/assets/screen.png	historical documentation, instructions or evidence
+docs/final-http.json	historical documentation, instructions or evidence
+docs/final-repeat.json	historical documentation, instructions or evidence
+docs/finishing-touch/MASCOT-QUALITY.md	historical documentation, instructions or evidence
+docs/finishing-touch/REPORT.md	historical documentation, instructions or evidence
+docs/finishing-touch/changed.txt	historical documentation, instructions or evidence
+docs/finishing-touch/checkout-busy.png	historical documentation, instructions or evidence
+docs/finishing-touch/checkout-entry.png	historical documentation, instructions or evidence
+docs/finishing-touch/editor-results.txt	historical documentation, instructions or evidence
+docs/finishing-touch/floppy.png	historical documentation, instructions or evidence
+docs/finishing-touch/license.png	historical documentation, instructions or evidence
+docs/finishing-touch/manage.png	historical documentation, instructions or evidence
+docs/finishing-touch/narrow.png	historical documentation, instructions or evidence
+docs/finishing-touch/package.txt	historical documentation, instructions or evidence
+docs/finishing-touch/paid.png	historical documentation, instructions or evidence
+docs/finishing-touch/registry.txt	historical documentation, instructions or evidence
+docs/finishing-touch/screen.png	historical documentation, instructions or evidence
+docs/http-base-paired.json	historical documentation, instructions or evidence
+docs/http-final.json	historical documentation, instructions or evidence
+docs/load.json	historical documentation, instructions or evidence
+docs/package-final.jsonl	historical documentation, instructions or evidence
+docs/package-repeat.jsonl	historical documentation, instructions or evidence
+docs/package.jsonl	historical documentation, instructions or evidence
+docs/penultimate-test/REPORT.md	historical documentation, instructions or evidence
+docs/penultimate-test/retention.sql	historical documentation, instructions or evidence
+docs/production-readiness/DISTRIBUTION.md	historical documentation, instructions or evidence
+docs/production-readiness/NOTIFICATIONS.md	historical documentation, instructions or evidence
+docs/production-readiness/REPORT.md	historical documentation, instructions or evidence
+docs/production-readiness/STORE.md	historical documentation, instructions or evidence
+docs/production-readiness/g1/floppy.png	historical documentation, instructions or evidence
+docs/production-readiness/g1/license.png	historical documentation, instructions or evidence
+docs/production-readiness/g1/mascots-100.png	historical documentation, instructions or evidence
+docs/production-readiness/g1/mascots-125.png	historical documentation, instructions or evidence
+docs/production-readiness/g1/mascots-150.png	historical documentation, instructions or evidence
+docs/production-readiness/g1/narrow.png	historical documentation, instructions or evidence
+docs/production-readiness/g1/screen.png	historical documentation, instructions or evidence
+docs/production-readiness/g2/activated.png	historical documentation, instructions or evidence
+docs/production-readiness/g2/checkout.png	historical documentation, instructions or evidence
+docs/production-readiness/g2/floppy.png	historical documentation, instructions or evidence
+docs/production-readiness/g2/license.png	historical documentation, instructions or evidence
+docs/production-readiness/g2/mascots-100.png	historical documentation, instructions or evidence
+docs/production-readiness/g2/mascots-125.png	historical documentation, instructions or evidence
+docs/production-readiness/g2/mascots-150.png	historical documentation, instructions or evidence
+docs/production-readiness/g2/narrow.png	historical documentation, instructions or evidence
+docs/production-readiness/g2/recovered.png	historical documentation, instructions or evidence
+docs/production-readiness/g2/resume.png	historical documentation, instructions or evidence
+docs/production-readiness/g2/screen.png	historical documentation, instructions or evidence
+docs/production-readiness/notifications/floppy-1280-after.png	historical documentation, instructions or evidence
+docs/production-readiness/notifications/floppy-1280-before.png	historical documentation, instructions or evidence
+docs/production-readiness/notifications/floppy-533-after.png	historical documentation, instructions or evidence
+docs/production-readiness/notifications/floppy-533-before.png	historical documentation, instructions or evidence
+docs/production-readiness/notifications/screen-1280-after.png	historical documentation, instructions or evidence
+docs/production-readiness/notifications/screen-1280-before.png	historical documentation, instructions or evidence
+docs/production-readiness/notifications/screen-533-after.png	historical documentation, instructions or evidence
+docs/production-readiness/notifications/screen-533-before.png	historical documentation, instructions or evidence
+docs/semi-finals/GATE-1.md	historical documentation, instructions or evidence
+docs/semi-finals/GATE-2.md	historical documentation, instructions or evidence
+docs/stripe-test/REPORT.md	historical documentation, instructions or evidence
+docs/stripe-test/checkout-busy.png	historical documentation, instructions or evidence
+docs/stripe-test/denied.png	historical documentation, instructions or evidence
+docs/stripe-test/editor-results.txt	historical documentation, instructions or evidence
+docs/stripe-test/floppy-entry.png	historical documentation, instructions or evidence
+docs/stripe-test/floppy.png	historical documentation, instructions or evidence
+docs/stripe-test/license.png	historical documentation, instructions or evidence
+docs/stripe-test/mascots-100.png	historical documentation, instructions or evidence
+docs/stripe-test/mascots-125.png	historical documentation, instructions or evidence
+docs/stripe-test/mascots-150.png	historical documentation, instructions or evidence
+docs/stripe-test/narrow.png	historical documentation, instructions or evidence
+docs/stripe-test/paid.png	historical documentation, instructions or evidence
+docs/stripe-test/screen-entry.png	historical documentation, instructions or evidence
+docs/stripe-test/screen.png	historical documentation, instructions or evidence
+docs/unlimited-loaded.jsonl	historical documentation, instructions or evidence
+docs/unlimited-perf.jsonl	historical documentation, instructions or evidence
+examples/add-edit-layers.html	non-runtime example or preview
+future-features/BROWSER-SERVICES-ADDENDUM.md	historical documentation, instructions or evidence
+images/preview-source.jpg	non-runtime example or preview
+images/preview.avif	non-runtime example or preview
+images/preview.jpg	non-runtime example or preview
+submission/0.3.0/DearPaint-Chrome-Web-Store.zip	archive or release materials
+submission/0.3.0/DearPaint-Chrome-Web-Store.zip.sha256	archive or release materials
+submission/0.3.0/DearPaint-Gate-2.md	archive or release materials
+submission/0.3.0/DearPaint-Store-Materials-Final.zip	archive or release materials
+submission/0.3.0/Icon-Change/DearPaint-Icon-Change.zip	archive or release materials
+submission/0.3.0/Icon-Change/DearPaint-Icon-Change.zip.sha256	archive or release materials
+submission/0.3.0/Icon-Change/Mascot.png	archive or release materials
+submission/0.3.0/Icon-Change/Previous.png	archive or release materials
+submission/0.3.0/SHA256SUMS	archive or release materials
+supabase/config.toml	backend
+supabase/functions/paintx-licensing/index.ts	backend
+supabase/functions/paintx-licensing/mail.mjs	backend
+supabase/functions/paintx-licensing/service.mjs	backend
+supabase/functions/paintx-sandbox-299/index.ts	backend
+supabase/functions/paintx-sandbox-webhook/index.ts	backend
+supabase/functions/paintx-sandbox-webhook/receiver.mjs	backend
+supabase/licensing.env.example	backend
+supabase/migrations/20261225000001_schema.sql	backend
+supabase/migrations/20261225000002_grants.sql	backend
+supabase/migrations/20261225000003_overlap.sql	backend
+supabase/migrations/20261225000004_upgrade.sql	backend
+supabase/migrations/20261225000005_public-budget.sql	backend
+supabase/migrations/20261230000001_attempts.sql	backend
+supabase/scheduler.sql	backend
+tests/paintx/checkout.mjs	requires excluded backend
+tests/paintx/compare.cjs	historical comparison or preview tooling
+tests/paintx/license-mail.mjs	requires excluded backend
+tests/paintx/licensing.mjs	requires excluded backend
+tests/paintx/load.cjs	historical comparison or preview tooling
+tests/paintx/mascot-preview.cjs	historical comparison or preview tooling
+tests/paintx/perf.cjs	historical comparison or preview tooling
+tests/paintx/sandbox-webhook.mjs	requires excluded backend
+tools/paintx-trust.mjs	non-build tooling
+tools/translator-php/config.php	non-build tooling
+tools/translator-php/index.php	non-build tooling
+tools/translator-php/libs/GoogleTranslate.php	non-build tooling
+tools/translator-php/libs/translator.php	non-build tooling
