@@ -41,7 +41,30 @@ Implement all feasible groups under the same source and licensing limits. Priori
 5. Productivity. Batch resize, convert and export, saved effects and workspaces, reusable actions, palette extraction, color reduction, layer comparisons and multi-size exports. Preserve originals.
 6. Motion and formats. Frame duplication, timing, playback, onion skinning, animated GIF, sprite sheet assembly and export, TIFF and layered PSD import/export with explicit fidelity limitations. Verify worker and codec licenses. Never silently flatten unsupported content or mislabel a fallback format.
 
-## 5. Entitlements and proof
+## 5. Let the artwork sell Plus
+
+Make the first successful drawing free and the first Plus preview compelling. Someone must be able to sketch, bend lines with Bézier handles, fill closed outlines across layers, select, shade, revise, save and export a finished illustration offline without encountering a purchase prompt. Never hold a project or its ordinary export hostage.
+
+### Launch showcase
+
+Give Plus a visible, compact place in the toolbar and offer relevant presets in the layer, text and photo panels. Keep the free controls first. Show actual thumbnails rendered locally from the selected artwork. Prioritize these three demonstrations before adding more filters.
+
+| User goal | Free starting point | Plus result to preview in one click |
+| --- | --- | --- |
+| Make a sticker | Draw and color a mascot on transparency | Fit a smooth white border and soft shadow to its silhouette. Let the artist tune width and save the style for the next character. |
+| Make a poster or thumbnail | Set editable text and arrange layers | Preview neon, vintage print or embossed lettering. Change the words while retaining the look and reuse the style on another layer. |
+| Finish a photo | Crop and correct brightness and contrast | Compare the original with an adjustable color grade, film grain and vignette. Save the combination for another photo. |
+
+Provide original presets with useful defaults at different canvas resolutions. Give each result a before/after control, editable settings and a clear reset. Show only working, tested features. Keep the full library, saved custom presets and multi-layer style reuse in Plus. Keep basic outlines and shadows free.
+
+### Purchase experience and acceptance
+
+- Mark premium actions with a small Plus badge before interaction. Open previews only on request. Always show a calm exit such as “Back to drawing”. No automatic upsell dialogs, countdowns, recurring nags, watermarks or forced sign-in to try a look.
+- Use plain copy such as “Turn your drawing into a sticker. Adjust the border and shadow, then reuse the style on any layer.” Show “Unlock DearPaint+ · $2.99 once”, “No subscription” and “Restore purchase”. Explain that the single purchase includes all available Plus tools. Use the existing checkout and approved terms.
+- Preview in a temporary render isolated from document state. Free users can adjust and compare before buying. Applying a new Plus operation requires verified entitlement. Cancel, Escape, checkout failure or offline status must preserve the original, history, selection, autosave and normal export. After successful purchase or restore, retain the preview when the same document and target are still valid and allow explicit Apply with one undo step. Never silently apply a preview.
+- Test each showcase on real projects in both skins. Verify that a first-time user can find Plus, see a relevant result in two actions or fewer from a selected layer, understand the one-time price and dismiss it in one action. Confirm an uninterrupted Free workflow, offline previews, authorized application and unchanged exports after dismissal. Record actual before/after screenshots and interaction counts. Use sandbox checkout only. Do not claim conversion rates or add tracking.
+
+## 6. Entitlements and proof
 
 - Update the central operation registry and every related UI, command, shortcut and dispatch guard consistently. Preserve license verification, checkout, activation, recovery, price, endpoints and offline rights. Never bypass paid checks globally. Test free, verified Plus, offline and expired states with fixtures. Projects containing Plus effects must reopen and render faithfully without losing data. Keep ordinary editing and standard export accessible.
 - Demonstrate Free from a clean offline install. Draw a cloud with a mouse using lines and Bézier handles, close it, fill beneath locked outlines on another layer, select and move one eye, shade with clipping, revise a curve, undo/redo, save, reopen and export. Repeat with brush outlines, gaps, transparent backgrounds, rotated layers, zoom and active selections. Assert pixels inside and outside boundaries and unchanged ink. Test both skins.
