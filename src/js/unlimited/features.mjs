@@ -54,6 +54,7 @@ export function guardOperations(modules, allowed = canUse) {
 		const run = owner?.[method];
 		if (typeof run !== 'function') throw Error('Missing operation ' + id);
 		if (tier === 'free') continue;
+		if (id.startsWith('effects/')) owner.checkAccess = () => allowed(id);
 		owner[method] = function (...args) {
 			if (allowed(id)) return run.apply(this, args);
 		};

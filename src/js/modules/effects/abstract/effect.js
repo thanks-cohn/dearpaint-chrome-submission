@@ -48,7 +48,10 @@ class Base_effect_class {
 			alertify.error('This layer must contain an image. Please convert it to raster to apply this tool.');
 			return;
 		}
+		const target = app.Config.layer;
+		const history = app.State.action_history_index;
 		var params = this.get_dialog_params();
+		if (app.Config.PAINTX && params == null) params = [];
 		if (params == null) {
 			return this.save({});
 		}
@@ -57,8 +60,18 @@ class Base_effect_class {
 			preview: true,
 			effects: true,
 			params: params,
-			on_change: (params, ctx, width, height, canvas) => this.preview(params, ctx, width, height, canvas),
+			on_change: (params, ctx, width, height, canvas) => {
+				this.unavailable = false;
+				try { this.preview(params, ctx, width, height, canvas); }
+				catch (error) {
+					this.unavailable = true;
+					alertify.error('Preview unavailable on this device.');
+				}
+			},
 			on_finish: (params) => {
+				if (target !== app.Config.layer || history !== app.State.action_history_index || app.Layers.warn_if_locked()) return;
+				if (this.checkAccess && !this.checkAccess()) return;
+				if (this.unavailable) return alertify.error('Graphics acceleration unavailable for this effect.');
 				this.save(params);
 			},
 		});
@@ -164,7 +177,11 @@ class Base_effect_class {
 		if (this.glfx == undefined) {
 			this.glfx = glfx.canvas();
 		}
-		this.glfx.draw(this.glfx.texture(canvas))[name](...args).update();
+		const texture = this.glfx.texture(canvas);
+		try {
+			this.glfx.draw(texture)[name](...args).update();
+		}
+		finally { texture.destroy(); }
 		return this.glfx;
 	}
 
