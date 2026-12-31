@@ -225,7 +225,7 @@ tools/search.search	hidden in local menu	src/js/modules/tools/search.js	./../../
 tools/settings.settings	hidden in local menu	src/js/modules/tools/settings.js	./../../config.js,./../../libs/popup.js,./../../libs/helpers.js,./../../core/base-gui.js
 tools/sprites.sprites	hidden in local menu	src/js/modules/tools/sprites.js	./../../app.js,./../../config.js,./../../core/base-layers.js,./../../libs/popup.js,./../../../../node_modules/alertifyjs/build/alertify.min.js,./../image/trim.js
 tools/translate.translate	hidden in local menu	src/js/modules/tools/translate.js	./../../app.js,./../../config.js,./../../libs/helpers.js,./../../libs/jquery.translate.js,./../../../../node_modules/alertifyjs/build/alertify.min.js
-view/full_screen.fs	hidden in local menu	src/js/modules/view/full_screen.js	
+view/full_screen.fs	hidden in local menu	src/js/modules/view/full_screen.js	—
 view/grid.grid	hidden in local menu	src/js/modules/view/grid.js	./../../config.js,./../../libs/popup.js,./../../libs/helpers.js,./../../core/base-gui.js,./../tools/settings.js
 view/grid.settings	hidden in local menu	src/js/modules/view/grid.js	./../../config.js,./../../libs/popup.js,./../../libs/helpers.js,./../../core/base-gui.js,./../tools/settings.js
 view/guides.insert	hidden in local menu	src/js/modules/view/guides.js	./../../config.js,./../../libs/popup.js,./../../libs/helpers.js,./../../core/base-layers.js,./../../core/base-gui.js,./../../../../node_modules/alertifyjs/build/alertify.min.js,./../tools/settings.js,./../../app.js
