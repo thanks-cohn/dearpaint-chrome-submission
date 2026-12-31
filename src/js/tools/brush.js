@@ -1,3 +1,4 @@
+import {repeats} from '../brush-pattern.js';
 import app from './../app.js';
 import config from './../config.js';
 import Base_brush_class from './../core/base-brush.js';
@@ -142,6 +143,13 @@ class Brush_class extends Base_brush_class {
 	add_points(points, input) {
 		//short numbers for saved files
 		var round = (value) => Math.round(value * 64) / 64;
+		if (!input.copies) {
+			input.copies = repeats().map(matrix=>{
+				const group=[];
+				this.layer.data.push(group);
+				return {matrix,group};
+			});
+		}
 		var has_alpha = this.layer.params.pressure_flow === true;
 		for (var point of points) {
 			var item = [round(point.x - this.layer.x), round(point.y - this.layer.y), round(point.size)];
@@ -149,6 +157,10 @@ class Brush_class extends Base_brush_class {
 				item.push(Math.round((point.alpha ?? 1) * 100) / 100);
 			}
 			input.group.push(item);
+			for (const {matrix,group} of input.copies) {
+				const pos = matrix.transformPoint(new DOMPoint(point.x,point.y));
+				group.push([round(pos.x-this.layer.x),round(pos.y-this.layer.y),...item.slice(2)]);
+			}
 		}
 		this.Base_layers.render();
 	}

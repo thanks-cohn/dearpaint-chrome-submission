@@ -67,7 +67,35 @@ class Bezier_Curve_class extends Base_point_shape_class {
 		}
 	}
 
+	// Pick a point along the cubic after the actual handles have had priority.
+	find_point(layer,position) {
+		const handle=super.find_point(layer,position);
+		if (handle !== undefined || layer.status || !Number.isFinite(position.x)) return handle;
+		const x=position.x-layer.x,y=position.y-layer.y;
+		let nearest=6/config.ZOOM, result;
+		for (const [a,b,c,d] of segments(layer.data)) {
+			const pts=[a,b,c,d].map(key=>layer.data[key]);
+			for (let j=4;j<=36;j++) {
+				const t=j/40,u=1-t;
+				const at=k=>u**3*pts[0][k]+3*t*u*u*pts[1][k]+3*t*t*u*pts[2][k]+t**3*pts[3][k];
+				const dx=x-at('x'),dy=y-at('y');
+				const distance=Math.hypot(dx,dy);
+				if (distance<nearest) {
+					nearest=distance;
+					result={b,c,x:position.x,y:position.y,weight:3*t*u};
+				}
+			}
+		}
+		return result;
+	}
+
 	move_point(start, key, position, e) {
+		if (typeof key === 'object') {
+			const data={...start.data};
+			for (const k of [key.b,key.c]) data[k]={x:data[k].x+(position.x-key.x)/key.weight,
+				y:data[k].y+(position.y-key.y)/key.weight};
+			return {data};
+		}
 		const parts = segments(start.data);
 		const i = parts.findIndex(part => part.includes(key));
 		const index = parts[i].indexOf(key);
@@ -126,8 +154,11 @@ class Bezier_Curve_class extends Base_point_shape_class {
 		const params = layer.params;
 		ctx.save();
 		if (params.fill && params.closed) {
+			ctx.save();
+			ctx.globalAlpha *= params.fill_alpha ?? 1;
 			ctx.fillStyle = params.fill_color;
 			ctx.fill(path);
+			ctx.restore();
 		}
 		if (params.stroke !== false) {
 			ctx.strokeStyle = layer.color;

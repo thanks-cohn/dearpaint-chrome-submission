@@ -1,3 +1,4 @@
+import {patternDialog} from './brush-pattern.js';
 import {openLooks} from './unlimited/looks.js';
 import {canUse} from './unlimited/features.mjs';
 import {curveControls} from './curve-controls.js';
@@ -113,7 +114,7 @@ export function setup_paintx() {
 		tools.prepend(import_image,...essentials.map(id=>tools.querySelector('#'+id)),curveControls(button));
 	const looks = button(canUse('layer/style.paste') ? 'Looks' : 'Try Plus',openLooks);
 	looks.id='dp-looks';
-	tools.querySelector('#curve-controls').after(looks);
+	tools.querySelector('#curve-controls').after(looks,button('Mirror',patternDialog));
 	const resize = button('Resize', () => command('image/resize.resize'));
 	resize.title = 'Resize Image';
 	tools.append(resize);

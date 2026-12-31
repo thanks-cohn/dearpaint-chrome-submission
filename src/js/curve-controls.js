@@ -29,7 +29,7 @@ export function curveControls(button) {
 				app.GUI.GUI_object.select(layer.id);
 			};
 			if (line) item('Bend line', () => change({
-				type:'bezier_curve', render_function:['bezier_curve','render'],
+				params:{cap:'round',join:'round',...params},type:'bezier_curve', render_function:['bezier_curve','render'],
 				width:null,height:null,hide_selection_if_active:true,
 				data:straighten({start:{x:0,y:0},end:{x:layer.width,y:layer.height}}),
 			}));
@@ -53,7 +53,7 @@ export function curveControls(button) {
 				item(params.closed ? 'Reopen path' : 'Close path', () => set({closed:!params.closed}));
 				item(params.smooth ? 'Corner nodes' : 'Smooth nodes', () => set({smooth:!params.smooth}));
 				item('Straighten', () => change({data:straighten(data)}));
-				item('Use current fill', () => set({fill_color:config.COLOR,fill:true}));
+				item('Use current fill', () => set({fill_color:config.COLOR,fill_alpha:config.ALPHA/255,fill:true}));
 				if (params.fill) item('Remove fill', () => set({fill:false}));
 				item('Use current stroke', () => change({color:config.COLOR,params:{...params,stroke:true}}));
 				if (params.stroke !== false) item('Remove stroke', () => set({stroke:false}));

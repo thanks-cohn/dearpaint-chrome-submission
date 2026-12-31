@@ -16,6 +16,7 @@ export const freeCommands = {
 };
 export const families = {
 	Adjustment: 'layer/adjustment.levels layer/adjustment.curves layer/adjustment.hue_saturation layer/adjustment.exposure layer/adjustment.color_balance layer/adjustment.edit layer/adjustment.clip',
+	Illustration: 'tool/brush_repeat',
 	Retouch: 'tool/heal tool/remove tool/bulge_pinch tools/content_fill.content_fill',
 	Color: 'image/adjust.levels image/adjust.curves image/vibrance.vibrance image/histogram.histogram image/palette.palette image/decrease_colors.decrease_colors',
 	Style: 'layer/style.inner_shadow layer/style.inner_glow layer/style.bevel layer/style.outer_glow layer/style.color_overlay layer/style.gradient_overlay layer/style.copy layer/style.paste layer/style.clear',

@@ -1,3 +1,4 @@
+import {pathOf} from '../libs/curve-path.js';
 import {bridgeGaps} from '../libs/ink-region.mjs';
 import app from './../app.js';
 import config from './../config.js';
@@ -85,7 +86,7 @@ class Fill_class extends Base_tools_class {
 		const params = this.getParams();
 		const sample = params.sample.value || params.sample;
 		const raster = app.Layers.has_pixels(layer) && (!layer.is_vector || app.Layers.is_mask_edit(layer));
-		const active = sample === 'Active' || (sample === 'Auto' && raster);
+		const active = sample === 'Active' || (sample === 'Auto' && raster && !layer.params?.underpaint);
 		const local = raster && active;
 		const width = local ? layer.width_original : config.WIDTH;
 		const height = local ? layer.height_original : config.HEIGHT;
@@ -94,6 +95,13 @@ class Fill_class extends Base_tools_class {
 		canvas.width = width;
 		canvas.height = height;
 		const ctx = canvas.getContext('2d', {willReadFrequently:true});
+		if (sample === 'Auto' && layer.type === 'bezier_curve' && layer.params.closed
+			&& !app.Selection.has_selection() && !app.Layers.is_mask_edit(layer)
+			&& ctx.isPointInPath(pathOf(layer),point.x,point.y)) {
+			return app.State.do_action(new app.Actions.Update_layer_action(layer.id,{
+				params:{...layer.params,fill:true,fill_color:config.COLOR,fill_alpha:config.ALPHA/255},
+			}));
+		}
 		const matrix = raster ? this.Selection.get_layer_matrix(layer).inverse() : null;
 		const seed = local ? matrix.transformPoint(new DOMPoint(point.x, point.y)) : point;
 		const x = Math.floor(seed.x), y = Math.floor(seed.y);
@@ -112,7 +120,7 @@ class Fill_class extends Base_tools_class {
 			&& (sample !== 'Auto' || config.layers.some(item => item.type))) {
 			return alertify.error('The reference is empty. Choose Active to fill a blank layer.');
 		}
-		const tolerance = params.power * 2.55;
+		const tolerance = params.power * 255 / 100;
 		if (params.gap && params.contiguous) bridgeGaps(pixels, width, height, color, tolerance, params.gap);
 		let shape = Mask.from_color(pixels, width, height, color, tolerance, params.contiguous ? {x,y} : null);
 		if (!shape) return;
@@ -137,7 +145,7 @@ class Fill_class extends Base_tools_class {
 		}
 		else {
 			app.Selection.clip_canvas(canvas);
-			const settings = {type:'image', link:canvas, width,height, width_original:width,height_original:height,x:0,y:0};
+			const settings = {type:'image',params:{underpaint:!active},link:canvas, width,height, width_original:width,height_original:height,x:0,y:0};
 			action = layer.type === null ? new app.Actions.Update_layer_action(layer.id,settings)
 				: new app.Actions.Insert_layer_action({...settings, name:'Color', ...app.Layers.get_position_beside(layer,false)},false);
 		}
