@@ -1,0 +1,53 @@
+drawing-gallery [ '', 28, 31 ]
+Native formats { BMP: 'unsupported', AVIF: 'unsupported' }
+Gallery, search, cancel, graded copies and duplicate filenames passed
+drawing-gallery passed
+drawing-boundaries [ '', 28, 31 ]
+screen auto locked ink, boundaries and undo passed
+screen reference locked ink, boundaries and undo passed
+screen split locked ink, boundaries and undo passed
+screen gap locked ink, boundaries and undo passed
+screen closed locked ink, boundaries and undo passed
+screen selection locked ink, boundaries and undo passed
+screen rotated locked ink, boundaries and undo passed
+screen locked locked ink, boundaries and undo passed
+screen hidden locked ink, boundaries and undo passed
+screen brush symmetry passed
+floppy auto locked ink, boundaries and undo passed
+floppy reference locked ink, boundaries and undo passed
+floppy split locked ink, boundaries and undo passed
+floppy gap locked ink, boundaries and undo passed
+floppy closed locked ink, boundaries and undo passed
+floppy selection locked ink, boundaries and undo passed
+floppy rotated locked ink, boundaries and undo passed
+floppy locked locked ink, boundaries and undo passed
+floppy hidden locked ink, boundaries and undo passed
+floppy brush symmetry passed
+drawing-boundaries passed
+composite [ '', 28, 31 ]
+image/adjust.levels cancel preserved pixels
+image/adjust.curves cancel preserved pixels
+image/vibrance.vibrance cancel preserved pixels
+effects/common/blur.blur cancel preserved pixels
+effects/common/sepia.sepia cancel preserved pixels
+effects/sharpen.sharpen cancel preserved pixels
+drop_shadow apply, export and undo passed
+outer_glow apply, export and undo passed
+stroke apply, export and undo passed
+gradient_overlay apply, export and undo passed
+color_overlay apply, export and undo passed
+Reopened mask, style, five adjustment layers and identical composite PNG
+composite passed
+retouch [ '', 28, 31 ]
+remove spot repaired, reference pixel unchanged, undo and redo passed
+heal spot repaired, reference pixel unchanged, undo and redo passed
+clone spot repaired, reference pixel unchanged, undo and redo passed
+retouch passed
+unlimited [ '', 28, 31 ]
+Tool switches, wand pixels, mask history, serialization, grouping and JS Lanczos passed
+1 files 103 ms 14155238 heap bytes
+10 files 1094 ms 14961632 heap bytes
+100 files 7599 ms 11214113 heap bytes
+Recipe roundtrip, atomic invalid import, logo, JPEG Fill and WebP Exact downloads passed
+Batch conversion, partial failure, cancellation and document isolation passed
+unlimited passed
